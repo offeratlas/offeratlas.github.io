@@ -249,18 +249,22 @@
 },
 {
 "date": "2026-11-28",
-"new": 3,
+"new": 5,
 "edited": 6,
-"total": 13621,
+"total": 13623,
 "programs": [
 "Concordia University|Electrical Engineering",
 "University of Ottawa|honours bachelor of science in biomedical science",
-"Wilfrid Laurier University|Computer Science"
+"Wilfrid Laurier University|Computer Science",
+"Wilfrid Laurier University|Health Sciences",
+"Wilfrid Laurier University|Economics with Management Minor"
 ],
 "offerCounts": {
 "Concordia University|Electrical Engineering": 1,
 "University of Ottawa|honours bachelor of science in biomedical science": 1,
-"Wilfrid Laurier University|Computer Science": 1
+"Wilfrid Laurier University|Computer Science": 1,
+"Wilfrid Laurier University|Health Sciences": 1,
+"Wilfrid Laurier University|Economics with Management Minor": 1
 }
 }
 ]
