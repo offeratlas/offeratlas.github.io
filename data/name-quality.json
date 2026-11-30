@@ -1,11 +1,21 @@
 {
  "checked": "2026-11-30",
- "reports": 13633,
- "namesTidied": 2432,
- "distinctNames": 3530,
- "needsAttention": 156,
- "newThisWeekNeedingAttention": 1,
+ "reports": 13634,
+ "namesTidied": 2433,
+ "distinctNames": 3531,
+ "needsAttention": 157,
+ "newThisWeekNeedingAttention": 2,
  "examples": [
+  {
+   "university": "University of Ottawa",
+   "raw": "BASc Electrical Engineering  BASc Mechanical Engineering Honours BSc in Computer Science / BSc in Mathematics (Data Science)",
+   "shown": "BASc Electrical Engineering BASc Mechanical Engineering Honours BSc in Computer Science / BSc in Mathematics (Data Science)",
+   "reports": 1,
+   "recent": true,
+   "problems": [
+    "very long"
+   ]
+  },
   {
    "university": "Wilfrid Laurier University",
    "raw": "Business Administration (BBA) and Computer Science (BCS) at University of Waterloo Double Degree, Waterloo Campus",
@@ -796,16 +806,6 @@
    "recent": false,
    "problems": [
     "very long"
-   ]
-  },
-  {
-   "university": "Western University",
-   "raw": "MN: Medical Sciences (BMSc and BSc)",
-   "shown": "MN: Medical Sciences (BMSc and BSc)",
-   "reports": 1,
-   "recent": false,
-   "problems": [
-    "unknown short form \"MN\""
    ]
   }
  ]

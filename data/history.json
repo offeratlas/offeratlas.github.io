@@ -290,18 +290,20 @@
 },
 {
 "date": "2026-11-30",
-"new": 3,
+"new": 4,
 "edited": 2,
-"total": 13633,
+"total": 13634,
 "programs": [
 "University of Ottawa|Health Sciences",
 "Lakehead University|Kinesiology",
-"University of Ottawa|BCom in Finance"
+"University of Ottawa|BCom in Finance",
+"University of Ottawa|BASc Electrical Engineering BASc Mechanical Engineering Honours BSc in Computer Science / BSc in Mathematics (Data Science)"
 ],
 "offerCounts": {
 "University of Ottawa|Health Sciences": 1,
 "Lakehead University|Kinesiology": 1,
-"University of Ottawa|BCom in Finance": 1
+"University of Ottawa|BCom in Finance": 1,
+"University of Ottawa|BASc Electrical Engineering BASc Mechanical Engineering Honours BSc in Computer Science / BSc in Mathematics (Data Science)": 1
 }
 }
 ]
