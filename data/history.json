@@ -269,20 +269,23 @@
 },
 {
 "date": "2026-11-29",
-"new": 4,
+"new": 6,
 "edited": 3,
-"total": 13627,
+"total": 13629,
 "programs": [
 "Wilfrid Laurier University|Business Administration and Computer Science",
 "Wilfrid Laurier University|Business Administration",
 "Wilfrid Laurier University|Psychology BA",
-"Carleton University|Journalism"
+"Carleton University|Journalism",
+"Wilfrid Laurier University|Law Degree (LLB)"
 ],
 "offerCounts": {
 "Wilfrid Laurier University|Business Administration and Computer Science": 1,
 "Wilfrid Laurier University|Business Administration": 1,
 "Wilfrid Laurier University|Psychology BA": 1,
-"Carleton University|Journalism": 1
+"Carleton University|Journalism": 1,
+"Wilfrid Laurier University|Law Degree (LLB)": 1,
+"University of Ottawa|Biomedical Mechanical Engineering": 1
 }
 }
 ]
