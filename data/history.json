@@ -290,9 +290,9 @@
 },
 {
 "date": "2026-11-30",
-"new": 6,
+"new": 10,
 "edited": 2,
-"total": 13636,
+"total": 13640,
 "programs": [
 "McMaster University|Humanities I",
 "University of Ottawa|Health Sciences",
@@ -305,7 +305,11 @@
 "University of Ottawa|Health Sciences": 1,
 "Lakehead University|Kinesiology": 1,
 "University of Ottawa|BCom in Finance": 1,
-"University of Ottawa|BASc Electrical Engineering BASc Mechanical Engineering Honours BSc in Computer Science / BSc in Mathematics (Data Science)": 1
+"University of Ottawa|BASc Electrical Engineering BASc Mechanical Engineering Honours BSc in Computer Science / BSc in Mathematics (Data Science)": 1,
+"University of Ottawa|Honours BCom in Accounting": 1,
+"University of Ottawa|BASc Civil Engineering": 1,
+"University of Ottawa|Baccalauréat ès sciences spécialisé en nutrition et diététique": 1,
+"Lakehead University|BSc. Nursing": 1
 }
 }
 ]
