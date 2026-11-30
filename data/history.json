@@ -290,16 +290,18 @@
 },
 {
 "date": "2026-11-30",
-"new": 2,
-"edited": 0,
-"total": 13632,
+"new": 3,
+"edited": 2,
+"total": 13633,
 "programs": [
 "University of Ottawa|Health Sciences",
-"Lakehead University|Kinesiology"
+"Lakehead University|Kinesiology",
+"University of Ottawa|BCom in Finance"
 ],
 "offerCounts": {
 "University of Ottawa|Health Sciences": 1,
-"Lakehead University|Kinesiology": 1
+"Lakehead University|Kinesiology": 1,
+"University of Ottawa|BCom in Finance": 1
 }
 }
 ]
