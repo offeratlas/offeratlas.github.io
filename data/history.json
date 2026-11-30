@@ -287,5 +287,19 @@
 "Wilfrid Laurier University|Law Degree (LLB)": 1,
 "University of Ottawa|Biomedical Mechanical Engineering": 1
 }
+},
+{
+"date": "2026-11-30",
+"new": 2,
+"edited": 0,
+"total": 13632,
+"programs": [
+"University of Ottawa|Health Sciences",
+"Lakehead University|Kinesiology"
+],
+"offerCounts": {
+"University of Ottawa|Health Sciences": 1,
+"Lakehead University|Kinesiology": 1
+}
 }
 ]
