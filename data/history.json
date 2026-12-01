@@ -317,9 +317,9 @@
 },
 {
 "date": "2026-12-01",
-"new": 5,
+"new": 6,
 "edited": 11,
-"total": 13649,
+"total": 13650,
 "programs": [
 "University of Ottawa|Electrical Engineering",
 "University of Ottawa|Mechanical Engineering",
@@ -332,7 +332,8 @@
 "University of Ottawa|Mechanical Engineering": 1,
 "Carleton University|Bachelor of Engineering Mechatronics": 1,
 "York University|Engineering (BEng": 1,
-"Wilfrid Laurier University|Business Administration": 1
+"Wilfrid Laurier University|Business Administration": 1,
+"Wilfrid Laurier University|Health Sciences": 1
 }
 }
 ]
