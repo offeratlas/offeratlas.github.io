@@ -314,5 +314,21 @@
 "Ontario Tech University|Nursing": 1,
 "McMaster University|Social Science I Gateway": 1
 }
+},
+{
+"date": "2026-12-01",
+"new": 3,
+"edited": 7,
+"total": 13647,
+"programs": [
+"University of Ottawa|Electrical Engineering",
+"University of Ottawa|Mechanical Engineering",
+"Carleton University|Bachelor of Engineering Mechatronics"
+],
+"offerCounts": {
+"University of Ottawa|Electrical Engineering": 1,
+"University of Ottawa|Mechanical Engineering": 1,
+"Carleton University|Bachelor of Engineering Mechatronics": 1
+}
 }
 ]
