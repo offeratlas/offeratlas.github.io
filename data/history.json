@@ -317,23 +317,29 @@
 },
 {
 "date": "2026-12-01",
-"new": 6,
+"new": 15,
 "edited": 11,
-"total": 13650,
+"total": 13659,
 "programs": [
+"Wilfrid Laurier University|Business Administration",
 "University of Ottawa|Electrical Engineering",
 "University of Ottawa|Mechanical Engineering",
 "Carleton University|Bachelor of Engineering Mechatronics",
-"York University|Engineering (BEng",
-"Wilfrid Laurier University|Business Administration"
+"York University|Engineering (BEng"
 ],
 "offerCounts": {
+"Wilfrid Laurier University|Business Administration": 4,
 "University of Ottawa|Electrical Engineering": 1,
 "University of Ottawa|Mechanical Engineering": 1,
 "Carleton University|Bachelor of Engineering Mechatronics": 1,
 "York University|Engineering (BEng": 1,
-"Wilfrid Laurier University|Business Administration": 1,
-"Wilfrid Laurier University|Health Sciences": 1
+"Wilfrid Laurier University|Health Sciences": 1,
+"University of Ottawa|Honours Bcom in Accounting": 1,
+"University of Ottawa|Honours Bcom in Management and Master of Science in Management": 1,
+"Carleton University|Commerce": 1,
+"Wilfrid Laurier University|Laurier BBA": 1,
+"Wilfrid Laurier University|Business Administration (BBA) + Financial Mathematics and Analytics (BA)": 1,
+"Wilfrid Laurier University|Health Sciences w Management Minor": 1
 }
 }
 ]
