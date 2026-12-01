@@ -317,18 +317,20 @@
 },
 {
 "date": "2026-12-01",
-"new": 3,
+"new": 4,
 "edited": 7,
-"total": 13647,
+"total": 13648,
 "programs": [
 "University of Ottawa|Electrical Engineering",
 "University of Ottawa|Mechanical Engineering",
-"Carleton University|Bachelor of Engineering Mechatronics"
+"Carleton University|Bachelor of Engineering Mechatronics",
+"York University|Engineering (BEng"
 ],
 "offerCounts": {
 "University of Ottawa|Electrical Engineering": 1,
 "University of Ottawa|Mechanical Engineering": 1,
-"Carleton University|Bachelor of Engineering Mechatronics": 1
+"Carleton University|Bachelor of Engineering Mechatronics": 1,
+"York University|Engineering (BEng": 1
 }
 }
 ]
