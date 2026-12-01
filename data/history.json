@@ -317,9 +317,9 @@
 },
 {
 "date": "2026-12-01",
-"new": 20,
+"new": 28,
 "edited": 11,
-"total": 13664,
+"total": 13672,
 "programs": [
 "Wilfrid Laurier University|Business Administration",
 "Wilfrid Laurier University|Health Sciences",
@@ -328,8 +328,8 @@
 "Carleton University|Bachelor of Engineering Mechatronics"
 ],
 "offerCounts": {
-"Wilfrid Laurier University|Business Administration": 5,
-"Wilfrid Laurier University|Health Sciences": 2,
+"Wilfrid Laurier University|Business Administration": 7,
+"Wilfrid Laurier University|Health Sciences": 3,
 "University of Ottawa|Electrical Engineering": 1,
 "University of Ottawa|Mechanical Engineering": 1,
 "Carleton University|Bachelor of Engineering Mechatronics": 1,
@@ -342,7 +342,12 @@
 "Wilfrid Laurier University|Health Sciences w Management Minor": 1,
 "University of Waterloo|Physical science (coop)": 1,
 "Wilfrid Laurier University|Bachelor Business Admistration": 1,
-"University of Waterloo|Honours Science (Regular)": 1
+"University of Waterloo|Honours Science (Regular)": 1,
+"McMaster University|McMaster University - Business I (Information Systems)": 1,
+"University of Waterloo|Biomedical Sciences": 1,
+"University of Waterloo|Life Sciences": 1,
+"McMaster University|Business 1": 1,
+"McMaster University|Business I (Finance)": 1
 }
 }
 ]
