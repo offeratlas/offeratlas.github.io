@@ -317,19 +317,22 @@
 },
 {
 "date": "2026-12-01",
-"new": 28,
+"new": 45,
 "edited": 11,
-"total": 13672,
+"total": 13689,
 "programs": [
 "Wilfrid Laurier University|Business Administration",
 "Wilfrid Laurier University|Health Sciences",
-"University of Ottawa|Electrical Engineering",
-"University of Ottawa|Mechanical Engineering",
-"Carleton University|Bachelor of Engineering Mechatronics"
+"McMaster University|Business 1",
+"McMaster University|Business 1 (finance)",
+"McMaster University|Business I (Accounting)"
 ],
 "offerCounts": {
-"Wilfrid Laurier University|Business Administration": 7,
-"Wilfrid Laurier University|Health Sciences": 3,
+"Wilfrid Laurier University|Business Administration": 8,
+"Wilfrid Laurier University|Health Sciences": 5,
+"McMaster University|Business 1": 4,
+"McMaster University|Business 1 (finance)": 3,
+"McMaster University|Business I (Accounting)": 2,
 "University of Ottawa|Electrical Engineering": 1,
 "University of Ottawa|Mechanical Engineering": 1,
 "Carleton University|Bachelor of Engineering Mechatronics": 1,
@@ -346,8 +349,13 @@
 "McMaster University|McMaster University - Business I (Information Systems)": 1,
 "University of Waterloo|Biomedical Sciences": 1,
 "University of Waterloo|Life Sciences": 1,
-"McMaster University|Business 1": 1,
-"McMaster University|Business I (Finance)": 1
+"McMaster University|Business I (Finance)": 1,
+"University of Alberta|Engineering": 1,
+"University of Waterloo|Physical Science (Physics)": 1,
+"University of Alberta|Bachelor of Science in Engineering": 1,
+"University of Waterloo|Life Sciences (Biochemistry)": 1,
+"McMaster University|Business I": 1,
+"Wilfrid Laurier University|Business Administration and Computer Science Double Degree, Waterloo Campus": 1
 }
 }
 ]
