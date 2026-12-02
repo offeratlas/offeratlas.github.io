@@ -367,28 +367,29 @@
 },
 {
 "date": "2026-12-02",
-"new": 60,
+"new": 69,
 "edited": 16,
-"total": 13775,
+"total": 13784,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
+"McMaster University|Medical Radiation Sciences",
 "University of Waterloo|Biomedical Sciences",
-"Wilfrid Laurier University|Business Administration",
-"Wilfrid Laurier University|Health Sciences"
+"Wilfrid Laurier University|Business Administration"
 ],
 "offerCounts": {
-"McMaster University|Life Sciences Gateway": 8,
+"McMaster University|Life Sciences Gateway": 11,
 "McMaster University|Kinesiology": 7,
+"McMaster University|Medical Radiation Sciences": 4,
 "University of Waterloo|Biomedical Sciences": 3,
 "Wilfrid Laurier University|Business Administration": 3,
 "Wilfrid Laurier University|Health Sciences": 3,
 "McMaster University|Business I": 3,
-"McMaster University|Medical Radiation Sciences": 3,
+"University of Waterloo|Life Sciences": 3,
 "McMaster University|Business 1": 2,
 "McMaster University|Business I (Finance)": 2,
 "McMaster University|Life Sciences": 2,
-"University of Waterloo|Life Sciences": 2,
+"McMaster University|Life Science Gateway": 2,
 "University of Waterloo|Life Sciences (Biology)": 1,
 "Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1,
 "Ontario Tech University|Mechanical Engineering (BEng/BEngM)": 1,
@@ -410,7 +411,9 @@
 "University of Waterloo|Planning": 1,
 "McMaster University|Honours Medical Radiation Science": 1,
 "University of Waterloo|Honours Arts-History": 1,
-"University of Waterloo|Physical Sciences": 1
+"University of Waterloo|Physical Sciences": 1,
+"University of Waterloo|Arts, Co-op": 1,
+"McMaster University|Life Sciences Gateway (Molecular Biology and Genetics Research Specialization)": 1
 }
 }
 ]
