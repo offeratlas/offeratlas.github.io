@@ -367,27 +367,28 @@
 },
 {
 "date": "2026-12-02",
-"new": 45,
+"new": 60,
 "edited": 16,
-"total": 13760,
+"total": 13775,
 "programs": [
+"McMaster University|Life Sciences Gateway",
+"McMaster University|Kinesiology",
 "University of Waterloo|Biomedical Sciences",
 "Wilfrid Laurier University|Business Administration",
-"Wilfrid Laurier University|Health Sciences",
-"McMaster University|Business I",
-"McMaster University|Kinesiology"
+"Wilfrid Laurier University|Health Sciences"
 ],
 "offerCounts": {
+"McMaster University|Life Sciences Gateway": 8,
+"McMaster University|Kinesiology": 7,
 "University of Waterloo|Biomedical Sciences": 3,
 "Wilfrid Laurier University|Business Administration": 3,
 "Wilfrid Laurier University|Health Sciences": 3,
 "McMaster University|Business I": 3,
-"McMaster University|Kinesiology": 3,
+"McMaster University|Medical Radiation Sciences": 3,
 "McMaster University|Business 1": 2,
 "McMaster University|Business I (Finance)": 2,
 "McMaster University|Life Sciences": 2,
-"McMaster University|Medical Radiation Sciences": 2,
-"McMaster University|Life Sciences Gateway": 2,
+"University of Waterloo|Life Sciences": 2,
 "University of Waterloo|Life Sciences (Biology)": 1,
 "Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1,
 "Ontario Tech University|Mechanical Engineering (BEng/BEngM)": 1,
@@ -400,14 +401,16 @@
 "McMaster University|Humanities": 1,
 "McMaster University|Humanities I": 1,
 "Wilfrid Laurier University|Business Administration and Financial Mathematics and Analytics Double Degree": 1,
-"University of Waterloo|Life Sciences": 1,
 "Wilfrid Laurier University|Psychology BA": 1,
 "Wilfrid Laurier University|Kinesiology": 1,
 "Wilfrid Laurier University|Psychology (BA), Management Minor": 1,
 "University of Waterloo|Life Scienceand Regular ) ( Biochemistry )": 1,
 "University of Waterloo|Science": 1,
 "University of Waterloo|Physical Sciences (Materials and Nanosciences)": 1,
-"University of Waterloo|Planning": 1
+"University of Waterloo|Planning": 1,
+"McMaster University|Honours Medical Radiation Science": 1,
+"University of Waterloo|Honours Arts-History": 1,
+"University of Waterloo|Physical Sciences": 1
 }
 }
 ]
