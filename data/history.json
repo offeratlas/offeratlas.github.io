@@ -367,23 +367,23 @@
 },
 {
 "date": "2026-12-02",
-"new": 26,
+"new": 33,
 "edited": 15,
-"total": 13741,
+"total": 13748,
 "programs": [
 "University of Waterloo|Biomedical Sciences",
+"Wilfrid Laurier University|Business Administration",
 "Wilfrid Laurier University|Health Sciences",
 "McMaster University|Business 1",
-"McMaster University|Business I (Finance)",
-"Wilfrid Laurier University|Business Administration"
+"McMaster University|Business I (Finance)"
 ],
 "offerCounts": {
 "University of Waterloo|Biomedical Sciences": 3,
+"Wilfrid Laurier University|Business Administration": 3,
 "Wilfrid Laurier University|Health Sciences": 2,
 "McMaster University|Business 1": 2,
 "McMaster University|Business I (Finance)": 2,
-"Wilfrid Laurier University|Business Administration": 2,
-"McMaster University|Business I": 1,
+"McMaster University|Business I": 2,
 "University of Waterloo|Life Sciences (Biology)": 1,
 "Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1,
 "Ontario Tech University|Mechanical Engineering (BEng/BEngM)": 1,
@@ -397,7 +397,12 @@
 "McMaster University|Humanities I": 1,
 "Wilfrid Laurier University|Business Administration and Financial Mathematics and Analytics Double Degree": 1,
 "University of Waterloo|Life Sciences": 1,
-"Wilfrid Laurier University|Psychology BA": 1
+"Wilfrid Laurier University|Psychology BA": 1,
+"Wilfrid Laurier University|Kinesiology": 1,
+"Wilfrid Laurier University|Psychology (BA), Management Minor": 1,
+"University of Waterloo|Life Scienceand Regular ) ( Biochemistry )": 1,
+"University of Waterloo|Science": 1,
+"University of Waterloo|Physical Sciences (Materials and Nanosciences)": 1
 }
 }
 ]
