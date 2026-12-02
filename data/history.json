@@ -367,9 +367,9 @@
 },
 {
 "date": "2026-12-02",
-"new": 33,
+"new": 35,
 "edited": 15,
-"total": 13748,
+"total": 13750,
 "programs": [
 "University of Waterloo|Biomedical Sciences",
 "Wilfrid Laurier University|Business Administration",
@@ -380,7 +380,7 @@
 "offerCounts": {
 "University of Waterloo|Biomedical Sciences": 3,
 "Wilfrid Laurier University|Business Administration": 3,
-"Wilfrid Laurier University|Health Sciences": 2,
+"Wilfrid Laurier University|Health Sciences": 3,
 "McMaster University|Business 1": 2,
 "McMaster University|Business I (Finance)": 2,
 "McMaster University|Business I": 2,
@@ -402,7 +402,8 @@
 "Wilfrid Laurier University|Psychology (BA), Management Minor": 1,
 "University of Waterloo|Life Scienceand Regular ) ( Biochemistry )": 1,
 "University of Waterloo|Science": 1,
-"University of Waterloo|Physical Sciences (Materials and Nanosciences)": 1
+"University of Waterloo|Physical Sciences (Materials and Nanosciences)": 1,
+"University of Waterloo|Planning": 1
 }
 }
 ]
