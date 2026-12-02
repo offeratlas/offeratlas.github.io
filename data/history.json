@@ -367,9 +367,9 @@
 },
 {
 "date": "2026-12-02",
-"new": 9,
+"new": 11,
 "edited": 0,
-"total": 13724,
+"total": 13726,
 "programs": [
 "Wilfrid Laurier University|Health Sciences",
 "McMaster University|Business 1",
@@ -384,7 +384,9 @@
 "University of Waterloo|Life Sciences (Biology)": 1,
 "McMaster University|Business I (Finance)": 1,
 "Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1,
-"Wilfrid Laurier University|Business Administration": 1
+"Wilfrid Laurier University|Business Administration": 1,
+"Ontario Tech University|Mechanical Engineering (BEng/BEngM)": 1,
+"Ontario Tech University|Nuclear Engineering (coop)": 1
 }
 }
 ]
