@@ -364,5 +364,21 @@
 "Wilfrid Laurier University|Geography BA (with management minor)": 1,
 "Brock University|BBA: Business Administration": 1
 }
+},
+{
+"date": "2026-12-02",
+"new": 3,
+"edited": 0,
+"total": 13718,
+"programs": [
+"McMaster University|Business I",
+"University of Waterloo|Life Sciences (Biology)",
+"McMaster University|Business I (Finance)"
+],
+"offerCounts": {
+"McMaster University|Business I": 1,
+"University of Waterloo|Life Sciences (Biology)": 1,
+"McMaster University|Business I (Finance)": 1
+}
 }
 ]
