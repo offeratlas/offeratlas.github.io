@@ -3,7 +3,19 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-01T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-02T12:00:00Z</updated>
+<entry><title>Offer · 93.67% · Health Sciences (Wilfrid Laurier University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_22ab72a174c324ced3b63520d5a72188</id><updated>2026-12-02T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Laurier__health_sciences&amp;r=R_22ab72a174c324ced3b63520d5a72188"/>
+<summary>Offer for Health Sciences at Wilfrid Laurier University, Fall 2027. Reported average 93.67%. Decision Dec 1, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 92.16% · Health Sciences (Wilfrid Laurier University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_f3f89af1417a29a72b767e7efad618ab</id><updated>2026-12-02T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Laurier__health_sciences&amp;r=R_f3f89af1417a29a72b767e7efad618ab"/>
+<summary>Offer for Health Sciences at Wilfrid Laurier University, Fall 2027. Reported average 92.16%. Decision Dec 1, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 98.83% · Computer Engineering (Toronto Metropolitan University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_2f620eea83c4ab5400d144f1e288d8b1</id><updated>2026-12-02T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_TMU__computer_engineering&amp;r=R_2f620eea83c4ab5400d144f1e288d8b1"/>
+<summary>Offer for Computer Engineering at Toronto Metropolitan University, Fall 2027. Reported average 98.83%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 98.83% · Engineering (York University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_edecc39be42c15ab0ff557ac451dd76d</id><updated>2026-12-01T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_York__engineering&amp;r=R_edecc39be42c15ab0ff557ac451dd76d"/>
@@ -232,16 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_c6001b1258a1d986f64d06c5a99e16f4</id><updated>2026-12-01T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__honours_science&amp;r=R_c6001b1258a1d986f64d06c5a99e16f4"/>
 <summary>Offer for Honours Science at University of Waterloo, Fall 2027. Reported average 97.67%. Decision Dec 1, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 97.67% · Biomedical Sciences (University of Waterloo) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_1f2c5c9cf4c589e4ec00a3f3c5e4fef7</id><updated>2026-12-01T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__biomedical_sciences&amp;r=R_1f2c5c9cf4c589e4ec00a3f3c5e4fef7"/>
-<summary>Offer for Biomedical Sciences at University of Waterloo, Fall 2027. Reported average 97.67%. Decision Dec 1, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 80.67% · Geography BA (with Management Minor) (Wilfrid Laurier University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_24efd5e0f5fe69c0a7575ec84c31a8d2</id><updated>2026-12-01T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=SOURCE_Laurier&amp;r=R_24efd5e0f5fe69c0a7575ec84c31a8d2"/>
-<summary>Offer for Geography BA (with Management Minor) at Wilfrid Laurier University, Fall 2027. Reported average 80.67%. Decision Nov 26, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 95.17% · Business Administration (Brock University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_04a13e9cd94faf82dfe7a265e9b6245e</id><updated>2026-12-01T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Brock__business_administration&amp;r=R_04a13e9cd94faf82dfe7a265e9b6245e"/>
-<summary>Offer for Business Administration at Brock University, Fall 2027. Reported average 95.17%. Decision Nov 12, 2026. Self-reported and unverified.</summary></entry>
 </feed>

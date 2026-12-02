@@ -367,18 +367,22 @@
 },
 {
 "date": "2026-12-02",
-"new": 3,
+"new": 6,
 "edited": 0,
-"total": 13718,
+"total": 13721,
 "programs": [
+"Wilfrid Laurier University|Health Sciences",
 "McMaster University|Business I",
 "University of Waterloo|Life Sciences (Biology)",
-"McMaster University|Business I (Finance)"
+"McMaster University|Business I (Finance)",
+"Toronto Metropolitan University|Computer Engineering (Co-op Available)"
 ],
 "offerCounts": {
+"Wilfrid Laurier University|Health Sciences": 2,
 "McMaster University|Business I": 1,
 "University of Waterloo|Life Sciences (Biology)": 1,
-"McMaster University|Business I (Finance)": 1
+"McMaster University|Business I (Finance)": 1,
+"Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1
 }
 }
 ]
