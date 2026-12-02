@@ -367,23 +367,27 @@
 },
 {
 "date": "2026-12-02",
-"new": 35,
-"edited": 15,
-"total": 13750,
+"new": 45,
+"edited": 16,
+"total": 13760,
 "programs": [
 "University of Waterloo|Biomedical Sciences",
 "Wilfrid Laurier University|Business Administration",
 "Wilfrid Laurier University|Health Sciences",
-"McMaster University|Business 1",
-"McMaster University|Business I (Finance)"
+"McMaster University|Business I",
+"McMaster University|Kinesiology"
 ],
 "offerCounts": {
 "University of Waterloo|Biomedical Sciences": 3,
 "Wilfrid Laurier University|Business Administration": 3,
 "Wilfrid Laurier University|Health Sciences": 3,
+"McMaster University|Business I": 3,
+"McMaster University|Kinesiology": 3,
 "McMaster University|Business 1": 2,
 "McMaster University|Business I (Finance)": 2,
-"McMaster University|Business I": 2,
+"McMaster University|Life Sciences": 2,
+"McMaster University|Medical Radiation Sciences": 2,
+"McMaster University|Life Sciences Gateway": 2,
 "University of Waterloo|Life Sciences (Biology)": 1,
 "Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1,
 "Ontario Tech University|Mechanical Engineering (BEng/BEngM)": 1,
