@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa51';
-import {initEntering} from './entering.js?v=oa51';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa51';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa51';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa51';
+import {layoutDots} from './plot.js?v=oa52';
+import {initEntering} from './entering.js?v=oa52';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa52';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa52';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa52';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -18,7 +18,7 @@ const gcOnceSeen=new Set(),gcOnce=name=>{if(!gcOnceSeen.has(name)){gcOnceSeen.ad
 document.addEventListener('click',e=>{const t=e.target;if(!t?.closest)return;if(t.closest('.rx-flag'))gc('flag-report','Flag a report',true);else if(t.closest('a[href*="docs.google.com/forms"]'))gc('submit-click','Submit your result',true);},true);
 // ---- Nickname search: "UW CS", "Mac Health Sci", "Ivey AEO", "Queens Comm"… ----
 // A query word matches if it appears in the text, or if every word of its expansion does.
-const NICK={uw:'waterloo',uwaterloo:'waterloo',loo:'waterloo',mac:'mcmaster',macs:'mcmaster',uoft:'toronto',utsg:'george',utsc:'scarborough',utm:'mississauga',stg:'george',
+const NICK={uw:'waterloo',uwaterloo:'waterloo',loo:'waterloo',mac:'mcmaster',macs:'mcmaster',uoft:'toronto ·',utsg:'george',utsc:'scarborough',utm:'mississauga',stg:'george',
  queens:"queen's",qu:"queen's",tmu:'metropolitan',ryerson:'metropolitan',tmetro:'metropolitan',wlu:'laurier',uwo:'western',uottawa:'ottawa',uo:'ottawa',ubc:'british columbia',ubco:'okanagan',
  uvic:'victoria',ualberta:'alberta',uofa:'alberta',ucalgary:'calgary',uofc:'calgary',otu:'ontario tech',uoit:'ontario tech',ontech:'ontario tech',guelph:'guelph',carl:'carleton',sfu:'simon fraser',
  cs:'computer science',compsci:'computer science',ce:'computer engineering',compeng:'computer engineering',se:'software engineering',softeng:'software engineering',ee:'electrical engineering',
@@ -29,7 +29,8 @@ const NICK={uw:'waterloo',uwaterloo:'waterloo',loo:'waterloo',mac:'mcmaster',mac
  comm:'commerce',bcom:'commerce',bcomm:'commerce',commerce:'commerce',bba:'business administration',biz:'business',schulich:'york business',sauder:'british columbia commerce',
  rotman:'rotman',desautels:'mcgill',ivey:'ivey',aeo:'advanced entry',hba:'ivey',bmos:'management organizational',mos:'management organizational',
  afm:'accounting financial',cfm:'computing financial',farm:'financial analysis risk',acc:'accounting',accounting:'accounting',fin:'financ',finance:'financ',
- arts:'arts',artsci:'arts science',sci:'sci',gensci:'science',comp:'comput',it:'information technology',ux:'user experience',aero:'aerospace',arch:'architect',pharm:'pharmacy'};
+ arts:'arts',artsci:'arts science',sci:'sci',gensci:'science',comp:'comput',it:'information technology',ux:'user experience',aero:'aerospace',arch:'architect',pharm:'pharmacy',
+ laurier:"laurier",wilfrid:"laurier",mcmaster:"mcmaster",uofg:"guelph",york:"york",yorku:"york",brock:"brock",trent:"trent",uwindsor:"windsor",uwin:"windsor",windsor:"windsor",laurentian:"laurentian",nipissing:"nipissing",ocad:"ocad",dal:"dalhousie",mun:"memorial",unb:"new brunswick",usask:"saskatchewan",umanitoba:"manitoba",concordia:"concordia",tru:"thompson rivers",unbc:"northern british columbia",ufv:"fraser valley",bcit:"british columbia institute",ecuad:"emily carr",capu:"capilano",kpu:"kwantlen",ottawa:"ottawa",seneca:"seneca",humber:"humber",sheridan:"sheridan",scarborough:"scarborough",mississauga:"mississauga",bus:"business",busi:"business",mgmt:"management",mktg:"marketing",marketing:"marketing",hr:"human resource",intl:"international",ibus:"international business",acct:"accounting",cpa:"accounting",smith:"queen's commerce",telfer:"ottawa commerce",sprott:"carleton commerce",lazaridis:"laurier business",goodman:"brock business",degroote:"mcmaster business",trsm:"metropolitan business",tedrogers:"metropolitan business",dd:"double degree",double:"double degree",bmath:"math",actsci:"actuarial",actuarial:"actuarial",datasci:"data science",ds:"data science",ai:"artificial intelligence",cogsci:"cognitive science",cog:"cognitive",chem:"chemi",phys:"physic",astro:"astro",geo:"geograph",geog:"geograph",enviro:"environment",env:"environment",envsci:"environmental science",foodsci:"food science",ag:"agricult",agri:"agricult",animal:"animal",marine:"marine",forensic:"forensic",bms:"biomedical science",bmsc:"biomedical science",biomedsci:"biomedical science",microbio:"microbiolog",molbio:"molecular",genetics:"genetic",pharmsci:"pharmaceutical",bpharm:"pharmac",chemeng:"chemical engineering",civeng:"civil engineering",enveng:"environmental engineering",elec:"electrical",eleceng:"electrical engineering",swe:"software engineering",sfwr:"software",cpe:"computer engineering",cmpe:"computer engineering",mte:"mechatronics",mtron:"mechatronics",indeng:"industrial",mgmteng:"management engineering",archeng:"architectural engineering",aeroeng:"aerospace engineering",geoeng:"geological engineering",integrated:"integrated engineering",nurse:"nursing",bscn:"nursing",bsn:"nursing",bkin:"kinesiology",kines:"kinesiology",hk:"human kinetics",humkin:"human kinetics",medrad:"medical radiation",mlt:"medical laboratory",paramedic:"paramedic",publichealth:"public health",gh:"global health",midwife:"midwifery",nutrition:"nutrition",dietetics:"nutrition",rec:"recreation",sportmgmt:"sport management",psyc:"psychology",pol:"political",poli:"political",ir:"international relations",papm:"public affairs",crim:"criminolog",socio:"sociolog",soc:"sociolog",anthro:"anthropolog",hist:"histor",phil:"philosoph",ling:"linguistic",comms:"communication",journ:"journalism",media:"media",film:"film",design:"design",bfa:"fine art",finearts:"fine art",music:"music",bmus:"music",law:"law",llb:"law",legal:"legal",ed:"education",educ:"education",bed:"education",teach:"education",teacher:"education",concurrent:"concurrent",conted:"concurrent education",ecs:"early childhood",earlychild:"early childhood",sw:"social work",bsw:"social work",socialwork:"social work",gender:"gender",indigenous:"indigenous",french:"french",english:"english"};
 function nickMatch(hay,q){hay=String(hay).toLowerCase().replace(/[’‘]/g,"'");const toks=(Array.isArray(q)?q:String(q).toLowerCase().split(/\s+/)).map(t=>String(t).replace(/[’‘]/g,"'")).filter(Boolean);
  const lit=t=>NICK[t]!==undefined&&t.length<=3?(" "+hay.replace(/[^a-z0-9']+/g," ")+" ").includes(" "+t+" "):hay.includes(t);
  return toks.every(t=>lit(t)||(NICK[t]!==undefined&&NICK[t].split(' ').every(w=>hay.includes(w)))||(t.endsWith("'s")&&hay.includes(t.slice(0,-2))));}
@@ -544,7 +545,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa51',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa52',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
@@ -684,7 +685,6 @@ window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));window
 /* Phone only: search bar pinned to the bottom while the "Averages by program" chart is on screen.
    It fades to see-through while you scroll and comes back when you touch it. */
 (()=>{const panel=$('#average-panel');if(!panel)return;
- const NICK={uoft:'University of Toronto',mac:'McMaster',uw:'University of Waterloo',waterloo:'University of Waterloo',wlu:'Wilfrid Laurier',laurier:'Wilfrid Laurier',uo:'University of Ottawa',uottawa:'University of Ottawa',tmu:'Toronto Metropolitan',ryerson:'Toronto Metropolitan',queens:"Queen's",ontech:'Ontario Tech',uwo:'Western',ubc:'University of British Columbia',sfu:'Simon Fraser',uvic:'University of Victoria',uofa:'University of Alberta',mcgill:'McGill'};
  const bar=document.createElement('div');bar.className='bsearch idle';bar.hidden=true;
  bar.innerHTML=`<div class="bsearch-list" hidden></div><div class="bsearch-box"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="bsearch-tag" hidden></span><input type="search" enterkeyhint="search" autocomplete="off" aria-label="Find a school or program in the chart"><button type="button" class="bsearch-x" aria-label="Clear" hidden>✕</button></div>`;
  document.body.appendChild(bar);
@@ -692,18 +692,17 @@ window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));window
  const phone=matchMedia('(max-width:760px)');let onScreen=false,idleT=0;
  const short=u=>u.replace(/^University of /,'').replace(/ University$/,'');
  const words=t=>t.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
- const nick=w=>NICK[w.replace(/[^a-z]/g,'')];
  function pool(){return filterReports({...filters,university:'All',query:'',programs:[]}).filter(r=>!r.isSourceCollection);}
  function hits(q){const ws=words(q),rows=pool(),u=new Map(),p=new Map();
   for(const r of rows){u.set(r.university,(u.get(r.university)||0)+1);const k=r.university+'\u0001'+r.programName;p.set(k,(p.get(k)||0)+1);}
-  const ok=(text,uni)=>ws.every(w=>{const n=nick(w);if(n)return uni.includes(n);return words(text).some(x=>x.startsWith(w));});
-  const S=[...u].filter(([n])=>ok(n,n)).sort((a,b)=>b[1]-a[1]),P=[...p].map(([k,c])=>{const [n,pr]=k.split('\u0001');return [n,pr,c];}).filter(([n,pr])=>ok(pr+' '+n,n)).sort((a,b)=>b[2]-a[2]);
+  const ok=(text)=>!ws.length||ws.every(w=>nickMatch(text,[w])||(NICK[w]===undefined&&words(text).some(x=>x.startsWith(w))));
+  const S=[...u].filter(([n])=>ok(n)).sort((a,b)=>b[1]-a[1]),P=[...p].map(([k,c])=>{const [n,pr]=k.split('\u0001');return [n,pr,c];}).filter(([n,pr])=>ok(pr+' '+n)).sort((a,b)=>b[2]-a[2]);
   return {S:q?S.slice(0,4):S.slice(0,6),P:q?P.slice(0,6):[]};}
  const badge=n=>`<i>${esc(short(n).replace(/[^A-Z]/g,'').slice(0,3)||short(n).slice(0,2))}</i>`;
  function show(){const q=inp.value.trim(),{S,P}=hits(q);
-  list.innerHTML=(S.length?`<p>${q?'Schools':'Schools with the most results'}</p>`+S.map(([n,c])=>`<button type="button" data-u="${esc(n)}">${badge(n)}<span>${esc(n)}<small>${fmt(c)} results</small></span></button>`).join(''):'')
-   +(P.length?`<p>Programs</p>`+P.map(([n,pr,c])=>`<button type="button" data-u="${esc(n)}" data-p="${esc(pr)}">${badge(n)}<span>${esc(pr)}<small>${esc(short(n))} · ${fmt(c)} results</small></span></button>`).join(''):'')
-   +(!S.length&&!P.length?`<p class="none">No results yet for “${esc(q)}”${ALLY()?'':' in Fall '+esc(filters.year)}. Try a nickname like “mac” or “uoft”.</p>`:'');
+  list.innerHTML=(S.length?`<p>${q?'Schools':'Schools with the most results'}</p>`+S.map(([n,c])=>`<button type="button" data-u="${esc(n)}">${badge(n)}<span>${esc(n)}<small>${fmt(c)} result${c===1?'':'s'}</small></span></button>`).join(''):'')
+   +(P.length?`<p>Programs</p>`+P.map(([n,pr,c])=>`<button type="button" data-u="${esc(n)}" data-p="${esc(pr)}">${badge(n)}<span>${esc(pr)}<small>${esc(short(n))} · ${fmt(c)} result${c===1?'':'s'}</small></span></button>`).join(''):'')
+   +(!S.length&&!P.length?`<p class="none">No results yet for “${esc(q)}”${ALLY()?'':' in Fall '+esc(filters.year)}. Try a nickname like “mac”, “uoft” or “laurier bba”.</p>`:'');
   list.hidden=false;}
  function hide(){list.hidden=true;}
  function state(){const u=filters.university,q=filters.query;tag.hidden=u==='All'&&!q;tag.innerHTML=tag.hidden?'':`${esc(q?q+' · '+short(u):short(u))}<button type="button" aria-label="Show all schools">✕</button>`;
