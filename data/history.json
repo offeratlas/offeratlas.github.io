@@ -422,24 +422,24 @@
 },
 {
 "date": "2026-12-03",
-"new": 46,
+"new": 47,
 "edited": 6,
-"total": 13858,
+"total": 13859,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
+"McMaster University|Mathematics and Statistics Gateway",
 "McMaster University|Life Science Gateway",
-"University of Alberta|Bachelor of Science in Engineering",
-"University of Calgary|Schulich School of Engineering"
+"University of Alberta|Bachelor of Science in Engineering"
 ],
 "offerCounts": {
 "McMaster University|Life Sciences Gateway": 5,
 "McMaster University|Kinesiology": 4,
+"McMaster University|Mathematics and Statistics Gateway": 3,
 "McMaster University|Life Science Gateway": 2,
 "University of Alberta|Bachelor of Science in Engineering": 2,
 "University of Calgary|Schulich School of Engineering": 2,
 "University of Waterloo|Kinesiology": 2,
-"McMaster University|Mathematics and Statistics Gateway": 2,
 "Western University|Social Sciences (Economics)": 1,
 "University of Waterloo|Physical Sciences": 1,
 "University of Ottawa|Commerce (Accounting) (French immersion)": 1,
