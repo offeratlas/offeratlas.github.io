@@ -1,9 +1,9 @@
 {
  "checked": "2026-12-03",
- "reports": 13841,
- "namesTidied": 2452,
- "distinctNames": 3565,
- "needsAttention": 156,
+ "reports": 13508,
+ "namesTidied": 2356,
+ "distinctNames": 3325,
+ "needsAttention": 127,
  "newThisWeekNeedingAttention": 0,
  "examples": [
   {
@@ -14,26 +14,6 @@
    "recent": false,
    "problems": [
     "very long"
-   ]
-  },
-  {
-   "university": "University of Waterloo",
-   "raw": "d",
-   "shown": "D",
-   "reports": 3,
-   "recent": false,
-   "problems": [
-    "too short or no letters"
-   ]
-  },
-  {
-   "university": "Trent University",
-   "raw": "Law (LL.B.) Criminology (B.A.): Trent/Swansea Dual degree",
-   "shown": "Law (LL.B.) Criminology (B.A.): Trent/Swansea Dual Degree",
-   "reports": 2,
-   "recent": false,
-   "problems": [
-    "unknown short form \"LL\""
    ]
   },
   {
@@ -239,32 +219,12 @@
   },
   {
    "university": "McGill University",
-   "raw": "B.ed secondary education",
-   "shown": "B.ed Secondary Education",
-   "reports": 1,
-   "recent": false,
-   "problems": [
-    "lowercase word \"ed\""
-   ]
-  },
-  {
-   "university": "McGill University",
    "raw": "B.Ed Secondary School SS",
    "shown": "B.Ed Secondary School SS",
    "reports": 1,
    "recent": false,
    "problems": [
     "unknown short form \"SS\""
-   ]
-  },
-  {
-   "university": "Trent University",
-   "raw": "Law (LL.B) Human Rights & Global Justice (B.A.): Trent/Swansea Dual Degree",
-   "shown": "Law (LL.B) Human Rights & Global Justice (B.A.): Trent/Swansea Dual Degree",
-   "reports": 1,
-   "recent": false,
-   "problems": [
-    "unknown short form \"LL\""
    ]
   },
   {
@@ -528,16 +488,6 @@
    ]
   },
   {
-   "university": "Wilfrid Laurier University",
-   "raw": "Game Development (BFAA)",
-   "shown": "Game Development (BFAA)",
-   "reports": 1,
-   "recent": null,
-   "problems": [
-    "unknown short form \"BFAA\""
-   ]
-  },
-  {
    "university": "McGill University",
    "raw": "Bachelor of Arts (prob gonna do Political science?)",
    "shown": "Bachelor of Arts (Prob Gonna Do Political Science?)",
@@ -585,16 +535,6 @@
    "recent": null,
    "problems": [
     "unknown short form \"GCM\""
-   ]
-  },
-  {
-   "university": "York University",
-   "raw": "IBBA",
-   "shown": "IBBA",
-   "reports": 1,
-   "recent": null,
-   "problems": [
-    "unknown short form \"IBBA\""
    ]
   },
   {
@@ -789,16 +729,6 @@
    ]
   },
   {
-   "university": "Queen’s University",
-   "raw": "Queen's University - Computer Engineering or Electrical Engineering - Innovation - including optional internship (BASc)",
-   "shown": "Queen's University – Computer Engineering or Electrical Engineering – Innovation – Including Optional Internship (BASc)",
-   "reports": 1,
-   "recent": false,
-   "problems": [
-    "very long"
-   ]
-  },
-  {
    "university": "Western University",
    "raw": "MN: Medical Sciences (BMSc and BSc)",
    "shown": "MN: Medical Sciences (BMSc and BSc)",
@@ -807,6 +737,78 @@
    "problems": [
     "unknown short form \"MN\""
    ]
+  },
+  {
+   "university": "Western University",
+   "raw": "Western University - MN: Medical Sciences (BMSc & BSc)",
+   "shown": "MN: Medical Sciences (BMSc & BSc)",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unknown short form \"MN\""
+   ]
+  },
+  {
+   "university": "University of Guelph-Humber",
+   "raw": "Honours Bachelor of Applied Science in Kinesiology AND Diploma in Fitness and Health Promotion",
+   "shown": "Honours Bachelor of Applied Science in Kinesiology AND Diploma in Fitness and Health Promotion",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unknown short form \"AND\""
+   ]
+  },
+  {
+   "university": "University of Ottawa",
+   "raw": "UO: Biology\n\n(Honours, co-op, French immersion stream)",
+   "shown": "UO: Biology (Honours, Co-op, French Immersion Stream)",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unknown short form \"UO\""
+   ]
+  },
+  {
+   "university": "University of Ottawa",
+   "raw": "University of Ottawa - UO: Honours Bachelor of Health Science",
+   "shown": "UO: Honours Bachelor of Health Science",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unknown short form \"UO\""
+   ]
+  },
+  {
+   "university": "Western University",
+   "raw": "MN: Health Sciences (Health Sciences with Biology)",
+   "shown": "MN: Health Sciences (Health Sciences with Biology)",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unknown short form \"MN\""
+   ]
+  },
+  {
+   "university": "Toronto Metropolitan University",
+   "raw": "Nursing @ TMU George Brown Site",
+   "shown": "Nursing @ TMU George Brown Site",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unusual symbols"
+   ]
+  },
+  {
+   "university": "Toronto Metropolitan University",
+   "raw": "Nursing @TMU main site",
+   "shown": "Nursing @TMU Main Site",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unusual symbols"
+   ]
   }
- ]
+ ],
+ "hiddenNotOfficial": 335,
+ "hiddenThisYear": 17
 }
