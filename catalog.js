@@ -1,4 +1,5 @@
-import {officialProgramMap} from './official-programs.js?v=oa63';
+import {officialProgramMap,unstatedPrograms} from './official-programs.js?v=oa64';
+const UNSTATED=new Set(unstatedPrograms);
 // Presentation grouping only. Source records and identities stay unchanged in storage.
 const fold=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 const common={cs:'Computer Science','comp sci':'Computer Science',compsci:'Computer Science','computer sci':'Computer Science',math:'Mathematics','honours math':'Mathematics',bmos:'Management and Organizational Studies','management organizational studies':'Management and Organizational Studies','med sci':'Medical Sciences',medsci:'Medical Sciences','medical science':'Medical Sciences','health sci':'Health Sciences',healthsci:'Health Sciences','health science':'Health Sciences','life sci':'Life Sciences',lifesci:'Life Sciences','life science':'Life Sciences','biomedical science':'Biomedical Sciences','bio med science':'Biomedical Sciences','business admin':'Business Administration','business administration':'Business Administration','comp eng':'Computer Engineering','computer engineer':'Computer Engineering','computer enginnering':'Computer Engineering','mech eng':'Mechanical Engineering','soft eng':'Software Engineering','eng 1':'Engineering I','engineering 1':'Engineering I','computer science 1':'Computer Science I','rotman':'Rotman Commerce','rotman comm':'Rotman Commerce','rotmans commerce':'Rotman Commerce','rotman commercec':'Rotman Commerce'};
@@ -104,12 +105,15 @@ export function buildProgramCatalog(rawPrograms,rawReports,sources){
   if(!m){for(const label of [p.name,submitted]){const hit=tokMap.get(institution+'|'+tokKey(normalizeProgram(label,institution)));if(hit){m=hit;break;}}}
   if(!m){clean=normalizeProgram(submitted,institution);const tk=tokKey(clean);if(!tk||clean==='Program unstated'||tk.length<3||tk.split(' ').every(w=>PLACE.has(w)))clean=null;}
   return {sourceProgram,p,institution,submitted,m,clean};};
- const resolved=rawReports.map(resolve),cleanCount=new Map();
+ const resolved=rawReports.map(resolve),cleanCount=new Map(),hidden=[];
  for(const x of resolved)if(x.clean){const k=x.institution+'|'+tokKey(x.clean);cleanCount.set(k,(cleanCount.get(k)||0)+1);}
  rawReports.forEach((r,i)=>{const {sourceProgram,p,institution,submitted,m,clean}=resolved[i];
   const university=r.university||p.university||'University of Waterloo';
   const reported=!m&&!!clean&&cleanCount.get(institution+'|'+tokKey(clean))>=REPORTED_MIN;
   const isSourceCollection=!m&&!reported;
+  // Only reports matched to an official program name are shown. Blank, gibberish, ambiguous or unmatched
+  // program answers are left out (listed in `hidden` so the daily name check can report them).
+  if(UNSTATED.has(sourceProgram)||!m){hidden.push({university,submitted,sourceProgram,year:r.year});return;}
   const name=m?(NAME_FIX[m.id]||m.name):reported?tidyName(clean):'Source reports without a single program assignment';
   const id=m?'OFFICIAL_'+institution+'__'+fold(m.name).replaceAll(' ','_'):reported?'REPORTED_'+institution+'__'+tokKey(clean).replaceAll(' ','_'):'SOURCE_'+institution;
   if(!groups.has(id))groups.set(id,{...p,id,name,displayName:name,slugName:m?m.name:name,university,institutionId:institution,aliases:[],sourcePrograms:[],isSourceCollection,url:m?.url||p.url,reportedName:reported,verification:m?'Official catalog match':reported?'Reported program name':'Source records',verificationNote:m?'Mapped to the official university program name. '+m.reason+'. Source wording is preserved in evidence.':reported?'Grouped from how applicants wrote the program name. It is not matched to an official university program yet, so the name may be informal or combine related programs.':'The source does not yet identify one official program confidently. These records remain searchable and browsable without becoming invented program names.',officialCatalog:m?.catalog,officialChecked:m?.checked,admissionNote:m?.admissionNote,unavailableIntakes:m?.unavailableIntakes});
@@ -117,5 +121,5 @@ export function buildProgramCatalog(rawPrograms,rawReports,sources){
   const studyMode=r.studyMode&&['Co-op','Non-co-op','Unstated'].includes(r.studyMode)?r.studyMode:inferStudyMode(submitted);
   views.push({...r,sourceProgram,program:id,programName:name,university,institutionId:institution,submittedProgram:tidySubmitted(submitted,university),rawSubmittedProgram:submitted,averageLabel:tidyLabel(r.averageLabel),studyMode,programVerified:!!m,isSourceCollection,reviewFlags:[...(r.reviewFlags||[]),...(m?.unavailableIntakes?.includes(r.year)?['Reported intake conflicts with the official admission pause. Source claim is preserved, not authenticated.']:[])]});
  });
- return {programs:[...groups.values()],reports:views};
+ return {programs:[...groups.values()],reports:views,hidden};
 }
