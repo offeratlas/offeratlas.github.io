@@ -419,5 +419,21 @@
 "Ontario Tech University|Human Health Science": 1,
 "University of Waterloo|Environmental sciences-Ecology (co op)": 1
 }
+},
+{
+"date": "2026-12-03",
+"new": 3,
+"edited": 0,
+"total": 13815,
+"programs": [
+"Western University|Social Sciences (Economics)",
+"University of Waterloo|Physical Sciences",
+"McMaster University|Life Sciences Gateway"
+],
+"offerCounts": {
+"Western University|Social Sciences (Economics)": 1,
+"University of Waterloo|Physical Sciences": 1,
+"McMaster University|Life Sciences Gateway": 1
+}
 }
 ]
