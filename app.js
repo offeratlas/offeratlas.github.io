@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa50';
-import {initEntering} from './entering.js?v=oa50';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa50';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa50';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa50';
+import {layoutDots} from './plot.js?v=oa51';
+import {initEntering} from './entering.js?v=oa51';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa51';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa51';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa51';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -236,7 +236,7 @@ function setRange(a,b){$('#minimum').value=a;$('#maximum').value=b;$('#minimum')
 function syncExtras(){const lo=$('#avg-lo'),hi=$('#avg-hi');if(!lo)return;lo.value=filters.minimum;hi.value=filters.maximum;const a=(filters.minimum/100*100),b=(filters.maximum/100*100);$('#avg-track-fill').style.cssText=`left:${a}%;right:${100-b}%`;$('#avg-readout').textContent=filters.minimum===0&&filters.maximum===100?'Any average':`${filters.minimum}% – ${filters.maximum}%`;for(const btn of document.querySelectorAll('[data-avg]')){const [x,y]=btn.dataset.avg.split('-').map(Number);btn.setAttribute('aria-pressed',String(x===filters.minimum&&y===filters.maximum));}
  const d=defaultFilters(),n=['sourceType','studyMode','month','outcome','curriculum','applicantGroup','province','citizenship','residenceCountry','includeUnquantified'].filter(k=>String(filters[k])!==String(d[k])).length;const c=$('#more-count');c.textContent=n;c.hidden=!n;}
 function filterSummary(){const el=$('#filter-summary');if(!el)return;const d=defaultFilters(),parts=[filters.year==='All'?'All years':'Fall '+filters.year,filters.university==='All'?'All schools':filters.university];if(filters.programs.length)parts.push(filters.programs.length+' program'+(filters.programs.length>1?'s':''));if(filters.minimum!==0||filters.maximum!==100)parts.push(filters.minimum+'–'+filters.maximum+'%');const more=['sourceType','studyMode','month','outcome','curriculum','applicantGroup','province','citizenship','residenceCountry','includeUnquantified'].filter(k=>String(filters[k])!==String(d[k])).length;if(more)parts.push('+'+more+' more');el.textContent=parts.join(' · ')+' · '+fmt(lastRows.length)+' reports';}
-function afterRender(){syncExtras();writeUrl();filterSummary();const y=filters.year,cy=String(archiveInfo.currentYear||2027);if(loadState.coreLoaded&&!ALLY()&&y!==cy)requestArchive({quiet:false});}
+function afterRender(){document.dispatchEvent(new Event('oa:rendered'));syncExtras();writeUrl();filterSummary();const y=filters.year,cy=String(archiveInfo.currentYear||2027);if(loadState.coreLoaded&&!ALLY()&&y!==cy)requestArchive({quiet:false});}
 // Credits
 function credits(){const el=$('#credits-list');if(!el)return;const seen=new Map();for(const d of datasets){if(!seen.has(d.spreadsheetId))seen.set(d.spreadsheetId,{title:d.title,url:d.url.split('#')[0],years:[]});seen.get(d.spreadsheetId).years.push(d.year);}
  const reddit=(refreshAudit.reddit?.sources||['https://www.reddit.com/r/OntarioGrade12s/','https://www.reddit.com/r/uwaterloo/']);
@@ -544,7 +544,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa50',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa51',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
@@ -680,3 +680,49 @@ window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));window
  if(url.receipt&&rmap.has(url.receipt)){setView('explorer');evidence(url.receipt);}
  if(sp.get('cp')){const id=sp.get('cp');if(!pmap.has(id)||!(progReports().get(id)||[]).some(r=>r.year===CUR())){if(!ALLY())await requestArchive({quiet:true});if(cmp.scope==='cur')cmp.scope='recent';}if(!cmp.programs.includes(id))cmp.programs.unshift(id);saveCmp();setView('compare');}
  if(sp.get('share')){const id=sp.get('share');if(!ALLY())await requestArchive({quiet:true});setView('explorer');shareProgram(id);}})();
+
+/* Phone only: search bar pinned to the bottom while the "Averages by program" chart is on screen.
+   It fades to see-through while you scroll and comes back when you touch it. */
+(()=>{const panel=$('#average-panel');if(!panel)return;
+ const NICK={uoft:'University of Toronto',mac:'McMaster',uw:'University of Waterloo',waterloo:'University of Waterloo',wlu:'Wilfrid Laurier',laurier:'Wilfrid Laurier',uo:'University of Ottawa',uottawa:'University of Ottawa',tmu:'Toronto Metropolitan',ryerson:'Toronto Metropolitan',queens:"Queen's",ontech:'Ontario Tech',uwo:'Western',ubc:'University of British Columbia',sfu:'Simon Fraser',uvic:'University of Victoria',uofa:'University of Alberta',mcgill:'McGill'};
+ const bar=document.createElement('div');bar.className='bsearch idle';bar.hidden=true;
+ bar.innerHTML=`<div class="bsearch-list" hidden></div><div class="bsearch-box"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="bsearch-tag" hidden></span><input type="search" enterkeyhint="search" autocomplete="off" aria-label="Find a school or program in the chart"><button type="button" class="bsearch-x" aria-label="Clear" hidden>✕</button></div>`;
+ document.body.appendChild(bar);
+ const inp=bar.querySelector('input'),list=bar.querySelector('.bsearch-list'),tag=bar.querySelector('.bsearch-tag'),clr=bar.querySelector('.bsearch-x');
+ const phone=matchMedia('(max-width:760px)');let onScreen=false,idleT=0;
+ const short=u=>u.replace(/^University of /,'').replace(/ University$/,'');
+ const words=t=>t.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+ const nick=w=>NICK[w.replace(/[^a-z]/g,'')];
+ function pool(){return filterReports({...filters,university:'All',query:'',programs:[]}).filter(r=>!r.isSourceCollection);}
+ function hits(q){const ws=words(q),rows=pool(),u=new Map(),p=new Map();
+  for(const r of rows){u.set(r.university,(u.get(r.university)||0)+1);const k=r.university+'\u0001'+r.programName;p.set(k,(p.get(k)||0)+1);}
+  const ok=(text,uni)=>ws.every(w=>{const n=nick(w);if(n)return uni.includes(n);return words(text).some(x=>x.startsWith(w));});
+  const S=[...u].filter(([n])=>ok(n,n)).sort((a,b)=>b[1]-a[1]),P=[...p].map(([k,c])=>{const [n,pr]=k.split('\u0001');return [n,pr,c];}).filter(([n,pr])=>ok(pr+' '+n,n)).sort((a,b)=>b[2]-a[2]);
+  return {S:q?S.slice(0,4):S.slice(0,6),P:q?P.slice(0,6):[]};}
+ const badge=n=>`<i>${esc(short(n).replace(/[^A-Z]/g,'').slice(0,3)||short(n).slice(0,2))}</i>`;
+ function show(){const q=inp.value.trim(),{S,P}=hits(q);
+  list.innerHTML=(S.length?`<p>${q?'Schools':'Schools with the most results'}</p>`+S.map(([n,c])=>`<button type="button" data-u="${esc(n)}">${badge(n)}<span>${esc(n)}<small>${fmt(c)} results</small></span></button>`).join(''):'')
+   +(P.length?`<p>Programs</p>`+P.map(([n,pr,c])=>`<button type="button" data-u="${esc(n)}" data-p="${esc(pr)}">${badge(n)}<span>${esc(pr)}<small>${esc(short(n))} · ${fmt(c)} results</small></span></button>`).join(''):'')
+   +(!S.length&&!P.length?`<p class="none">No results yet for “${esc(q)}”${ALLY()?'':' in Fall '+esc(filters.year)}. Try a nickname like “mac” or “uoft”.</p>`:'');
+  list.hidden=false;}
+ function hide(){list.hidden=true;}
+ function state(){const u=filters.university,q=filters.query;tag.hidden=u==='All'&&!q;tag.innerHTML=tag.hidden?'':`${esc(q?q+' · '+short(u):short(u))}<button type="button" aria-label="Show all schools">✕</button>`;
+  inp.placeholder=u==='All'?'Find a school or program':'Search '+short(u)+' programs';clr.hidden=!inp.value;}
+ function pick(u,p){filters.university=u;filters.query=p||'';inp.value='';hide();inp.blur();sync();render();state();panel.scrollIntoView({block:'start',behavior:'smooth'});}
+ function wake(){bar.classList.remove('idle');clearTimeout(idleT);idleT=0;}
+ function rest(){clearTimeout(idleT);idleT=setTimeout(()=>{idleT=0;if(document.activeElement!==inp&&list.hidden)bar.classList.add('idle');},1800);}
+ function place(){bar.hidden=!(phone.matches&&onScreen);if(bar.hidden)hide();}
+ new IntersectionObserver(es=>{const was=onScreen;onScreen=es.some(e=>e.isIntersecting);place();if(onScreen&&!was){wake();rest();}},{threshold:0.05}).observe(panel);
+ phone.addEventListener?.('change',place);
+ addEventListener('scroll',()=>{if(document.activeElement!==inp&&list.hidden&&!idleT){bar.classList.add('idle');}},{passive:true});
+ bar.addEventListener('pointerdown',wake);
+ inp.addEventListener('focus',()=>{wake();show();});inp.addEventListener('input',()=>{clr.hidden=!inp.value;show();});
+ inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';hide();inp.blur();rest();}if(e.key==='Enter'){const b=list.querySelector('button');if(b)b.click();}});
+ inp.addEventListener('blur',()=>setTimeout(()=>{if(!bar.contains(document.activeElement)){hide();rest();}},150));
+ clr.addEventListener('click',()=>{inp.value='';clr.hidden=true;inp.focus();show();});
+ list.addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(b)pick(b.dataset.u,b.dataset.p);});
+ tag.addEventListener('click',e=>{if(e.target.closest('button'))pick('All','');});
+ document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target)){hide();rest();}});
+ const old=window.__oaAfter;document.addEventListener('oa:rendered',state);state();
+ setInterval(()=>{if(!bar.hidden)state();},1500);
+})();
