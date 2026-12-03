@@ -105,14 +105,15 @@ export function buildProgramCatalog(rawPrograms,rawReports,sources){
   if(!m){for(const label of [p.name,submitted]){const hit=tokMap.get(institution+'|'+tokKey(normalizeProgram(label,institution)));if(hit){m=hit;break;}}}
   if(!m){clean=normalizeProgram(submitted,institution);const tk=tokKey(clean);if(!tk||clean==='Program unstated'||tk.length<3||tk.split(' ').every(w=>PLACE.has(w)))clean=null;}
   return {sourceProgram,p,institution,submitted,m,clean};};
- const resolved=rawReports.map(resolve),cleanCount=new Map();
+ const resolved=rawReports.map(resolve),cleanCount=new Map(),hidden=[];
  for(const x of resolved)if(x.clean){const k=x.institution+'|'+tokKey(x.clean);cleanCount.set(k,(cleanCount.get(k)||0)+1);}
  rawReports.forEach((r,i)=>{const {sourceProgram,p,institution,submitted,m,clean}=resolved[i];
   const university=r.university||p.university||'University of Waterloo';
   const reported=!m&&!!clean&&cleanCount.get(institution+'|'+tokKey(clean))>=REPORTED_MIN;
   const isSourceCollection=!m&&!reported;
-  // No program given (blank, gibberish or only a school name): treated as unreliable and left out.
-  if(UNSTATED.has(sourceProgram)||(!m&&!clean))return;
+  // Only reports matched to an official program name are shown. Blank, gibberish, ambiguous or unmatched
+  // program answers are left out (listed in `hidden` so the daily name check can report them).
+  if(UNSTATED.has(sourceProgram)||!m){hidden.push({university,submitted,sourceProgram,year:r.year});return;}
   const name=m?(NAME_FIX[m.id]||m.name):reported?tidyName(clean):'Source reports without a single program assignment';
   const id=m?'OFFICIAL_'+institution+'__'+fold(m.name).replaceAll(' ','_'):reported?'REPORTED_'+institution+'__'+tokKey(clean).replaceAll(' ','_'):'SOURCE_'+institution;
   if(!groups.has(id))groups.set(id,{...p,id,name,displayName:name,slugName:m?m.name:name,university,institutionId:institution,aliases:[],sourcePrograms:[],isSourceCollection,url:m?.url||p.url,reportedName:reported,verification:m?'Official catalog match':reported?'Reported program name':'Source records',verificationNote:m?'Mapped to the official university program name. '+m.reason+'. Source wording is preserved in evidence.':reported?'Grouped from how applicants wrote the program name. It is not matched to an official university program yet, so the name may be informal or combine related programs.':'The source does not yet identify one official program confidently. These records remain searchable and browsable without becoming invented program names.',officialCatalog:m?.catalog,officialChecked:m?.checked,admissionNote:m?.admissionNote,unavailableIntakes:m?.unavailableIntakes});
@@ -120,5 +121,5 @@ export function buildProgramCatalog(rawPrograms,rawReports,sources){
   const studyMode=r.studyMode&&['Co-op','Non-co-op','Unstated'].includes(r.studyMode)?r.studyMode:inferStudyMode(submitted);
   views.push({...r,sourceProgram,program:id,programName:name,university,institutionId:institution,submittedProgram:tidySubmitted(submitted,university),rawSubmittedProgram:submitted,averageLabel:tidyLabel(r.averageLabel),studyMode,programVerified:!!m,isSourceCollection,reviewFlags:[...(r.reviewFlags||[]),...(m?.unavailableIntakes?.includes(r.year)?['Reported intake conflicts with the official admission pause. Source claim is preserved, not authenticated.']:[])]});
  });
- return {programs:[...groups.values()],reports:views};
+ return {programs:[...groups.values()],reports:views,hidden};
 }

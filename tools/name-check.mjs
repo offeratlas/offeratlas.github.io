@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { buildProgramCatalog, tidyName, CANON, SMALL } from '../catalog.js';
 
 const snap = JSON.parse(readFileSync('snapshot.json', 'utf8'));
-const { reports } = buildProgramCatalog(snap.programs, snap.reports, snap.reportSources);
+const { reports, hidden } = buildProgramCatalog(snap.programs, snap.reports, snap.reportSources);
 const src = snap.reportSources;
 const today = new Date(), dayMs = 864e5;
 const recent = r => { const d = Date.parse(src[r.source]?.reportDate || ''); return d && today - d <= 7 * dayMs; };
@@ -44,8 +44,11 @@ const result = {
   needsAttention: flagged.length,
   newThisWeekNeedingAttention: flagged.filter(x => x.recent).length,
   examples: flagged.slice(0, 80),
+  hiddenNotOfficial: hidden.length,
+  hiddenThisYear: hidden.filter(h => h.year === Math.max(...reports.map(r => r.year))).length,
 };
 writeFileSync('data/name-quality.json', JSON.stringify(result, null, 1));
+console.log(`hidden (no official program match): ${hidden.length} reports`);
 console.log(`names: ${reports.length} reports, ${fixed} tidied for display, ${flagged.length} distinct names still need a rule ` +
   `(${result.newThisWeekNeedingAttention} from this week)`);
 for (const x of flagged.filter(x => x.recent).slice(0, 25)) console.log(`  NEW  ${x.university}: "${x.shown}" — ${x.problems.join(', ')}`);
