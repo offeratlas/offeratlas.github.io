@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa59';
-import {initEntering} from './entering.js?v=oa59';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa59';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa59';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa59';
+import {layoutDots} from './plot.js?v=oa60';
+import {initEntering} from './entering.js?v=oa60';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa60';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa60';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa60';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -483,34 +483,105 @@ function gsGo(i){const x=gsItems[i];if(!x)return;$('#search-dialog').close();con
  else if(k==='uni'){filters.university=v;filters.programs=[];sync();picker();render();setView('explorer');$('#workspace').scrollIntoView({behavior:'auto'});}}
 async function gsOpen(){gc('search-open','Open search',true);const d=$('#search-dialog');if(!d.open)d.showModal();$('#gs-input').value='';gsSearch();$('#gs-input').focus();await loadMap();gsSearch();}
 // ---- Weekly recap image ----------------------------------------------------
-async function weeklyRecap(){gc('weekly-recap','Weekly recap image',true);const cy=CUR(),today=torDay(Date.now()),start=today-6*864e5,inWeek=t=>{const d=torDay(t);return d>=start&&d<=today;};
+async function weeklyRecap(){gc('weekly-recap','Weekly recap image',true);try{await document.fonts?.ready;}catch{}const cy=CUR(),today=torDay(Date.now()),start=today-6*864e5,inWeek=t=>{const d=torDay(t);return d>=start&&d<=today;};
  const cur=reports.filter(r=>r.year===cy).map(r=>[r,subTime(r)]).filter(x=>x[1]),wk=cur.filter(x=>inWeek(x[1]));
  const offers=wk.filter(([r])=>r.outcome==='Offer'),rej=wk.filter(([r])=>r.outcome==='Rejected').length;
- const byProg=new Map();for(const [r] of offers){const k=r.isSourceCollection?(r.submittedProgram||r.programName)+'|'+r.university:r.program;const e=byProg.get(k)||{n:0,name:r.isSourceCollection?(r.submittedProgram||r.programName):r.programName,uni:r.university};e.n++;byProg.set(k,e);}
- const top=[...byProg.values()].sort((a,b)=>b.n-a.n).slice(0,4);
- const firstSeen=new Map();for(const [r,t] of cur)if(r.outcome==='Offer'&&!r.isSourceCollection){const f=firstSeen.get(r.program);if(!f||t<f.t)firstSeen.set(r.program,{t,name:r.programName,uni:r.university});}
- const firsts=[...firstSeen.values()].filter(f=>inWeek(f.t)).slice(0,4);
- const dayCount=Array(7).fill(0);for(const [,t] of wk)dayCount[new Date(torDay(t)).getUTCDay()]++;const busiest=dayCount.indexOf(Math.max(...dayCount));
- const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
- const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F='Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif';
- const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#162840');g.addColorStop(1,'#0b1626');x.fillStyle=g;x.fillRect(0,0,1080,1350);
- x.fillStyle='#d6f46a';x.beginPath();x.roundRect(80,80,80,80,22);x.fill();x.fillStyle='#162840';x.font=`900 50px ${F}`;x.textAlign='center';x.fillText('↗',120,138);x.textAlign='left';
- x.fillStyle='#fff';x.font=`850 40px ${F}`;x.fillText('OFFER ATLAS',184,118);x.fillStyle='#9fb0c6';x.font=`600 28px ${F}`;x.fillText(`Weekly recap · ${dShort(start)}–${dShort(today)}`,184,156);
- x.font=`850 78px ${F}`;x.fillStyle='#fff';x.fillText('This week in ',80,290);{const w=x.measureText('This week in ').width;x.fillStyle='#e0314b';x.fillText('Canadian',80+w,290);}x.fillStyle='#d6f46a';x.fillText(`Fall ${cy} admissions`,80,378);
- const box=(lab,val,bx,by,w,col)=>{x.fillStyle='#21385a';x.beginPath();x.roundRect(bx,by,w,170,26);x.fill();x.fillStyle='#9fb0c6';x.font=`700 24px ${F}`;x.fillText(lab,bx+30,by+52);x.fillStyle=col;x.font=`850 70px ${F}`;x.fillText(val,bx+30,by+136);};
- box('NEW REPORTS',fmt(wk.length),80,430,290,'#fff');box('OFFERS',fmt(offers.length),395,430,290,'#4fd69c');box('REJECTIONS',fmt(rej),710,430,290,'#ff7d92');
- let y=680;x.fillStyle='#9fb0c6';x.font=`700 26px ${F}`;x.fillText('MOST NEW OFFERS',80,y);y+=20;
- const fit=(t,w)=>{let s=t;while(x.measureText(s).width>w&&s.length>4)s=s.slice(0,-2);return s===t?t:s.trimEnd()+'…';};
- if(!top.length){y+=60;x.fillStyle='#b8c4d6';x.font=`600 34px ${F}`;x.fillText('No offers reported yet this week.',80,y);}
- for(const t of top){y+=74;x.fillStyle='#fff';x.font=`750 36px ${F}`;x.fillText(fit(t.name,700),80,y);x.fillStyle='#9fb0c6';x.font=`500 26px ${F}`;x.fillText(fit(t.uni,700),80,y+32);x.fillStyle='#4fd69c';x.font=`850 40px ${F}`;x.textAlign='right';x.fillText(`+${t.n}`,1000,y+10);x.textAlign='left';y+=26;}
- const LIMIT=1205;y+=56;if(firsts.length&&y+70<LIMIT){x.fillStyle='#9fb0c6';x.font=`700 26px ${F}`;x.fillText('FIRST OFFERS OF THE CYCLE',80,y);x.fillStyle='#fff';x.font=`600 30px ${F}`;for(const f of firsts){if(y+44>LIMIT-40)break;y+=44;x.fillText(fit(`★ ${f.name} · ${f.uni}`,920),80,y);}y+=12;}
- if(wk.length&&y+50<=LIMIT){y+=50;x.fillStyle='#b8c4d6';x.font=`600 30px ${F}`;x.fillText(`Busiest day: ${DAYS[busiest]}`,80,y);}
- x.fillStyle='#d6f46a';x.font=`800 38px ${F}`;x.fillText('offeratlas.github.io',80,1270);x.fillStyle='#8193ab';x.font=`500 22px ${F}`;x.fillText('Self-reported & unverified · data: r/OntarioGrade12s spreadsheet',80,1306);
- const blob=await new Promise(r=>c.toBlob(r,'image/png')),url=URL.createObjectURL(blob),file=new File([blob],`offer-atlas-weekly-recap-${new Date(today).toISOString().slice(0,10)}.png`,{type:'image/png'});
- const d=$('#share-dialog');$('#share-img').src=url;$('#share-title').textContent=`Weekly recap · ${dShort(start)}–${dShort(today)}`;$('#share-img').alt='Weekly recap image';
- $('#share-download').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click();};
- const can=navigator.canShare&&navigator.canShare({files:[file]});$('#share-native').hidden=!can;$('#share-native').onclick=()=>navigator.share({files:[file],title:'Offer Atlas weekly recap'}).catch(()=>{});
- $('#share-size').textContent='Sized for Instagram feed posts (1080×1350). Covers the last 7 days of reports.';if(!d.open)d.showModal();}
+ const byProg=new Map();for(const [r] of offers){const k=r.isSourceCollection?(r.submittedProgram||r.programName)+'|'+r.university:r.program;const e=byProg.get(k)||{n:0,id:r.isSourceCollection?null:r.program,name:r.isSourceCollection?(r.submittedProgram||r.programName):r.programName,uni:r.university};e.n++;byProg.set(k,e);}
+ const top=[...byProg.values()].sort((a,b)=>b.n-a.n);
+ const shortU=u=>u.replace(/^University of /,'').replace(/ University$/,'').replace(/^Wilfrid /,'').replace('Toronto Metropolitan','TMU');
+ const iso=new Date(today).toISOString().slice(0,10),days=[];for(let i=20;i>=0;i--)days.push(new Date(today-i*864e5).toISOString().slice(0,10));
+ const per=new Map();for(const [r] of cur){if(r.outcome!=='Offer'||!r.decisionDate||!days.includes(r.decisionDate))continue;const m=per.get(r.decisionDate)||new Map();m.set(r.university,(m.get(r.university)||0)+1);per.set(r.decisionDate,m);}
+ const dayInfo=days.map(d=>{const m=per.get(d)||new Map(),tot=[...m.values()].reduce((a,b)=>a+b,0),best=[...m].sort((a,b)=>b[1]-a[1])[0]||['',0];return {d,tot,top:best[0],k:best[1]};});
+ const {rounds}=roundsData(),latest=rounds.length?rounds.filter(r=>Date.parse(rounds[0].to)-Date.parse(r.to)<=864e5).slice(0,3):[];
+ const range=`${dShort(start)}–${dShort(today)}`,F='"Reddit Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif';
+ const C={bg:'#0f1f38',card:'#1a2d4c',lime:'#d6f26b',green:'#47d98f',red:'#ff5d73',purple:'#8b6bff',muted:'#9fb0c6',white:'#f4f7fb'};
+ const mk=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle=C.bg;x.fillRect(0,0,1080,1350);return [c,x];};
+ const fit=(x,t,w)=>{let s=String(t);while(x.measureText(s).width>w&&s.length>4)s=s.slice(0,-2);return s===String(t)?s:s.trimEnd()+'…';};
+ const head=(x,lines)=>{x.fillStyle=C.lime;x.beginPath();x.roundRect(76,72,72,72,18);x.fill();x.fillStyle=C.bg;x.font=`900 42px ${F}`;x.textAlign='center';x.fillText('↗',112,123);x.textAlign='left';
+  x.fillStyle=C.white;x.font=`800 32px ${F}`;x.fillText('OFFER ATLAS',170,104);x.fillStyle=C.muted;x.font=`600 24px ${F}`;x.fillText(`Weekly recap · ${range}`,170,138);
+  let y=250;for(const ln of lines){let px=76;x.font=`900 70px ${F}`;for(const [t,col] of ln){x.fillStyle=col;x.fillText(t,px,y);px+=x.measureText(t).width;}y+=80;}return y-30;};
+ const stats=(x,y)=>{[['NEW REPORTS',fmt(wk.length),C.white],['OFFERS',fmt(offers.length),C.green],['REJECTIONS',fmt(rej),C.red]].forEach(([l,v,col],i)=>{const bx=76+i*316;x.fillStyle=C.card;x.beginPath();x.roundRect(bx,y,296,150,22);x.fill();x.fillStyle=C.muted;x.font=`700 21px ${F}`;x.fillText(l,bx+26,y+44);x.fillStyle=col;x.font=`900 64px ${F}`;x.fillText(v,bx+26,y+118);});return y+150;};
+ const foot=x=>{x.fillStyle=C.lime;x.font=`800 36px ${F}`;x.fillText('offeratlas.github.io',76,1262);x.fillStyle=C.muted;x.font=`500 20px ${F}`;x.fillText('Self-reported & unverified · data: r/OntarioGrade12s + r/BCGrade12s spreadsheets',76,1298);};
+ const bars=(x,y,h,n)=>{const ds=dayInfo.slice(-n),mx=Math.max(1,...ds.map(d=>d.tot)),gap=8,w=(928-gap*(n-1))/n;ds.forEach((d,i)=>{const bh=Math.max(4,d.tot/mx*h),bx=76+i*(w+gap);x.fillStyle=d.k>=ROUND_MIN?C.purple:'#3a4f73';x.beginPath();x.roundRect(bx,y+h-bh,w,bh,[6,6,0,0]);x.fill();
+   const prev=ds[i-1];if(d.k>=ROUND_MIN&&d.tot/mx>.45&&!(prev&&prev.top===d.top&&prev.k>=ROUND_MIN)){x.fillStyle=C.white;x.font=`800 19px ${F}`;x.textAlign='center';x.fillText(shortU(d.top),bx+w/2,y+h-bh-10);x.textAlign='left';}});
+  x.fillStyle='#ffffff30';x.fillRect(76,y+h,928,3);x.fillStyle=C.muted;x.font=`600 20px ${F}`;x.fillText(dShort(Date.parse(ds[0].d+'T12:00:00Z')),76,y+h+32);x.textAlign='right';x.fillText(dShort(Date.parse(ds[ds.length-1].d+'T12:00:00Z')),1004,y+h+32);x.textAlign='center';x.fillText('offers reported per day · ',470,y+h+32);x.textAlign='left';x.fillStyle=C.purple;x.font=`800 20px ${F}`;x.fillText('purple = round',470+x.measureText('offers reported per day · ').width/2,y+h+32);return y+h+44;};
+ const rowsOut=(x,y,items,color)=>{for(const [a,b,v] of items){x.fillStyle=C.white;x.font=`800 32px ${F}`;x.fillText(fit(x,a,720),76,y+34);x.fillStyle=C.muted;x.font=`500 22px ${F}`;x.fillText(fit(x,b,720),76,y+66);x.fillStyle=color;x.font=`900 36px ${F}`;x.textAlign='right';x.fillText(v,1004,y+44);x.textAlign='left';x.fillStyle='#ffffff12';x.fillRect(76,y+86,928,2);y+=96;}return y;};
+ // 1 · Admission rounds
+ const [c1,x1]=mk();let y=head(x1,[[['Admission rounds',C.white]],[['this week',C.purple]]]);y=stats(x1,y+10);y=bars(x1,y+60,250,21);
+ if(latest.length)rowsOut(x1,y+20,latest.map(r=>[r.uni,r.from===r.to?dShort(Date.parse(r.to+'T12:00:00Z')):`${dShort(Date.parse(r.from+'T12:00:00Z'))} & ${dShort(Date.parse(r.to+'T12:00:00Z'))}`,`${fmt(r.rs.length)} offers`]),C.purple);
+ else{x1.fillStyle=C.muted;x1.font=`600 32px ${F}`;x1.fillText('No big rounds (8+ offers from one school in a day) yet.',76,y+70);}foot(x1);
+ // 2 · The full week
+ const [c2,x2]=mk();y=head(x2,[[['This week in ',C.white],['Canadian',C.red]],[[`Fall ${cy} admissions`,C.lime]]]);y=stats(x2,y+10);y=bars(x2,y+50,170,14);
+ x2.fillStyle=C.muted;x2.font=`800 22px ${F}`;x2.fillText('MOST NEW OFFERS',76,y+50);rowsOut(x2,y+62,top.slice(0,3).map(t=>[t.name,t.uni,`+${fmt(t.n)}`]),C.green);if(!top.length){x2.fillStyle=C.muted;x2.font=`600 32px ${F}`;x2.fillText('No offers reported yet this week.',76,y+120);}foot(x2);
+ // 3 · Offer ranges
+ const [c3,x3]=mk();y=head(x3,[[['What averages ',C.white],['got in',C.lime]]]);
+ [['NEW REPORTS',fmt(wk.length),C.white],['OFFERS',fmt(offers.length),C.green],['REJECTIONS',fmt(rej),C.red]].reduce((px,[l,v,col])=>{x3.font=`900 40px ${F}`;const vw=x3.measureText(v).width;x3.font=`700 17px ${F}`;const lw=x3.measureText(l).width,w=vw+lw+52;x3.fillStyle=C.card;x3.beginPath();x3.roundRect(px,y+10,w,64,16);x3.fill();x3.fillStyle=col;x3.font=`900 40px ${F}`;x3.fillText(v,px+18,y+56);x3.fillStyle=C.muted;x3.font=`700 17px ${F}`;x3.fillText(l,px+30+vw,y+52);return px+w+14;},76);
+ x3.fillStyle=C.muted;x3.font=`600 28px ${F}`;x3.fillText('Lowest to highest offer this cycle · ● = middle',76,y+126);
+ const progs=top.filter(t=>t.id).slice(0,6).map(t=>({...t,a:reports.filter(r=>r.program===t.id&&r.year===cy&&r.outcome==='Offer'&&Number.isFinite(r.average)&&r.average>=60).map(r=>r.average).sort((p,q)=>p-q)})).filter(t=>t.a.length);
+ const lo=Math.min(85,Math.floor(Math.min(...progs.map(t=>t.a[0]),90))),X=v=>76+(Math.max(lo,v)-lo)/(100-lo)*928;let yy=y+176;
+ for(const t of progs){const m=median(t.a);x3.fillStyle=C.white;x3.font=`800 28px ${F}`;const nm=fit(x3,t.name,560);x3.fillText(nm,76,yy);x3.fillStyle=C.muted;x3.font=`600 21px ${F}`;x3.fillText(fit(x3,shortU(t.uni),300),86+(x3.font=`800 28px ${F}`,x3.measureText(nm).width),yy);x3.fillStyle=C.lime;x3.font=`900 28px ${F}`;x3.textAlign='right';x3.fillText(m.toFixed(1)+'%',1004,yy);x3.textAlign='left';
+  x3.fillStyle=C.card;x3.beginPath();x3.roundRect(76,yy+16,928,34,17);x3.fill();x3.fillStyle='#47d98f99';x3.beginPath();x3.roundRect(X(t.a[0]),yy+23,Math.max(20,X(t.a[t.a.length-1])-X(t.a[0])),20,10);x3.fill();x3.fillStyle=C.lime;x3.beginPath();x3.arc(X(m),yy+33,17,0,7);x3.fill();yy+=104;}
+ if(!progs.length){x3.fillStyle=C.muted;x3.font=`600 32px ${F}`;x3.fillText('No offers with averages this week yet.',76,yy);}
+ else{x3.fillStyle=C.muted;x3.font=`600 20px ${F}`;[lo,(lo+100)/2,100].forEach((v,i)=>{x3.textAlign=i===0?'left':i===2?'right':'center';x3.fillText(Math.round(v)+'%',X(v),yy-20);});x3.textAlign='left';}foot(x3);
+ // 3 · Offer season check-in
+ const firstBySchool=new Map(),firstByProg=new Map(),cnt=new Map();for(const [r] of cur){if(r.outcome!=='Offer'||!r.decisionDate||r.decisionDate>iso)continue;const fu=firstBySchool.get(r.university);if(!fu||r.decisionDate<fu)firstBySchool.set(r.university,r.decisionDate);if(r.isSourceCollection)continue;const fp=firstByProg.get(r.program);if(!fp||r.decisionDate<fp.d)firstByProg.set(r.program,{d:r.decisionDate,name:r.programName,uni:r.university});cnt.set(r.program,(cnt.get(r.program)||0)+1);}
+ const ds=d=>dShort(Date.parse(d+'T12:00:00Z')),wkStart=new Date(start).toISOString().slice(0,10);
+ const [c4,x4]=mk();y=head(x4,[[['Offer season ',C.white],['check-in',C.lime]]]);y=stats(x4,y+10);
+ x4.fillStyle=C.lime;x4.font=`900 150px ${F}`;x4.fillText(fmt(firstBySchool.size),76,y+180);const nw=x4.measureText(fmt(firstBySchool.size)).width;x4.fillStyle=C.white;x4.font=`800 38px ${F}`;x4.fillText('schools have started',76+nw+26,y+130);x4.fillText('sending offers',76+nw+26,y+176);
+ x4.fillStyle=C.muted;x4.font=`800 22px ${F}`;x4.fillText('NEWEST TO START',76,y+262);
+ [...firstBySchool].sort((p,q)=>q[1].localeCompare(p[1])).slice(0,5).forEach(([u,d],i)=>{const yy=y+290+i*92;x4.fillStyle=i?'#3a4f73':C.lime;x4.beginPath();x4.arc(90,yy+38,12,0,7);x4.fill();x4.fillStyle=C.white;x4.font=`800 32px ${F}`;x4.fillText(fit(x4,u,620),124,yy+50);x4.fillStyle=i?C.muted:C.lime;x4.font=`800 28px ${F}`;x4.textAlign='right';x4.fillText(`since ${ds(d)}`,1004,yy+50);x4.textAlign='left';x4.fillStyle='#ffffff12';x4.fillRect(76,yy+80,928,2);});foot(x4);
+ // 4 · First offers this week
+ const firsts=[...firstByProg].filter(([,f])=>f.d>=wkStart).map(([id,f])=>({...f,n:cnt.get(id)||0})).sort((p,q)=>q.n-p.n).slice(0,6);
+ const [c5,x5]=mk();y=head(x5,[[['First offers are ',C.white],['out',C.lime]]]);y=stats(x5,y+10);
+ x5.fillStyle=C.muted;x5.font=`800 22px ${F}`;x5.fillText('PROGRAMS THAT GOT THEIR FIRST OFFER THIS WEEK',76,y+70);
+ if(firsts.length)rowsOut(x5,y+86,firsts.map(f=>[f.name,`${f.uni} · first offer ${ds(f.d)}`,fmt(f.n)]),C.green);else{x5.fillStyle=C.muted;x5.font=`600 32px ${F}`;x5.fillText('No programs got their first offer this week.',76,y+150);}foot(x5);
+ // 6 · One big number
+ const last7=dayInfo.slice(-7),mx7=Math.max(1,...last7.map(d=>d.tot)),busy=last7.reduce((p,q)=>q.tot>p.tot?q:p,last7[0]);
+ const [c6,x6]=mk();head(x6,[]);x6.fillStyle=C.muted;x6.font=`800 22px ${F}`;x6.fillText('OFFERS REPORTED THIS WEEK',76,240);
+ x6.fillStyle=C.lime;x6.font=`900 330px ${F}`;x6.fillText(fmt(offers.length),60,530);x6.fillStyle=C.muted;x6.font=`700 34px ${F}`;x6.fillText(`${fmt(wk.length)} new reports · `,76,600);{const w=x6.measureText(`${fmt(wk.length)} new reports · `).width;x6.fillStyle=C.red;x6.fillText(`${fmt(rej)} rejections`,76+w,600);}
+ const px=i=>96+i/6*888,py=v=>940-v/mx7*230;x6.strokeStyle=C.purple;x6.lineWidth=10;x6.lineJoin='round';x6.lineCap='round';x6.beginPath();last7.forEach((d,i)=>i?x6.lineTo(px(i),py(d.tot)):x6.moveTo(px(i),py(d.tot)));x6.stroke();
+ last7.forEach((d,i)=>{const hot=d===busy;x6.fillStyle=hot?C.lime:C.purple;x6.beginPath();x6.arc(px(i),py(d.tot),hot?17:10,0,7);x6.fill();x6.fillStyle=C.muted;x6.font=`600 20px ${F}`;x6.textAlign='center';x6.fillText(new Date(d.d+'T12:00:00Z').toLocaleDateString('en-CA',{weekday:'short',timeZone:'UTC'}),px(i),990);x6.textAlign='left';});
+ x6.fillStyle=C.white;x6.font=`800 40px ${F}`;x6.fillText('Busiest day: ',76,1080);{const w=x6.measureText('Busiest day: ').width;x6.fillStyle=C.lime;x6.fillText(ds(busy.d),76+w,1080);const w2=x6.measureText(ds(busy.d)).width;x6.fillStyle=C.white;x6.fillText(`, ${fmt(busy.tot)} offers`,76+w+w2,1080);}
+ if(busy.top){x6.fillStyle=C.muted;x6.font=`600 32px ${F}`;x6.fillText(`mostly ${shortU(busy.top)}`,76,1126);}foot(x6);
+ // 7 · Offer heatmap
+ const tot7=new Map();for(const d of last7){const m=per.get(d.d)||new Map();for(const [u,k] of m)tot7.set(u,(tot7.get(u)||0)+k);}const hs=[...tot7].sort((p,q)=>q[1]-p[1]).slice(0,6).map(([u])=>u);
+ const hmx=Math.max(1,...hs.flatMap(u=>last7.map(d=>(per.get(d.d)||new Map()).get(u)||0)));
+ const [c7,x7]=mk();y=head(x7,[[['When each school ',C.white],['sent offers',C.lime]]]);
+ [['NEW REPORTS',fmt(wk.length),C.white],['OFFERS',fmt(offers.length),C.green],['REJECTIONS',fmt(rej),C.red]].reduce((pxx,[l,v,col])=>{x7.font=`900 40px ${F}`;const vw=x7.measureText(v).width;x7.font=`700 17px ${F}`;const lw=x7.measureText(l).width,w=vw+lw+52;x7.fillStyle=C.card;x7.beginPath();x7.roundRect(pxx,y+10,w,64,16);x7.fill();x7.fillStyle=col;x7.font=`900 40px ${F}`;x7.fillText(v,pxx+18,y+56);x7.fillStyle=C.muted;x7.font=`700 17px ${F}`;x7.fillText(l,pxx+30+vw,y+52);return pxx+w+14;},76);
+ const gx=300,cw=(1004-gx-6*10)/7,gy=y+140;last7.forEach((d,i)=>{x7.fillStyle=C.muted;x7.font=`700 22px ${F}`;x7.textAlign='center';x7.fillText(new Date(d.d+'T12:00:00Z').toLocaleDateString('en-CA',{weekday:'short',timeZone:'UTC'}),gx+i*(cw+10)+cw/2,gy);x7.textAlign='left';});
+ hs.forEach((u,j)=>{const ry=gy+24+j*(cw+12);x7.fillStyle=C.white;x7.font=`800 28px ${F}`;x7.fillText(fit(x7,shortU(u),210),76,ry+cw/2+10);last7.forEach((d,i)=>{const k=(per.get(d.d)||new Map()).get(u)||0,bx=gx+i*(cw+10);x7.fillStyle=k?`rgba(214,242,107,${.18+.82*k/hmx})`:C.card;x7.beginPath();x7.roundRect(bx,ry,cw,cw,14);x7.fill();if(k){x7.fillStyle=k/hmx>.5?C.bg:C.white;x7.font=`900 26px ${F}`;x7.textAlign='center';x7.fillText(fmt(k),bx+cw/2,ry+cw/2+9);x7.textAlign='left';}});});
+ x7.fillStyle=C.muted;x7.font=`600 24px ${F}`;x7.fillText(hs.length?'Number = offers reported for that day':'No dated offers this week yet.',76,gy+40+Math.max(1,hs.length)*(cw+12));foot(x7);
+ const slides=await Promise.all([[c1,'Admission rounds'],[c4,'Offer season'],[c5,'First offers'],[c2,'The full week'],[c6,'One big number'],[c7,'Offer heatmap'],[c3,'What averages got in']].map(async([c,t],i)=>{const blob=await new Promise(r=>c.toBlob(r,'image/png'));return {title:t,url:URL.createObjectURL(blob),file:new File([blob],`offer-atlas-${iso}-${i+1}-${t.toLowerCase().replace(/[^a-z]+/g,'-')}.png`,{type:'image/png'})};}));
+ recapCarousel(slides,range);}
+// ---- Weekly recap: rotating 3D carousel ----
+let rc=null;const RC_MS=3200;
+function recapCarousel(slides,range){let d=$('#rc-dialog');if(!d){d=document.createElement('dialog');d.id='rc-dialog';d.className='rc-dialog';d.setAttribute('aria-label','Weekly recap images');
+  d.innerHTML=`<div class="rc-top"><div><b>Weekly recap</b><span class="rc-range"></span></div><button type="button" class="rc-pause" aria-label="Pause">❚❚</button><button type="button" class="rc-close" aria-label="Close">×</button></div>
+  <div class="rc-stage"><div class="rc-ring"></div><button type="button" class="rc-arrow prev" aria-label="Previous image">‹</button><button type="button" class="rc-arrow next" aria-label="Next image">›</button></div>
+  <div class="rc-dots"></div><p class="rc-title"></p><div class="rc-actions"><button type="button" class="db-primary rc-share">Share…</button><button type="button" class="db-ghost rc-dl">Download this</button><button type="button" class="db-ghost rc-dlall">Download all</button></div><p class="fine rc-note">New images every week · Instagram size (1080×1350)</p>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{const t=e.target;if(t===d||t.closest('.rc-close')){d.close();return;}if(t.closest('.rc-arrow.prev')){rcGo(rc.i-1,true);return;}if(t.closest('.rc-arrow.next')){rcGo(rc.i+1,true);return;}if(t.closest('.rc-pause')){rcPause(!rc.paused);return;}
+   const card=t.closest('.rc-card');if(card&&!rc.dragged){rcGo(+card.dataset.i,true);return;}const dot=t.closest('[data-rc-dot]');if(dot){rcGo(+dot.dataset.rcDot,true);return;}
+   const s=rc.slides[rc.i];if(t.closest('.rc-dl')){const a=document.createElement('a');a.href=s.url;a.download=s.file.name;a.click();}
+   if(t.closest('.rc-dlall'))rc.slides.forEach((x,k)=>setTimeout(()=>{const a=document.createElement('a');a.href=x.url;a.download=x.file.name;a.click();},k*400));
+   if(t.closest('.rc-share'))navigator.share({files:[s.file],title:'Offer Atlas weekly recap'}).catch(()=>{});});
+  d.addEventListener('close',()=>clearInterval(rc?.timer));
+  d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rcGo(rc.i+1,true);if(e.key==='ArrowLeft')rcGo(rc.i-1,true);});
+  const stage=d.querySelector('.rc-stage');stage.addEventListener('mouseenter',()=>{rc.hover=true;});stage.addEventListener('mouseleave',()=>{rc.hover=false;});
+  let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX;rc.dragged=false;rc.hold=true;});stage.addEventListener('pointerup',e=>{rc.hold=false;if(sx!==null&&Math.abs(e.clientX-sx)>40){rc.dragged=true;rcGo(rc.i+(e.clientX<sx?1:-1),true);}sx=null;});stage.addEventListener('pointercancel',()=>{rc.hold=false;sx=null;});}
+ d.querySelector('.rc-range').textContent=range;
+ d.querySelector('.rc-ring').innerHTML=slides.map((s,i)=>`<button type="button" class="rc-card" data-i="${i}" aria-label="${esc(s.title)}"><img src="${s.url}" alt="Weekly recap: ${esc(s.title)}" draggable="false"></button>`).join('');
+ d.querySelector('.rc-dots').innerHTML=slides.map((s,i)=>`<button type="button" data-rc-dot="${i}" aria-label="Show ${esc(s.title)}"></button>`).join('');
+ const can=navigator.canShare&&navigator.canShare({files:[slides[0].file]});d.querySelector('.rc-share').hidden=!can;
+ clearInterval(rc?.timer);rc={slides,i:0,paused:matchMedia('(prefers-reduced-motion: reduce)').matches,hover:false,hold:false,dragged:false};rcLayout();rcPause(rc.paused);
+ rc.timer=setInterval(()=>{if(!rc.paused&&!rc.hover&&!rc.hold&&d.open)rcGo(rc.i+1);},RC_MS);if(!d.open)d.showModal();requestAnimationFrame(rcLayout);}
+function rcGo(i,user){const n=rc.slides.length;rc.i=(i%n+n)%n;rcLayout();if(user){clearInterval(rc.timer);const d=$('#rc-dialog');rc.timer=setInterval(()=>{if(!rc.paused&&!rc.hover&&!rc.hold&&d.open)rcGo(rc.i+1);},RC_MS);}}
+function rcPause(p){rc.paused=p;const b=$('#rc-dialog .rc-pause');b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?'Play':'Pause');}
+function rcLayout(){const d=$('#rc-dialog'),n=rc.slides.length;d.querySelectorAll('.rc-card').forEach((c,i)=>{let o=i-rc.i;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
+  const st=d.querySelector('.rc-stage'),W=st.clientWidth,cw=c.offsetWidth||360,want=cw*.7+2*cw*.42,k=W?Math.max(.45,Math.min(1,(W/2-cw*.18)/want)):1,dx=Math.sign(o)*(a?(cw*.7+(a-1)*cw*.42)*k:0);c.style.transform=`translateX(calc(-50% + ${dx}px)) translateZ(${-a*90}px) rotateY(${o*-28}deg) scale(${1-a*.13})`;c.style.zIndex=String(20-a);c.style.opacity=a>3?'0':String(1-a*.16);c.style.pointerEvents=a>3?'none':'';c.classList.toggle('on',o===0);c.tabIndex=o===0?0:-1;});
+ d.querySelectorAll('[data-rc-dot]').forEach((b,i)=>b.setAttribute('aria-current',String(i===rc.i)));d.querySelector('.rc-title').textContent=`${rc.i+1} of ${n} · ${rc.slides[rc.i].title}`;}
+function var_sp(){const st=$('#rc-dialog .rc-stage'),w=st?.clientWidth||800,cw=st?.querySelector('.rc-card')?.offsetWidth||360;return Math.max(cw*.42,Math.min(cw*.72,w*.2));}
+addEventListener('resize',()=>{if($('#rc-dialog')?.open)rcLayout();});
 // ---- Events ----------------------------------------------------------------
 document.addEventListener('click',e=>{const t=e.target;
  const wp=t.closest('[data-wait-pick]');if(wp){wait.pid=wp.dataset.waitPick;store.set('offeratlas.wait',wait);$('#wait-search').value='';waitSuggest();waitRender();return;}
@@ -607,7 +678,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa59',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa60',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
