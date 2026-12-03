@@ -872,6 +872,63 @@ html[data-theme=dark] .bsearch-box{color:#e7edf5;border-color:#9fb0c6}
 html[data-theme=dark] .bsearch-list p,html[data-theme=dark] .bsearch-list button small,html[data-theme=dark] .bsearch-x{color:#9fb0c6}
 html[data-theme=dark] .bsearch-list button{color:#e7edf5}
 
+
+/* Your average on the chart */
+.you-box{display:flex;align-items:center;gap:12px;background:var(--ink,#162840);color:#fff;border-radius:16px;padding:12px 12px 12px 18px;margin:12px 0 14px}
+.you-box label{display:flex;flex-direction:column;line-height:1.2;font-size:16px}
+.you-box label small{color:#aebbd0;font-size:12.5px;font-weight:500;margin-top:2px}
+.you-box input{margin-left:auto;width:118px;border:0;border-radius:12px;padding:11px 12px;font:inherit;font-size:22px;font-weight:800;text-align:center;color:#162840;background:#fff}
+.you-box input:focus{outline:3px solid #b9a8ff}
+.you-clear{border:0;background:#ffffff26;color:#fff;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;flex:none}
+.you-line{position:absolute;top:-6px;bottom:0;width:0;border-left:2.5px dashed #5b3fd6;z-index:3;pointer-events:none}
+.you-line b{position:absolute;top:-6px;left:4px;font-size:11px;font-weight:800;color:#5b3fd6;white-space:nowrap}
+.you-verdict{display:block;margin:4px 0 2px;font-size:12px;font-weight:800;line-height:1.25}
+.you-verdict.up{color:#1f7a4f}.you-verdict.mid{color:#8a6510}.you-verdict.down{color:#b0303f}
+/* Admission rounds */
+.hero-rounds{align-self:stretch}
+.hero-rounds h3,.hc-rounds-m h3{margin:0;font-size:20px}
+.round-lead{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 16px;background:#5b3fd6;color:#fff;font:inherit;cursor:pointer;margin-bottom:14px}
+.round-lead .rl-when{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#d9d0ff}
+.round-lead strong{font-size:19px;line-height:1.2}
+.round-lead .rl-n{font-size:15px}.round-lead .rl-n b{font-size:24px;font-weight:900}
+.round-lead small{color:#e4ddff;font-size:12.5px;line-height:1.35}
+.round-lead em{font-style:normal;font-weight:800;font-size:13px;margin-top:6px}
+.round-strip{display:flex;align-items:flex-end;gap:3px;height:64px;border-bottom:1px solid #cfd6e0}
+.round-strip i{flex:1;background:#c5cddc;border-radius:2px 2px 0 0}
+.round-strip i.hot{background:#5b3fd6}
+.round-axis{display:flex;justify-content:space-between;font-size:11px;color:#5d6b80;margin:4px 0 10px}
+.round-list{list-style:none;margin:0;padding:0}
+.round-list button{display:flex;gap:10px;align-items:baseline;width:100%;border:0;border-top:1px solid #e3e8ef;background:none;padding:8px 0;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.round-list span{flex:none;width:96px;font-size:12.5px;color:#5d6b80}
+.round-list b{flex:1;min-width:0;font-size:14px}
+.round-list em{font-style:normal;font-weight:800;color:#5b3fd6}
+.hc-rounds-m{display:none}
+@media(max-width:1000px){.hero-rounds{display:none}.hc-rounds-m{display:flex}}
+/* This week: who is sending offers */
+.sender-bars{list-style:none;margin:0 0 10px;padding:0}
+.sender-bars button{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:8px;width:100%;border:0;background:none;padding:4px 0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.sender-bars span{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sender-bars i{display:block;height:10px;border-radius:5px;background:#2e8a5f;min-width:4px}
+.sender-bars b{font-size:13.5px}
+/* Offer season meter */
+.season-meter{height:12px;border-radius:6px;background:#e3e8ef;overflow:hidden}
+.season-meter i{display:block;height:100%;background:#2e8a5f;border-radius:6px}
+.season-cap{font-size:13px;color:#5d6b80;margin:6px 0 10px}
+.season-cap b{color:inherit}
+/* phone: chart straight after the title */
+@media(max-width:760px){.hero-simple .hero-links{display:none}#explorer-view>.section-head{display:none}.you-box{margin:10px 0 12px}.you-box input{width:96px}}
+html[data-theme=dark] .you-box{background:#24406b}
+html[data-theme=dark] .you-box input#you-avg{color:#e7edf5;background:#15233a}
+html[data-theme=dark] .round-strip i{background:#2f4566}
+html[data-theme=dark] .round-list button{border-color:#2f4566}
+html[data-theme=dark] .round-axis,html[data-theme=dark] .round-list span,html[data-theme=dark] .season-cap{color:#9fb0c6}
+html[data-theme=dark] .season-meter{background:#2f4566}
+html[data-theme=dark] .you-line{border-color:#b9a8ff}html[data-theme=dark] .you-line b,html[data-theme=dark] .round-list em{color:#b9a8ff}
+html[data-theme=dark] .you-verdict.up{color:#6fdcaa}html[data-theme=dark] .you-verdict.mid{color:#f2c879}html[data-theme=dark] .you-verdict.down{color:#ff8fa1}
+
+.hero-cards.in-results{margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+@media(max-width:760px){.hero-cards.in-results{grid-template-columns:1fr}}
+
 /* ==== DARK THEME (generated by tools/dark_theme.py) ==== */
 html[data-theme=dark]{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--blue:#7f9bff;--green:#3fbf8a;--red:#ff7d92;color-scheme:dark}
 html[data-theme=dark] body{background:var(--paper);color:var(--ink)}
@@ -1045,4 +1102,5 @@ html[data-theme=dark] .bsearch-x{background:#1b2c47}
 html[data-theme=dark] .bsearch.idle .bsearch-box{background:#15233a}
 html[data-theme=dark] .bsearch-list{background:#15233a}
 html[data-theme=dark] .bsearch-list button:active,html[data-theme=dark] .bsearch-list button:hover{background:#1b2c47}
+html[data-theme=dark] .you-box input{background:#15233a}
 /* ==== END DARK THEME ==== */
