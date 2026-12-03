@@ -422,9 +422,9 @@
 },
 {
 "date": "2026-12-03",
-"new": 38,
+"new": 46,
 "edited": 6,
-"total": 13850,
+"total": 13858,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
@@ -434,10 +434,12 @@
 ],
 "offerCounts": {
 "McMaster University|Life Sciences Gateway": 5,
-"McMaster University|Kinesiology": 3,
+"McMaster University|Kinesiology": 4,
 "McMaster University|Life Science Gateway": 2,
 "University of Alberta|Bachelor of Science in Engineering": 2,
 "University of Calgary|Schulich School of Engineering": 2,
+"University of Waterloo|Kinesiology": 2,
+"McMaster University|Mathematics and Statistics Gateway": 2,
 "Western University|Social Sciences (Economics)": 1,
 "University of Waterloo|Physical Sciences": 1,
 "University of Ottawa|Commerce (Accounting) (French immersion)": 1,
@@ -455,11 +457,14 @@
 "McMaster University|Business I": 1,
 "University of Ottawa|Bio Medical Science": 1,
 "University of Ottawa|Human Kinetics": 1,
-"University of Waterloo|Kinesiology": 1,
 "Toronto Metropolitan University|Undeclared Engineering": 1,
 "University of British Columbia · Vancouver / unstated|Arts": 1,
 "University of British Columbia · Vancouver / unstated|Science": 1,
-"University of British Columbia · Vancouver / unstated|Applied Science": 1
+"University of British Columbia · Vancouver / unstated|Applied Science": 1,
+"McMaster University|Environmental and Earth Sciences Gateway": 1,
+"University of Waterloo|Arts - Psychology": 1,
+"University of Waterloo|Science": 1,
+"McMaster University|Environmental and Earth Sciences": 1
 }
 }
 ]
