@@ -367,9 +367,9 @@
 },
 {
 "date": "2026-12-02",
-"new": 89,
+"new": 92,
 "edited": 38,
-"total": 13804,
+"total": 13807,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
@@ -379,7 +379,7 @@
 ],
 "offerCounts": {
 "McMaster University|Life Sciences Gateway": 14,
-"McMaster University|Kinesiology": 11,
+"McMaster University|Kinesiology": 12,
 "McMaster University|Medical Radiation Sciences": 5,
 "Wilfrid Laurier University|Business Administration": 4,
 "University of Waterloo|Biomedical Sciences": 3,
