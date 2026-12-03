@@ -367,9 +367,9 @@
 },
 {
 "date": "2026-12-02",
-"new": 88,
+"new": 89,
 "edited": 38,
-"total": 13803,
+"total": 13804,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
@@ -391,7 +391,7 @@
 "McMaster University|Life Sciences": 2,
 "McMaster University|Life Science Gateway": 2,
 "University of Waterloo|Planning": 2,
-"University of Waterloo|Life Sciences (Biology)": 1,
+"University of Waterloo|Life Sciences (Biology)": 2,
 "Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1,
 "Ontario Tech University|Mechanical Engineering (BEng/BEngM)": 1,
 "Ontario Tech University|Nuclear Engineering (coop)": 1,
