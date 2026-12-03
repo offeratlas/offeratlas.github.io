@@ -1,10 +1,10 @@
 {
  "checked": "2026-12-02",
- "results": 1040,
- "sheetRows": 1038,
+ "results": 1045,
+ "sheetRows": 1043,
  "duplicates": 0,
  "notInSheet": 8,
- "possibleRepeatSubmissions": 3,
+ "possibleRepeatSubmissions": 4,
  "repeats": [
   {
    "university": "University of Ottawa",
@@ -34,6 +34,16 @@
    "submitted": [
     "11/19/2026 15:43:01",
     "11/19/2026 15:44:36"
+   ]
+  },
+  {
+   "university": "McMaster University",
+   "program": "MEDICAL RADIATION SCIENCES",
+   "average": "94.17",
+   "decisionDate": "2026-12-02",
+   "submitted": [
+    "12/2/2026 16:00:12",
+    "12/2/2026 16:01:02"
    ]
   }
  ]

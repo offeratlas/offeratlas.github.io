@@ -367,9 +367,9 @@
 },
 {
 "date": "2026-12-02",
-"new": 77,
-"edited": 16,
-"total": 13792,
+"new": 82,
+"edited": 38,
+"total": 13797,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
@@ -379,7 +379,7 @@
 ],
 "offerCounts": {
 "McMaster University|Life Sciences Gateway": 14,
-"McMaster University|Kinesiology": 9,
+"McMaster University|Kinesiology": 10,
 "McMaster University|Medical Radiation Sciences": 5,
 "University of Waterloo|Biomedical Sciences": 3,
 "Wilfrid Laurier University|Business Administration": 3,
@@ -390,6 +390,7 @@
 "McMaster University|Business I (Finance)": 2,
 "McMaster University|Life Sciences": 2,
 "McMaster University|Life Science Gateway": 2,
+"University of Waterloo|Planning": 2,
 "University of Waterloo|Life Sciences (Biology)": 1,
 "Toronto Metropolitan University|Computer Engineering (Co-op Available)": 1,
 "Ontario Tech University|Mechanical Engineering (BEng/BEngM)": 1,
@@ -408,14 +409,15 @@
 "University of Waterloo|Life Scienceand Regular ) ( Biochemistry )": 1,
 "University of Waterloo|Science": 1,
 "University of Waterloo|Physical Sciences (Materials and Nanosciences)": 1,
-"University of Waterloo|Planning": 1,
 "McMaster University|Honours Medical Radiation Science": 1,
 "University of Waterloo|Honours Arts-History": 1,
 "University of Waterloo|Physical Sciences": 1,
 "University of Waterloo|Arts, Co-op": 1,
 "McMaster University|Life Sciences Gateway (Molecular Biology and Genetics Research Specialization)": 1,
 "McMaster University|Life Sciences Gateway (Life Sciences)": 1,
-"Wilfrid Laurier University|Laurier BBA": 1
+"Wilfrid Laurier University|Laurier BBA": 1,
+"Ontario Tech University|Human Health Science": 1,
+"University of Waterloo|Environmental sciences-Ecology (co op)": 1
 }
 }
 ]
