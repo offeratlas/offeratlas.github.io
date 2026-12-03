@@ -422,9 +422,9 @@
 },
 {
 "date": "2026-12-03",
-"new": 6,
-"edited": 0,
-"total": 13818,
+"new": 7,
+"edited": 2,
+"total": 13819,
 "programs": [
 "McMaster University|Life Science Gateway",
 "Western University|Social Sciences (Economics)",
@@ -437,7 +437,8 @@
 "Western University|Social Sciences (Economics)": 1,
 "University of Waterloo|Physical Sciences": 1,
 "McMaster University|Life Sciences Gateway": 1,
-"University of Ottawa|Commerce (Accounting) (French immersion)": 1
+"University of Ottawa|Commerce (Accounting) (French immersion)": 1,
+"McMaster University|Kinesiology": 1
 }
 }
 ]
