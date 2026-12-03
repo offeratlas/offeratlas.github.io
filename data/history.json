@@ -422,23 +422,24 @@
 },
 {
 "date": "2026-12-03",
-"new": 7,
+"new": 9,
 "edited": 2,
-"total": 13819,
+"total": 13821,
 "programs": [
 "McMaster University|Life Science Gateway",
+"McMaster University|Kinesiology",
 "Western University|Social Sciences (Economics)",
 "University of Waterloo|Physical Sciences",
-"McMaster University|Life Sciences Gateway",
-"University of Ottawa|Commerce (Accounting) (French immersion)"
+"McMaster University|Life Sciences Gateway"
 ],
 "offerCounts": {
 "McMaster University|Life Science Gateway": 2,
+"McMaster University|Kinesiology": 2,
 "Western University|Social Sciences (Economics)": 1,
 "University of Waterloo|Physical Sciences": 1,
 "McMaster University|Life Sciences Gateway": 1,
 "University of Ottawa|Commerce (Accounting) (French immersion)": 1,
-"McMaster University|Kinesiology": 1
+"Brock University|Medical Sciences": 1
 }
 }
 ]
