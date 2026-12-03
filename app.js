@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa58';
-import {initEntering} from './entering.js?v=oa58';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa58';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa58';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa58';
+import {layoutDots} from './plot.js?v=oa59';
+import {initEntering} from './entering.js?v=oa59';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa59';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa59';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa59';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -68,7 +68,7 @@ function roundsData(){const cy=CUR(),today=todayISO(),by=new Map(),day=new Map()
  const merged=[];for(const x of big){const last=merged[merged.length-1];const next=last&&last.uni===x.uni&&(Date.parse(x.d)-Date.parse(last.to))<=864e5;if(next){last.to=x.d;last.rs=last.rs.concat(x.rs);}else merged.push({uni:x.uni,from:x.d,to:x.d,rs:x.rs.slice()});}
  return {rounds:merged.sort((a,b)=>b.to.localeCompare(a.to)||b.rs.length-a.rs.length),day};}
 const shortDay=d=>new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
-const whenLabel=(f,t)=>{const n=Math.round((Date.parse(todayISO())-Date.parse(t))/864e5);const end=n===0?'today':n===1?'yesterday':shortDay(t);return f===t?end.charAt(0).toUpperCase()+end.slice(1):`${shortDay(f)} – ${end}`;};
+const whenLabel=(f,t)=>{if(f===t)return shortDay(t);const a=shortDay(f),b=shortDay(t);return a.split(' ')[0]===b.split(' ')[0]?`${a}–${b.split(' ')[1]}`:`${a} – ${b}`;};
 function roundsCard(){const els=[$('#hc-rounds'),$('#hc-rounds-m')].filter(Boolean);if(!els.length)return;const {rounds,day}=roundsData(),today=todayISO(),cy=CUR();
  const days=[];for(let i=20;i>=0;i--)days.push(new Date(Date.parse(today+'T12:00:00Z')-i*864e5).toISOString().slice(0,10));
  const perDay=new Map();for(const r of reports){if(r.year!==cy||r.outcome!=='Offer'||!r.decisionDate)continue;if(!perDay.has(r.decisionDate))perDay.set(r.decisionDate,new Map());const m=perDay.get(r.decisionDate);m.set(r.university,(m.get(r.university)||0)+1);}
@@ -77,12 +77,12 @@ function roundsCard(){const els=[$('#hc-rounds'),$('#hc-rounds-m')].filter(Boole
  const progList=rs=>{const c=new Map();for(const r of rs){const k=r.isSourceCollection?(r.submittedProgram||'Program not given'):r.programName;c.set(k,(c.get(k)||0)+1);}return [...c].sort((a,b)=>b[1]-a[1]);};
  RD={rounds,perDay,days};
  const tip=d=>{const m=perDay.get(d),n=day.get(d)||0;const top=m?[...m].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([u,k])=>`${esc(short(u))} ${fmt(k)}`).join(' · '):'';return `<b>${dlDate(d)}</b>${fmt(n)} offer${n===1?'':'s'} reported${hot.has(d)?' · <em>round</em>':''}${top?`<span>${top}</span>`:''}`;};
- const lead=rounds[0],recent=rounds.slice(1,4);RD.list=rounds;RD.progList=progList;
+ const lead=rounds[0],latest=lead?rounds.filter(r=>Date.parse(lead.to)-Date.parse(r.to)<=864e5).slice(0,4):[],recent=rounds.slice(latest.length,latest.length+3);RD.list=rounds;RD.progList=progList;
  const html=`<div class="rounds-head"><h3>Admission rounds</h3><span class="hc-sub">8+ offers from one school in a day · tap for programs</span></div>
- ${lead?`<button type="button" class="rl-open" data-round-open="0"><span class="rl-top"><span class="rl-when">${whenLabel(lead.from,lead.to)}</span><strong>${esc(lead.uni)}</strong></span><span class="rl-n"><b>${fmt(lead.rs.length)}</b> offers</span><small>${progList(lead.rs).slice(0,3).map(([p])=>esc(p)).join(' · ')} · all ${fmt(progList(lead.rs).length)} programs ›</small></button>`:'<p class="fine">No big rounds reported yet this cycle.</p>'}
+ ${latest.length?`<div class="rl-box"><p class="rl-head">Latest round${latest.length>1?'s':''}</p>${latest.map((r,i)=>`<button type="button" class="rl-row" data-round-open="${i}"><span class="rl-d">${whenLabel(r.from,r.to)}</span><strong><span class="rn-long">${esc(r.uni)}</span><span class="rn-short">${esc(short(r.uni))}</span></strong><b>${fmt(r.rs.length)}</b><em>offers ›</em><small>${progList(r.rs).slice(0,3).map(([p])=>esc(p)).join(' · ')}</small></button>`).join('')}</div>`:'<p class="fine">No big rounds reported yet this cycle.</p>'}
  <div class="round-chart"><div class="round-strip" aria-label="Offers reported per day, last 3 weeks">${days.map(d=>`<button type="button" class="rs-bar${hot.has(d)?' hot':''}" data-day="${d}" aria-label="${esc(dlDate(d))}: ${fmt(day.get(d)||0)} offers"><i style="height:${Math.max(3,(day.get(d)||0)/mx*100)}%"></i></button>`).join('')}</div><div class="round-tip" hidden></div></div>
  <div class="round-axis"><span>${shortDay(days[0])}</span><span>Offers per day · <i class="dot-hot"></i> round</span><span>Today</span></div>
- ${recent.length?`<ul class="round-list">${recent.map((r,j)=>`<li><button type="button" data-round-open="${j+1}"><span>${whenLabel(r.from,r.to)}</span><b><span class="rn-long">${esc(r.uni)}</span><span class="rn-short">${esc(short(r.uni))}</span></b><em>${fmt(r.rs.length)} ›</em></button></li>`).join('')}</ul>`:''}`;
+ ${recent.length?`<ul class="round-list">${recent.map((r,j)=>`<li><button type="button" data-round-open="${j+latest.length}"><span>${whenLabel(r.from,r.to)}</span><b><span class="rn-long">${esc(r.uni)}</span><span class="rn-short">${esc(short(r.uni))}</span></b><em>${fmt(r.rs.length)} ›</em></button></li>`).join('')}</ul>`:''}`;
  for(const el of els){el.innerHTML=html;el.querySelectorAll('.rs-bar').forEach(b=>b.dataset.tip=tip(b.dataset.day));}}
 let RD=null;
 function roundTip(bar,show){const box=bar.closest('.round-chart')?.querySelector('.round-tip');if(!box)return;if(!show){box.hidden=true;return;}box.innerHTML=bar.dataset.tip;box.hidden=false;
@@ -607,7 +607,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa58',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa59',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
