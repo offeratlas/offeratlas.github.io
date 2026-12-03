@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa54';
-import {initEntering} from './entering.js?v=oa54';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa54';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa54';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa54';
+import {layoutDots} from './plot.js?v=oa55';
+import {initEntering} from './entering.js?v=oa55';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa55';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa55';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa55';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -55,7 +55,7 @@ function youParts(rs,pct){if(!Number.isFinite(youAvg))return {line:'',verdict:''
  const line=`<span class="you-line" style="left:${pct(x)}%"><b>${edge.startsWith('←')?edge:''}you${edge.endsWith('→')?edge:''}</b></span>`;
  if(!off.length)return {line,verdict:''};const p=Math.round(off.filter(r=>r.average<youAvg).length/off.length*100);
  return {line,verdict:`<span class="you-verdict ${p>=50?'up':p>=25?'mid':'down'}">${p===0?'▼ Below every reported offer':p===100?'▲ Above every reported offer':(p>=50?'▲':'▼')+' Higher than '+p+'% of offers'}</span>`};}
-function youSetup(){const el=$('#you-avg');if(!el||el.dataset.ready)return;el.dataset.ready='1';const clr=$('.you-clear');
+function youSetup(){const el=$('#you-avg');if(!el||el.dataset.ready)return;el.dataset.ready='1';const clr=$('.you-clear');const box=el.closest('.you-box'),mark=()=>box?.classList.toggle('filled',!!el.value);mark();el.addEventListener('input',mark);clr?.addEventListener('click',()=>setTimeout(mark));
  const sync=()=>{el.value=Number.isFinite(youAvg)?String(youAvg):el.value;clr.hidden=!el.value;};
  if(Number.isFinite(youAvg))el.value=String(youAvg);clr.hidden=!el.value;
  el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9.]/g,'');const v=parseFloat(el.value);youAvg=v>=50&&v<=100?v:NaN;try{Number.isFinite(youAvg)?localStorage.setItem('offeratlas.you',youAvg):localStorage.removeItem('offeratlas.you');}catch{}clr.hidden=!el.value;averages(lastRows);});
@@ -69,18 +69,31 @@ function roundsData(){const cy=CUR(),today=todayISO(),by=new Map(),day=new Map()
  return {rounds:merged.sort((a,b)=>b.to.localeCompare(a.to)||b.rs.length-a.rs.length),day};}
 const shortDay=d=>new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
 const whenLabel=(f,t)=>{const n=Math.round((Date.parse(todayISO())-Date.parse(t))/864e5);const end=n===0?'today':n===1?'yesterday':shortDay(t);return f===t?end.charAt(0).toUpperCase()+end.slice(1):`${shortDay(f)} – ${end}`;};
-function roundsCard(){const els=[$('#hc-rounds'),$('#hc-rounds-m')].filter(Boolean);if(!els.length)return;const {rounds,day}=roundsData(),today=todayISO();
- const days=[];for(let i=20;i>=0;i--){const d=new Date(Date.parse(today+'T12:00:00Z')-i*864e5).toISOString().slice(0,10);days.push(d);}
+function roundsCard(){const els=[$('#hc-rounds'),$('#hc-rounds-m')].filter(Boolean);if(!els.length)return;const {rounds,day}=roundsData(),today=todayISO(),cy=CUR();
+ const days=[];for(let i=20;i>=0;i--)days.push(new Date(Date.parse(today+'T12:00:00Z')-i*864e5).toISOString().slice(0,10));
+ const perDay=new Map();for(const r of reports){if(r.year!==cy||r.outcome!=='Offer'||!r.decisionDate)continue;if(!perDay.has(r.decisionDate))perDay.set(r.decisionDate,new Map());const m=perDay.get(r.decisionDate);m.set(r.university,(m.get(r.university)||0)+1);}
  const hot=new Set();for(const r of rounds)for(const d of days)if(d>=r.from&&d<=r.to)hot.add(d);
- const mx=Math.max(1,...days.map(d=>day.get(d)||0));
- const progs=rs=>{const c=new Map();for(const r of rs)c.set(r.programName,(c.get(r.programName)||0)+1);return [...c].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n])=>esc(n)).join(' · ');};
- const lead=rounds[0],recent=rounds.slice(1,5);
- const html=`<h3>Admission rounds</h3><p class="hc-sub">Days when one school sent a batch of offers (${ROUND_MIN}+ reported for one day). Dates are when people say they got the offer.</p>
- ${lead?`<button type="button" class="round-lead" data-round-uni="${esc(lead.uni)}"><span class="rl-when">${whenLabel(lead.from,lead.to)}</span><strong>${esc(lead.uni)}</strong><span class="rl-n"><b>${fmt(lead.rs.length)}</b> offers reported</span><small>${progs(lead.rs)}</small><em>See ${esc(lead.uni.replace(/ University$/,'').replace(/^University of /,''))} on the chart →</em></button>`:'<p class="fine">No big rounds reported yet this cycle.</p>'}
- <div class="round-strip" aria-label="Offers reported per day, last 3 weeks">${days.map(d=>`<i class="${hot.has(d)?'hot':''}" style="height:${Math.max(3,(day.get(d)||0)/mx*100)}%" title="${shortDay(d)}: ${fmt(day.get(d)||0)} offers"></i>`).join('')}</div>
- <div class="round-axis"><span>${shortDay(days[0])}</span><span>Offers per day · purple = round</span><span>Today</span></div>
- ${recent.length?`<ul class="round-list">${recent.map(r=>`<li><button type="button" data-round-uni="${esc(r.uni)}"><span>${whenLabel(r.from,r.to)}</span><b>${esc(r.uni)}</b><em>${fmt(r.rs.length)}</em></button></li>`).join('')}</ul>`:''}`;
- for(const el of els)el.innerHTML=html;}
+ const mx=Math.max(1,...days.map(d=>day.get(d)||0)),short=u=>u.replace(/ University$/,'').replace(/^University of /,'');
+ const progList=rs=>{const c=new Map();for(const r of rs){const k=r.isSourceCollection?(r.submittedProgram||'Program not given'):r.programName;c.set(k,(c.get(k)||0)+1);}return [...c].sort((a,b)=>b[1]-a[1]);};
+ RD={rounds,perDay,days};
+ const tip=d=>{const m=perDay.get(d),n=day.get(d)||0;const top=m?[...m].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([u,k])=>`${esc(short(u))} ${fmt(k)}`).join(' · '):'';return `<b>${dlDate(d)}</b>${fmt(n)} offer${n===1?'':'s'} reported${hot.has(d)?' · <em>round</em>':''}${top?`<span>${top}</span>`:''}`;};
+ const lead=rounds[0],recent=rounds.slice(1,6);
+ const progsHtml=(r,i)=>`<div class="round-progs" id="rp-${i}" hidden><ul>${progList(r.rs).map(([p,k])=>`<li><span>${esc(p)}</span><b>${fmt(k)}</b></li>`).join('')}</ul><button type="button" class="hc-link" data-round-uni="${esc(r.uni)}">Show ${esc(short(r.uni))} on the chart →</button></div>`;
+ const html=`<h3>Admission rounds</h3><p class="hc-sub">When one school sends a batch of offers (${ROUND_MIN}+ reported on one day). Tap a school to see which programs.</p>
+ ${lead?`<div class="round-lead"><button type="button" class="rl-open" data-round-open="0" aria-expanded="false"><span class="rl-when">${whenLabel(lead.from,lead.to)}</span><strong>${esc(lead.uni)}</strong><span class="rl-n"><b>${fmt(lead.rs.length)}</b> offers reported</span><small>${progList(lead.rs).slice(0,3).map(([p])=>esc(p)).join(' · ')}</small><em>See all ${fmt(progList(lead.rs).length)} programs ▾</em></button>${progsHtml(lead,0)}</div>`:'<p class="fine">No big rounds reported yet this cycle.</p>'}
+ <div class="round-chart"><div class="round-strip" aria-label="Offers reported per day, last 3 weeks">${days.map(d=>`<button type="button" class="rs-bar${hot.has(d)?' hot':''}" data-day="${d}" aria-label="${esc(dlDate(d))}: ${fmt(day.get(d)||0)} offers"><i style="height:${Math.max(3,(day.get(d)||0)/mx*100)}%"></i></button>`).join('')}</div><div class="round-tip" hidden></div></div>
+ <div class="round-axis"><span>${shortDay(days[0])}</span><span>Offers per day · <i class="dot-hot"></i> round · hover a bar</span><span>Today</span></div>
+ ${recent.length?`<ul class="round-list">${recent.map((r,j)=>`<li><button type="button" data-round-open="${j+1}" aria-expanded="false"><span>${whenLabel(r.from,r.to)}</span><b>${esc(r.uni)}</b><em>${fmt(r.rs.length)} ▾</em></button>${progsHtml(r,j+1)}</li>`).join('')}</ul>`:''}`;
+ for(const el of els){el.innerHTML=html;el.querySelectorAll('.rs-bar').forEach(b=>b.dataset.tip=tip(b.dataset.day));}}
+let RD=null;
+function roundTip(bar,show){const box=bar.closest('.round-chart')?.querySelector('.round-tip');if(!box)return;if(!show){box.hidden=true;return;}box.innerHTML=bar.dataset.tip;box.hidden=false;
+ const c=bar.closest('.round-chart').getBoundingClientRect(),b=bar.getBoundingClientRect();const w=box.offsetWidth;box.style.left=Math.max(0,Math.min(c.width-w,b.left-c.left+b.width/2-w/2))+'px';}
+document.addEventListener('pointerover',e=>{const b=e.target.closest?.('.rs-bar');if(b)roundTip(b,true);});
+document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.rs-bar');if(b&&!b.contains(e.relatedTarget))roundTip(b,false);});
+document.addEventListener('focusin',e=>{const b=e.target.closest?.('.rs-bar');if(b)roundTip(b,true);});
+document.addEventListener('focusout',e=>{const b=e.target.closest?.('.rs-bar');if(b)roundTip(b,false);});
+document.addEventListener('click',e=>{const o=e.target.closest?.('[data-round-open]');if(o){const card=o.closest('.hc,.hero-rounds'),p=card?.querySelector('#rp-'+o.dataset.roundOpen);if(p){p.hidden=!p.hidden;o.setAttribute('aria-expanded',String(!p.hidden));const em=o.querySelector('em');if(em)em.textContent=em.textContent.replace(/[▾▴]$/,p.hidden?'▾':'▴');}return;}
+ const b=e.target.closest?.('.rs-bar');if(b&&matchMedia('(hover:none)').matches){const box=b.closest('.round-chart').querySelector('.round-tip');roundTip(b,box.hidden||box.dataset.day!==b.dataset.day);box.dataset.day=b.dataset.day;}});
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-round-uni]');if(!b)return;filters.university=b.dataset.roundUni;filters.query='';sync();render();$('#average-panel')?.scrollIntoView({behavior:'smooth',block:'start'});});
 function averages(rows){const groups=new Map();for(const r of rows){if(r.isSourceCollection)continue;if(!groups.has(r.program))groups.set(r.program,[]);groups.get(r.program).push(r);}const chosen=[...groups].sort((a,b)=>b[1].length-a[1].length).slice(0,filters.programs.length||8);const span=plotMax-plotMin,pct=x=>(x-plotMin)/span*100;let shown=0,outside=0;
 $('#average-chart').innerHTML=`<div class="plot-axis"><div>PROGRAM / SCHOOL</div><div class="axis-scale">${[0,25,50,75,100].map(x=>`<span style="left:${x}%">${(plotMin+span*x/100).toFixed(span<10?1:0)}</span>`).join('')}</div><div>MEDIAN</div></div>`+chosen.map(([pid,rs])=>{const p=pmap.get(pid),all=rs.filter(r=>Number.isFinite(r.average)),nums=all.filter(r=>r.average>=plotMin&&r.average<=plotMax),m=median(rs.filter(r=>r.outcome==='Offer').map(r=>r.average)),layout=layoutDots(nums,plotMin,plotMax);shown+=nums.length;outside+=all.length-nums.length;const useHist=PHONE.matches&&nums.length>24;const yp=youParts(rs,pct);const trackInner=useHist?histogram(pid,p,nums):layout.points.map(({record:r,x,y})=>`<button class="chart-point ${r.outcome}" data-record="${r.id}" style="left:${x}%;top:${y}px" title="${esc(p.name+' · '+r.averageLabel+'% · '+r.outcome+' · '+r.year)}" aria-label="Open evidence: ${esc(p.name+' '+r.averageLabel+'% '+r.outcome+' '+r.year)}"></button>`).join('');const rxBtn=`<button class="plot-remove" data-remove-program="${pid}" title="Remove from chart" aria-label="Remove ${esc(p.name+' at '+p.university)} from chart">×</button>`;return `<div class="plot-row${useHist?' is-hist':''}">${rxBtn}<div><button class="plot-name" data-only-program="${pid}">${esc(p.name)}<small>${esc(p.university)} · ${fmt(rs.length)} outcomes</small></button>${yp.verdict}<button class="plot-inspect" data-inspect-program="${pid}">${useHist?'List all reports ↗':'Expand all dots ↗'}</button><span class="row-tools">${starBtn(pid)}<button class="plot-share" data-share="${pid}">Share</button></span></div><div class="plot-track${useHist?' hist':''}" style="height:${useHist?HIST_H+8:layout.height}px">${useHist?trackInner:layout.points.map(({record:r,x,y})=>`<button class="chart-point ${r.outcome}" data-record="${r.id}" style="left:${x}%;top:${y}px" title="${esc(p.name+' · '+r.averageLabel+'% · '+r.outcome+' · '+r.year)}" aria-label="Open evidence: ${esc(p.name+' '+r.averageLabel+'% '+r.outcome+' '+r.year)}"></button>`).join('')}${m===null||m<plotMin||m>plotMax?'':`<span class="median-line" style="left:${pct(m)}%;height:100%"></span>`}${yp.line}<div class="track-axis" aria-hidden="true"><span>${plotMin}</span><span>${Math.round((plotMin+plotMax)/2)}</span><span>${plotMax}</span></div></div><div class="program-stat">${m===null?'—':m.toFixed(1)+'%'}<small>offer median</small></div></div>`;}).join('')+(chosen.length?'':'<p class="panel-note">No matching reports.</p>');$('#plot-note').textContent=`${fmt(shown)} individually selectable dots; ${fmt(outside)} numeric reports outside the zoom window. No per-program dot cap. Use Full range to include outliers. Vertical stacking separates nearby values; only the horizontal position represents the average. Medians use all filtered numeric offers.`;}
@@ -567,26 +580,29 @@ function qcSetup(){if(qcInit)return;qcInit=true;const avgEl=$('#qc-avg'),progEl=
 function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=torDay(Date.now()),start=today-6*864e5,isoStart=new Date(start).toISOString().slice(0,10);
  const wk=reports.filter(r=>r.year===cy).filter(r=>{const t=subTime(r);if(!t)return false;const d=torDay(t);return d>=start&&d<=today;});
  const offers=wk.filter(r=>r.outcome==='Offer'),rej=wk.filter(r=>r.outcome==='Rejected').length;
+ const by=new Map();for(const r of offers){const k=r.isSourceCollection?(r.submittedProgram||r.programName)+'|'+r.university:r.program;const e=by.get(k)||{n:0,name:r.isSourceCollection?(r.submittedProgram||r.programName):r.programName,uni:r.university};e.n++;by.set(k,e);}
+ const top=[...by.values()].sort((x,y)=>y.n-x.n).slice(0,3);
  const bySchool=new Map();for(const r of offers)bySchool.set(r.university,(bySchool.get(r.university)||0)+1);const schools=[...bySchool].sort((a,b)=>b[1]-a[1]).slice(0,5),smx=Math.max(1,...schools.map(x=>x[1]));
  const firsts=trackerRows().filter(r=>r.cls==='out'&&r.first&&r.first>=isoStart).sort((a,b)=>b.curN-a.curN).slice(0,3);
  el.innerHTML=`<h3>This week</h3><p class="hc-sub">New results in the last 7 days</p>
   <div class="hc-stats"><button type="button" data-wk-open="all"><b>${fmt(wk.length)}</b><span>new results</span></button><button type="button" data-wk-open="offer"><b class="ok">${fmt(offers.length)}</b><span>offers</span></button><button type="button" data-wk-open="rejected"><b class="bad">${fmt(rej)}</b><span>rejections</span></button></div>
-  ${schools.length?`<p class="hc-label">Who’s sending offers</p><ul class="sender-bars">${schools.map(([u,n])=>`<li><button type="button" data-round-uni="${esc(u)}"><span>${esc(u.replace(/ University$/,'').replace(/^University of /,''))}</span><i style="width:${n/smx*100}%"></i><b>${fmt(n)}</b></button></li>`).join('')}</ul>`:'<p class="fine">Quiet week so far.</p>'}
+  ${top.length?`<p class="hc-label">Most new offers</p><ol class="hc-list">${top.map(e=>`<li><span class="hc-nm"><b title="${esc(e.name)}">${esc(e.name)}</b><small>${esc(e.uni)}</small></span><em class="hc-plus">+${fmt(e.n)}</em></li>`).join('')}</ol>`:'<p class="fine">Quiet week so far.</p>'}
+  ${schools.length?`<p class="hc-label">Who’s sending offers</p><ul class="sender-bars">${schools.map(([u,n])=>`<li><button type="button" data-round-uni="${esc(u)}"><span>${esc(u.replace(/ University$/,'').replace(/^University of /,''))}</span><i style="width:${n/smx*100}%"></i><b>${fmt(n)}</b></button></li>`).join('')}</ul>`:''}
   ${firsts.length?`<p class="hc-label">First offers this week</p><ol class="hc-list">${firsts.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)} · first on ${shortDay(r.first)}</small></span><em class="hc-plus">${fmt(r.curN)}</em></li>`).join('')}</ol>`:''}
   <div class="hc-links"><button type="button" class="hc-link" data-wk-open="all">See all ${fmt(wk.length)} results →</button><button type="button" class="hc-link quiet" data-recap>Recap image</button></div>`;}
 function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerRows(),out=rows.filter(r=>r.cls==='out');
+ const pop=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,5);
  const big=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,20),bigOut=big.filter(r=>r.cls==='out').length;
- const st=new Map();for(const r of reports){if(r.year!==CUR()||r.outcome!=='Offer'||!r.decisionDate||r.decisionDate>todayISO())continue;const e=st.get(r.university)||[r.decisionDate,0];e[0]=r.decisionDate<e[0]?r.decisionDate:e[0];e[1]++;st.set(r.university,e);}const starters=[...st].map(([u,[d,n]])=>[u,d,n]).sort((a,b)=>b[1].localeCompare(a[1]));
- const waiting=rows.filter(r=>r.cls==='late'||r.cls==='soon').sort((a,b)=>(b.prevN-a.prevN)).slice(0,4);
+ const st=new Map();for(const r of reports){if(r.year!==CUR()||r.outcome!=='Offer'||!r.decisionDate||r.decisionDate>todayISO())continue;const e=st.get(r.university)||[r.decisionDate,0];e[0]=r.decisionDate<e[0]?r.decisionDate:e[0];e[1]++;st.set(r.university,e);}
+ const starters=[...st].map(([u,[d,n]])=>[u,d,n]).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,4);
  el.innerHTML=`<h3>Offer season</h3><p class="hc-sub"><strong>${fmt(out.length)}</strong> programs have reported Fall ${CUR()} offers so far</p>
-  ${ALLY()?`<div class="season-meter" aria-label="${bigOut} of ${big.length} of the most-reported programs have started"><i style="width:${big.length?bigOut/big.length*100:0}%"></i></div>
-  <p class="season-cap"><b>${bigOut} of ${big.length}</b> of the programs with the most reports (this year and last) have started sending offers</p>`:''}
-  <p class="hc-label">Schools that have started</p><ul class="hc-season">${starters.slice(0,5).map(([u,d,n])=>`<li><span class="hc-nm"><b>${esc(u)}</b><small>${fmt(n)} offers reported so far</small></span><em class="go">since ${shortDay(d)}</em></li>`).join('')}</ul>
-  ${ALLY()?(waiting.length?`<p class="hc-label">Still waiting on</p><ul class="hc-season">${waiting.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)}</small></span><em class="wait">${r.pFirst?'Last year: '+shortDay(r.pFirst):'—'}</em></li>`).join('')}</ul>`:'<p class="fine">Every program with past offers has started.</p>')
-   :'<p class="fine">Load all years to see which big programs are still waiting and when they started last year. <button class="db-link" data-archive="load">Load all years</button></p>'}
+  ${ALLY()?`<div class="season-meter" aria-label="${bigOut} of ${big.length} of the most-reported programs have started"><i style="width:${big.length?bigOut/big.length*100:0}%"></i></div><p class="season-cap"><b>${bigOut} of ${big.length}</b> of the most-reported programs (this year and last) have started</p>`:''}
+  <ul class="hc-season">${pop.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)}${r.cls!=='out'&&r.pFirst?' · last year '+shortDay(r.pFirst):''}</small></span>${r.cls==='out'?`<em class="go">✓ ${fmt(r.curN)} offer${r.curN===1?'':'s'}</em>`:`<em class="wait">${r.pFirst?'Not yet':'—'}</em>`}</li>`).join('')}</ul>
+  <p class="hc-label">Newest schools to start</p><ul class="hc-season">${starters.map(([u,d,n])=>`<li><span class="hc-nm"><b>${esc(u)}</b><small>${fmt(n)} offer${n===1?'':'s'} reported so far</small></span><em class="go">since ${shortDay(d)}</em></li>`).join('')}</ul>
+  ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa54',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa55',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
@@ -767,3 +783,6 @@ window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));window
  setInterval(()=>{if(!bar.hidden)state();},1500);
 })();
 (()=>{const ex=$('#explorer-view'),hc=document.querySelector('.hero-cards'),ap=$('#average-panel'),st=$('#stats');if(ex&&hc)hc.before(ex);if(ap&&hc){ap.after(hc);hc.classList.add('in-results');}if(st&&hc)hc.after(st);})();
+(()=>{const hc=document.querySelector('.hero-cards');if(!hc||hc.querySelector('.hc-tabs'))return;const tabs=[['rounds','Rounds','#hc-rounds-m'],['week','This week','#hc-week'],['season','Season','#hc-season'],['dates','Deadlines','#hc-dates']];
+ const bar=document.createElement('div');bar.className='hc-tabs';bar.setAttribute('role','tablist');bar.innerHTML=tabs.map(([k,l],i)=>`<button type="button" role="tab" data-hc-tab="${k}" aria-selected="${i===0}">${l}</button>`).join('');hc.prepend(bar);hc.dataset.tab='rounds';
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-hc-tab]');if(!b)return;hc.dataset.tab=b.dataset.hcTab;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));});})();
