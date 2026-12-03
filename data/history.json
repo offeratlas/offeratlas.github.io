@@ -422,9 +422,9 @@
 },
 {
 "date": "2026-12-03",
-"new": 17,
-"edited": 2,
-"total": 13829,
+"new": 20,
+"edited": 6,
+"total": 13832,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Life Science Gateway",
@@ -433,7 +433,7 @@
 "University of Waterloo|Physical Sciences"
 ],
 "offerCounts": {
-"McMaster University|Life Sciences Gateway": 4,
+"McMaster University|Life Sciences Gateway": 5,
 "McMaster University|Life Science Gateway": 2,
 "McMaster University|Kinesiology": 2,
 "Western University|Social Sciences (Economics)": 1,
@@ -443,7 +443,9 @@
 "University of Waterloo|Urban Planning": 1,
 "University of Waterloo|Geography and Aviation": 1,
 "McMaster University|Business 1": 1,
-"McMaster University|Medical Radiation Sciences": 1
+"McMaster University|Medical Radiation Sciences": 1,
+"Wilfrid Laurier University|Business Administration": 1,
+"University of Waterloo|Health Sciences": 1
 }
 }
 ]
