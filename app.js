@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa61';
-import {initEntering} from './entering.js?v=oa61';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa61';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa61';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa61';
+import {layoutDots} from './plot.js?v=oa63';
+import {initEntering} from './entering.js?v=oa63';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa63';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa63';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa63';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -662,10 +662,11 @@ function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=to
  const firsts=trackerRows().filter(r=>r.cls==='out'&&r.first&&r.first>=isoStart).sort((a,b)=>b.curN-a.curN).slice(0,3);
  el.innerHTML=`<h3>This week</h3><p class="hc-sub">New results in the last 7 days</p>
   <div class="hc-stats"><button type="button" data-wk-open="all"><b>${fmt(wk.length)}</b><span>new results</span></button><button type="button" data-wk-open="offer"><b class="ok">${fmt(offers.length)}</b><span>offers</span></button><button type="button" data-wk-open="rejected"><b class="bad">${fmt(rej)}</b><span>rejections</span></button></div>
+  <button type="button" class="recap-stack" data-recap><span class="rs-fan" aria-hidden="true"><span class="rs-post"><i></i><b></b><s><u style="height:40%"></u><u style="height:90%"></u><u style="height:60%"></u></s></span><span class="rs-post"><i></i><b></b><b></b><s><u style="height:70%"></u><u style="height:30%"></u><u style="height:100%"></u></s></span><span class="rs-post"><i></i><b></b><s><u style="height:50%"></u><u style="height:80%"></u><u style="height:20%"></u></s></span></span><span class="rs-text"><strong>This week’s recap</strong><small>7 images · ${dShort(start)}–${dShort(today)}</small></span><em>View →</em></button>
   ${top.length?`<p class="hc-label">Most new offers</p><ol class="hc-list">${top.map(e=>`<li><span class="hc-nm"><b title="${esc(e.name)}">${esc(e.name)}</b><small>${esc(e.uni)}</small></span><em class="hc-plus">+${fmt(e.n)}</em></li>`).join('')}</ol>`:'<p class="fine">Quiet week so far.</p>'}
   ${schools.length?`<p class="hc-label">Who’s sending offers</p><ul class="sender-bars">${schools.map(([u,n])=>`<li><button type="button" data-round-uni="${esc(u)}"><span>${esc(u.replace(/ University$/,'').replace(/^University of /,''))}</span><i style="width:${n/smx*100}%"></i><b>${fmt(n)}</b></button></li>`).join('')}</ul>`:''}
   ${firsts.length?`<p class="hc-label">First offers this week</p><ol class="hc-list">${firsts.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)} · first on ${shortDay(r.first)}</small></span><em class="hc-plus">${fmt(r.curN)}</em></li>`).join('')}</ol>`:''}
-  <div class="hc-links"><button type="button" class="hc-link" data-wk-open="all">See all ${fmt(wk.length)} results →</button><button type="button" class="hc-link quiet" data-recap>Recap image</button></div>`;}
+  <div class="hc-links"><button type="button" class="hc-link" data-wk-open="all">See all ${fmt(wk.length)} results →</button></div>`;}
 function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerRows(),out=rows.filter(r=>r.cls==='out');
  const pop=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,5);
  const big=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,20),bigOut=big.filter(r=>r.cls==='out').length;
@@ -678,7 +679,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa61',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa63',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
