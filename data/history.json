@@ -422,15 +422,17 @@
 },
 {
 "date": "2026-12-03",
-"new": 3,
+"new": 5,
 "edited": 0,
-"total": 13815,
+"total": 13817,
 "programs": [
+"McMaster University|Life Science Gateway",
 "Western University|Social Sciences (Economics)",
 "University of Waterloo|Physical Sciences",
 "McMaster University|Life Sciences Gateway"
 ],
 "offerCounts": {
+"McMaster University|Life Science Gateway": 2,
 "Western University|Social Sciences (Economics)": 1,
 "University of Waterloo|Physical Sciences": 1,
 "McMaster University|Life Sciences Gateway": 1
