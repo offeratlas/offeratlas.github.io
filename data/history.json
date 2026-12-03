@@ -422,9 +422,9 @@
 },
 {
 "date": "2026-12-03",
-"new": 31,
+"new": 32,
 "edited": 6,
-"total": 13843,
+"total": 13844,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
@@ -454,7 +454,8 @@
 "University of Ottawa|Bio Medical Science": 1,
 "University of Ottawa|Human Kinetics": 1,
 "University of Waterloo|Kinesiology": 1,
-"Toronto Metropolitan University|Undeclared Engineering": 1
+"Toronto Metropolitan University|Undeclared Engineering": 1,
+"University of British Columbia · Vancouver / unstated|Arts": 1
 }
 }
 ]
