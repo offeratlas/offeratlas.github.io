@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa60';
-import {initEntering} from './entering.js?v=oa60';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa60';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa60';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa60';
+import {layoutDots} from './plot.js?v=oa61';
+import {initEntering} from './entering.js?v=oa61';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa61';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa61';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa61';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -554,7 +554,7 @@ async function weeklyRecap(){gc('weekly-recap','Weekly recap image',true);try{aw
  const slides=await Promise.all([[c1,'Admission rounds'],[c4,'Offer season'],[c5,'First offers'],[c2,'The full week'],[c6,'One big number'],[c7,'Offer heatmap'],[c3,'What averages got in']].map(async([c,t],i)=>{const blob=await new Promise(r=>c.toBlob(r,'image/png'));return {title:t,url:URL.createObjectURL(blob),file:new File([blob],`offer-atlas-${iso}-${i+1}-${t.toLowerCase().replace(/[^a-z]+/g,'-')}.png`,{type:'image/png'})};}));
  recapCarousel(slides,range);}
 // ---- Weekly recap: rotating 3D carousel ----
-let rc=null;const RC_MS=3200;
+let rc=null;const RC_MS=2000;
 function recapCarousel(slides,range){let d=$('#rc-dialog');if(!d){d=document.createElement('dialog');d.id='rc-dialog';d.className='rc-dialog';d.setAttribute('aria-label','Weekly recap images');
   d.innerHTML=`<div class="rc-top"><div><b>Weekly recap</b><span class="rc-range"></span></div><button type="button" class="rc-pause" aria-label="Pause">❚❚</button><button type="button" class="rc-close" aria-label="Close">×</button></div>
   <div class="rc-stage"><div class="rc-ring"></div><button type="button" class="rc-arrow prev" aria-label="Previous image">‹</button><button type="button" class="rc-arrow next" aria-label="Next image">›</button></div>
@@ -678,7 +678,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa60',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa61',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
