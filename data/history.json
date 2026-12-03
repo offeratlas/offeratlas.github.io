@@ -422,9 +422,9 @@
 },
 {
 "date": "2026-12-03",
-"new": 47,
+"new": 56,
 "edited": 6,
-"total": 13859,
+"total": 13868,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
@@ -435,13 +435,14 @@
 "offerCounts": {
 "McMaster University|Life Sciences Gateway": 5,
 "McMaster University|Kinesiology": 4,
-"McMaster University|Mathematics and Statistics Gateway": 3,
+"McMaster University|Mathematics and Statistics Gateway": 4,
 "McMaster University|Life Science Gateway": 2,
 "University of Alberta|Bachelor of Science in Engineering": 2,
 "University of Calgary|Schulich School of Engineering": 2,
 "University of Waterloo|Kinesiology": 2,
+"University of Waterloo|Physical Sciences": 2,
+"McMaster University|Chemical and Physical Sciences Gateway": 2,
 "Western University|Social Sciences (Economics)": 1,
-"University of Waterloo|Physical Sciences": 1,
 "University of Ottawa|Commerce (Accounting) (French immersion)": 1,
 "Brock University|Medical Sciences": 1,
 "University of Waterloo|Urban Planning": 1,
@@ -464,7 +465,12 @@
 "McMaster University|Environmental and Earth Sciences Gateway": 1,
 "University of Waterloo|Arts - Psychology": 1,
 "University of Waterloo|Science": 1,
-"McMaster University|Environmental and Earth Sciences": 1
+"McMaster University|Environmental and Earth Sciences": 1,
+"McMaster University|MPS": 1,
+"McMaster University|Environmental and Earth Science Gateway": 1,
+"University of Waterloo|Global Business and Digital Arts": 1,
+"McMaster University|Mathematics and Statistics Gateway (Actuarial & Financial Mathematics)": 1,
+"McMaster University|McMaster University - Humanities I": 1
 }
 }
 ]
