@@ -367,9 +367,9 @@
 },
 {
 "date": "2026-12-02",
-"new": 69,
+"new": 77,
 "edited": 16,
-"total": 13784,
+"total": 13792,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Kinesiology",
@@ -378,9 +378,9 @@
 "Wilfrid Laurier University|Business Administration"
 ],
 "offerCounts": {
-"McMaster University|Life Sciences Gateway": 11,
-"McMaster University|Kinesiology": 7,
-"McMaster University|Medical Radiation Sciences": 4,
+"McMaster University|Life Sciences Gateway": 14,
+"McMaster University|Kinesiology": 9,
+"McMaster University|Medical Radiation Sciences": 5,
 "University of Waterloo|Biomedical Sciences": 3,
 "Wilfrid Laurier University|Business Administration": 3,
 "Wilfrid Laurier University|Health Sciences": 3,
@@ -413,7 +413,9 @@
 "University of Waterloo|Honours Arts-History": 1,
 "University of Waterloo|Physical Sciences": 1,
 "University of Waterloo|Arts, Co-op": 1,
-"McMaster University|Life Sciences Gateway (Molecular Biology and Genetics Research Specialization)": 1
+"McMaster University|Life Sciences Gateway (Molecular Biology and Genetics Research Specialization)": 1,
+"McMaster University|Life Sciences Gateway (Life Sciences)": 1,
+"Wilfrid Laurier University|Laurier BBA": 1
 }
 }
 ]

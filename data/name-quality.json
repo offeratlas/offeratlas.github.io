@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-02",
- "reports": 13784,
+ "checked": "2026-12-03",
+ "reports": 13792,
  "namesTidied": 2447,
- "distinctNames": 3554,
+ "distinctNames": 3555,
  "needsAttention": 156,
- "newThisWeekNeedingAttention": 1,
+ "newThisWeekNeedingAttention": 0,
  "examples": [
   {
    "university": "Wilfrid Laurier University",
