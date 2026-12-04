@@ -1,9 +1,9 @@
-import {layoutDots} from './plot.js?v=oa68';
-import {initEntering} from './entering.js?v=oa68';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa68';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa68';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa68';
-import {programTopic,schoolTopic,subscribeLinks} from './alerts.js?v=oa68';
+import {layoutDots} from './plot.js?v=oa69';
+import {initEntering} from './entering.js?v=oa69';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa69';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa69';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa69';
+import {programTopic,schoolTopic,subscribeLinks} from './alerts.js?v=oa69';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -313,8 +313,8 @@ let watch=store.get('offeratlas.watch',{ids:[],seen:{}});
 const isWatched=id=>watch.ids.includes(id);
 const starBtn=id=>id&&!String(id).startsWith('SOURCE_')?`<button class="star-btn" data-watch="${esc(id)}" aria-pressed="${isWatched(id)}" title="${isWatched(id)?'Remove from watchlist':'Add to watchlist'}" aria-label="${isWatched(id)?'Remove from watchlist':'Add to watchlist'}">${isWatched(id)?'★':'☆'}</button>`:'';
 function toggleWatch(id){if(!isWatched(id))gc('watch-star','Star a program',true);if(isWatched(id)){watch.ids=watch.ids.filter(x=>x!==id);delete watch.seen[id];if(watch.known)delete watch.known[id];}else{watch.ids.push(id);markSeen([id]);}store.set('offeratlas.watch',watch);for(const b of document.querySelectorAll(`[data-watch="${CSS.escape(id)}"]`)){const on=isWatched(id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'★':'☆';b.title=b.ariaLabel=on?'Remove from watchlist':'Add to watchlist';}watchStrip();notify(isWatched(id)?'Added to your watchlist ★':'Removed from your watchlist');}
-function watchStrip(){sinceBanner();const el=$('#watch-strip');if(!el)return;const ids=watch.ids.filter(id=>pmap.has(id));if(!ids.length){el.hidden=true;return;}const idx=progReports();el.hidden=false;
- el.innerHTML=`<span class="ws-title">★ Your watchlist</span>`+ids.map(id=>{const p=pmap.get(id),nw=newFor(id).length;return `<button class="ws-chip" data-watch-open="${esc(id)}"><strong>${esc(pname(p))}</strong><span>${esc(p.university)}</span>${nw?`<em>+${nw} new</em>`:''}</button>`;}).join('')+`<button class="ws-link" data-view="compare">Compare my average →</button>`;}
+// The watchlist now lives in the card at the top of every page (#since-banner); the old strip stays hidden.
+function watchStrip(){sinceBanner();const el=$('#watch-strip');if(el)el.hidden=true;}
 // New since you last checked -----------------------------------------------
 // Remembered on this device only: for each starred program, which current-year reports have been seen.
 // Anything not in that list is new. (Older years are left out so loading them never counts as new.)
@@ -325,10 +325,13 @@ function newFor(id){if(!pmap.has(id))return [];const k=knownFor(id);return curRe
 function markSeen(ids,all=false){watch.known||(watch.known={});for(const id of ids){watch.known[id]=curReports(id).map(r=>shortId(r.id));watch.seen[id]=Date.now();}if(all)watch.checked=Date.now();store.set('offeratlas.watch',watch);}
 const avgRange=xs=>{const v=xs.filter(Number.isFinite).map(x=>Math.round(x*10)/10).sort((a,b)=>a-b);return !v.length?'':v[0]===v.at(-1)?` (${v[0]}%)`:` (${v[0]}–${v.at(-1)}%)`;};
 function newSummary(rs){const o=rs.filter(r=>r.outcome==='Offer'),rest=rs.length-o.length;return [o.length?`${o.length} offer${o.length>1?'s':''}${avgRange(o.map(r=>r.average))}`:'',rest?`${rest} other decision${rest>1?'s':''}`:''].filter(Boolean).join(', ');}
-function sinceBanner(){const el=$('#since-banner');if(!el)return;const rows=watch.ids.filter(id=>pmap.has(id)).map(id=>[id,newFor(id)]).filter(([,n])=>n.length);
- if(!rows.length){el.hidden=true;el.innerHTML='';return;}
- const total=rows.reduce((s,[,n])=>s+n.length,0),when=watch.checked?`Since you last checked, ${new Date(watch.checked).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})}`:'';
- el.hidden=false;el.innerHTML=`<div class="sb-head"><p><strong>★ ${fmt(total)} new result${total>1?'s':''} for your starred programs</strong>${when?`<span>${esc(when)}</span>`:''}</p><button type="button" class="db-link" data-since-done>Mark all as seen</button></div><ul class="sb-list">${rows.slice(0,5).map(([id,n])=>{const p=pmap.get(id);return `<li><button type="button" class="sb-prog" data-watch-open="${esc(id)}"><span><strong>${esc(pname(p))}</strong><small>${esc(p.university)}</small></span><em>+${n.length} · ${esc(newSummary(n))}</em></button></li>`;}).join('')}</ul>${rows.length>5?`<p class="sb-more">+${rows.length-5} more in your watchlist</p>`:''}<p class="sb-foot">Want these on your phone? <button type="button" class="db-link" data-alerts="${esc(rows[0][0])}">🔔 Get alerts</button></p>`;}
+function sinceBanner(){const el=$('#since-banner');if(!el)return;const ids=watch.ids.filter(id=>pmap.has(id));
+ if(!ids.length){el.hidden=true;el.innerHTML='';return;}
+ const rows=ids.map(id=>[id,newFor(id)]).sort((x,y)=>(y[1].length>0)-(x[1].length>0)),total=rows.reduce((s,[,n])=>s+n.length,0);
+ const day=watch.checked?new Date(watch.checked).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}):'';
+ const status=total?`${fmt(total)} new result${total>1?'s':''} since you last checked${day?`, ${day}`:''}`:'No new results since you last checked';
+ el.hidden=false;el.classList.toggle('has-new',total>0);
+ el.innerHTML=`<div class="sb-head"><p><strong>★ Your watchlist</strong><span>${esc(status)}</span></p>${total?'<button type="button" class="db-link" data-since-done>Mark all as seen</button>':''}</div><ul class="sb-list">${rows.map(([id,n])=>{const p=pmap.get(id);return `<li><button type="button" class="sb-prog${n.length?' is-new':''}" data-watch-open="${esc(id)}"><span><strong>${esc(pname(p))}</strong><small>${esc(p.university)}</small></span>${n.length?`<em>+${n.length} · ${esc(newSummary(n))}</em>`:''}</button></li>`;}).join('')}</ul><p class="sb-foot"><button type="button" class="db-link" data-alerts="${esc(rows[0][0])}">🔔 Phone alerts</button><button type="button" class="db-link" data-view="compare">Compare my average →</button></p>`;}
 // Phone alerts (ntfy) -------------------------------------------------------
 const alertBtn=id=>programTopic(id)?`<button class="plot-share" data-alerts="${esc(id)}" title="Phone alerts for this program" aria-label="Phone alerts for this program">🔔</button>`:'';
 function alertsOpen(id){const p=pmap.get(id),d=$('#alert-dialog');if(!p||!d)return;gc('alerts-open','Phone alerts',true);
@@ -708,7 +711,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa68',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa69',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
