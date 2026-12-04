@@ -30,6 +30,8 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .al-btn{{background:#15233a;color:#e7edf5}}
 {D} .al-btn.primary{{background:#3b5bdb;border-color:#3b5bdb;color:#fff}}
 {D} .year-chips input:checked+span,{D} .count-chip{{background:#3b5bdb;color:#fff}}
+{D} .origin-chips span{{background:#15233a!important}}
+{D} .filters .origin-chips input:checked+span{{background:var(--lime)!important;border-color:var(--lime);color:#162840}}
 {D} .skip{{color:#162840}}
 {D} .kd-tabs button[aria-selected="true"]:not(.x){{background:#24406b;color:#fff}}
 {D} .wk-top button:hover,{D} .wk-top button.on{{background:#1b2c47}}

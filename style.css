@@ -546,6 +546,12 @@ header.topbar>.search-open:hover,header.topbar>.search-open:focus-visible{box-sh
 .fresh-credit{font-family:"Reddit Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#c8102e;font-weight:500;font-size:14px}
 .fresh-credit a{color:#c8102e;font-weight:700;text-decoration-color:#c8102e80}
 .fresh-credit a:hover{text-decoration-color:#c8102e}
+/* Province / Citizenship: tick any number (chips) */
+.origin-filter{margin:17px 0}.of-label{display:block;font-size:16px;font-weight:650;margin-bottom:8px}
+.filters .origin-chips{gap:6px;margin:0}.filters .origin-chips label{margin:0;display:block;font-size:14px;font-weight:600}
+.origin-chips span{padding:7px 12px!important;font-size:14px;line-height:1.25;background:#fafbf8}
+.origin-chips input:checked+span{background:var(--ink)!important;border-color:var(--ink);color:#fff}
+
 html[data-theme=dark] .fresh-credit,html[data-theme=dark] .fresh-credit a{color:#ff5c6c}
 
 
@@ -1157,6 +1163,8 @@ html[data-theme=dark] .al-what code{background:#1b2c47}
 html[data-theme=dark] .al-btn{background:#15233a;color:#e7edf5}
 html[data-theme=dark] .al-btn.primary{background:#3b5bdb;border-color:#3b5bdb;color:#fff}
 html[data-theme=dark] .year-chips input:checked+span,html[data-theme=dark] .count-chip{background:#3b5bdb;color:#fff}
+html[data-theme=dark] .origin-chips span{background:#15233a!important}
+html[data-theme=dark] .filters .origin-chips input:checked+span{background:var(--lime)!important;border-color:var(--lime);color:#162840}
 html[data-theme=dark] .skip{color:#162840}
 html[data-theme=dark] .kd-tabs button[aria-selected="true"]:not(.x){background:#24406b;color:#fff}
 html[data-theme=dark] .wk-top button:hover,html[data-theme=dark] .wk-top button.on{background:#1b2c47}
@@ -1276,6 +1284,8 @@ html[data-theme=dark] /* ---- Program names grouped from applicants' wording ---
 @media(max-width:760px){html[data-theme=dark] header.topbar>.menu-toggle{background:#15233a}}
 @media(max-width:760px){html[data-theme=dark] header.topbar>.menu-toggle[aria-expanded="true"]{background:#24406b;border-color:#24406b}}
 @media(max-width:760px){html[data-theme=dark] header.topbar.menu-open>nav{background:#15233a}}
+html[data-theme=dark] .origin-chips span{background:#15233a}
+html[data-theme=dark] .origin-chips input:checked+span{background:#24406b!important;border-color:#24406b}
 html[data-theme=dark] .hero-qc{background:#15233a}
 html[data-theme=dark] .qc-row input{background:#15233a}
 html[data-theme=dark] .qc-chart .qc-med{background:#24406b}

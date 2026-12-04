@@ -1,9 +1,9 @@
-import {reports,programs} from './data.js?v=oa73';
-import {matchesStudyMode} from './catalog.js?v=oa73';
+import {reports,programs} from './data.js?v=oa74';
+import {matchesStudyMode} from './catalog.js?v=oa74';
 // Admissions-cycle order: applications open in the fall, decisions run from fall through summer.
 export const months=['September','October','November','December','January','February','March','April','May','June','July','August','Unknown'];
 export const outcomes=['Offer','Rejected','Deferred','Alternate','Waitlisted','Unstated'];
-export const defaultFilters=()=>({university:'All',programs:[],year:'All',month:'All',outcome:'All',sourceType:'All',studyMode:'Both',minimum:0,maximum:100,includeUnquantified:true,query:'',sort:'university',applicantGroup:'All',province:'All',citizenship:'All'});
+export const defaultFilters=()=>({university:'All',programs:[],year:'All',month:'All',outcome:'All',sourceType:'All',studyMode:'Both',minimum:0,maximum:100,includeUnquantified:true,query:'',sort:'university',applicantGroup:'All',province:[],citizenship:[]});   // province/citizenship: any of the ticked groups; none ticked = all
 // The Citizenship and Province filters show short, clean lists. People type these answers freely, so each answer
 // is sorted into one group here; the result's detail card still shows exactly what they wrote. '' = unclear (shows under All).
 const UNCLEAR=/^(|unstated|-|\d+|none|other|yuh|pp|interning|prefer not to say|born and raised idk|illegal immigrant|ontario|bc|wakanda|private|ca|dual citizens?(hip)?)$/;
@@ -21,7 +21,7 @@ export function provinceGroup(v){const s=String(v||'').trim().toLowerCase().repl
   const p=PROVINCES.find(x=>x.toLowerCase()===s)||PROV_ALIAS[s];if(p)return p;
   return UNCLEAR.test(s)?'':'Outside Canada';}
 
-export function filterReports(f,ignoreMonth=false){const pids=new Set(f.programs);return reports.filter(r=>[['applicantGroup','groupAB'],['province','provGroup'],['citizenship','citGroup']].every(([k,g])=>!f[k]||f[k]==='All'||r[g]===f[k])&&matchesStudyMode(r,f.studyMode)&&(f.university==='All'||r.university===f.university)&&(!pids.size||pids.has(r.program))&&(f.year==='All'||r.year===Number(f.year))&&(ignoreMonth||f.month==='All'||r.month===f.month)&&(f.outcome==='All'||r.outcome===f.outcome)&&(f.sourceType==='All'||r.sourceType===f.sourceType)&&(r.average===null?f.includeUnquantified:r.average>=f.minimum&&r.average<=f.maximum)&&(!f.query||[r.university,r.programName,r.submittedProgram,r.averageLabel,r.outcome,r.month,r.year].join(' ').toLowerCase().includes(f.query.toLowerCase())));}
+export function filterReports(f,ignoreMonth=false){const pids=new Set(f.programs);return reports.filter(r=>(!f.applicantGroup||f.applicantGroup==='All'||r.groupAB===f.applicantGroup)&&[['province','provGroup'],['citizenship','citGroup']].every(([k,g])=>!f[k]?.length||f[k].includes(r[g]))&&matchesStudyMode(r,f.studyMode)&&(f.university==='All'||r.university===f.university)&&(!pids.size||pids.has(r.program))&&(f.year==='All'||r.year===Number(f.year))&&(ignoreMonth||f.month==='All'||r.month===f.month)&&(f.outcome==='All'||r.outcome===f.outcome)&&(f.sourceType==='All'||r.sourceType===f.sourceType)&&(r.average===null?f.includeUnquantified:r.average>=f.minimum&&r.average<=f.maximum)&&(!f.query||[r.university,r.programName,r.submittedProgram,r.averageLabel,r.outcome,r.month,r.year].join(' ').toLowerCase().includes(f.query.toLowerCase())));}
 export function summarize(rows){return {count:rows.length,offers:rows.filter(r=>r.outcome==='Offer').length,institutions:new Set(rows.map(r=>r.university)).size,programs:new Set(rows.filter(r=>!r.isSourceCollection).map(r=>r.program)).size,unknownDates:rows.filter(r=>r.month==='Unknown').length};}
 export function median(values){const a=values.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.ceil((a.length-1)/2)])/2:null;}
 export function timingCounts(rows){const c=Object.fromEntries(months.map(m=>[m,0]));for(const r of rows)c[r.month]++;return c;}
