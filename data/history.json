@@ -477,9 +477,9 @@
 },
 {
 "date": "2026-12-04",
-"new": 44,
+"new": 48,
 "edited": 9,
-"total": 13938,
+"total": 13942,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "Wilfrid Laurier University|Business Administration",
@@ -494,8 +494,9 @@
 "McMaster University|Environmental and Earth Sciences Gateway": 2,
 "McMaster University|Business I": 2,
 "McMaster University|Life Sciences": 2,
+"McMaster University|Life Sciences Gateway": 2,
+"University of Waterloo|Health Sciences": 2,
 "Western University|Social Science": 1,
-"McMaster University|Life Sciences Gateway": 1,
 "Wilfrid Laurier University|Psychology BA": 1,
 "Toronto Metropolitan University|Biomedical Sciences": 1,
 "York University|Life Sciences Gateway": 1,
@@ -507,7 +508,6 @@
 "Ontario Tech University|Nuclear Engineering (coop)": 1,
 "Wilfrid Laurier University|Mathematics (BA)": 1,
 "University of Waterloo|Recreation and Leisure Studiesand Regular)": 1,
-"University of Waterloo|Health Sciences": 1,
 "University of Guelph|Earth Observation and Geographic Information Science": 1,
 "McMaster University|Business 1": 1,
 "University of Waterloo|Honours Climate and Environmental Change": 1,
@@ -518,7 +518,9 @@
 "University of Waterloo|Physical Science (Earth Sciences)": 1,
 "University of Ottawa|Chemical Engineering": 1,
 "University of Waterloo|Chemical Engineering": 1,
-"University of Guelph|Science, Biological & Pharmaceutical Chemistry (coop)": 1
+"University of Guelph|Science, Biological & Pharmaceutical Chemistry (coop)": 1,
+"Brock University|Concurrent Ed/Senior Level": 1,
+"Trent University|Business Administration- Accounting": 1
 }
 }
 ]
