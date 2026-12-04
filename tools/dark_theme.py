@@ -22,6 +22,7 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .submit-link,{D} .cmp-you span,{D} .pg-submit{{color:#162840}}
 {D} .hist-bar .hb-other,{D} .cmp-bar .hb-other{{background:#5f74c9}}
 {D} .rx-dot{{opacity:.85}}
+{D} .legacy-note{{background:#1b2c47}}
 {D} .year-chips input:checked+span,{D} .count-chip{{background:#3b5bdb;color:#fff}}
 {D} .skip{{color:#162840}}
 {D} .kd-tabs button[aria-selected="true"]:not(.x){{background:#24406b;color:#fff}}

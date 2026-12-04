@@ -49,6 +49,16 @@
 .rx-fact.wide{grid-column:span 2}
 .rx-fact span{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
 .rx-fact strong{font-size:14px;font-weight:650;overflow-wrap:anywhere;line-height:1.35}
+.legacy-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:-3px 0 -3px 4px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;vertical-align:middle}
+.legacy-i svg{display:block}
+.legacy-i{transition:color .2s,transform .25s}
+.legacy-i:hover,.legacy-i[aria-expanded=true]{color:var(--blue)}
+.legacy-i[aria-expanded=true]{transform:rotate(360deg)}
+.legacy-slide{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-4px);visibility:hidden;transition:grid-template-rows .28s ease,opacity .22s ease,transform .28s ease,visibility 0s .28s}
+.legacy-slide>div{overflow:hidden;min-height:0}
+.legacy-slide.open{grid-template-rows:1fr;opacity:1;transform:none;visibility:visible;transition:grid-template-rows .28s ease,opacity .22s ease,transform .28s ease}
+.legacy-note{display:block;margin-top:4px;background:#eef2ff;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.4;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.legacy-i,.legacy-slide{transition:none}}
 .rx-unstated{font-size:13px!important;color:var(--muted);margin:8px 0 0!important;line-height:1.5!important}
 .rx-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .rx-pill{font-size:12px;font-weight:650;padding:5px 10px;border-radius:20px;line-height:1.3}
@@ -1114,6 +1124,7 @@ html[data-theme=dark] dialog{background:#15233a;color:var(--ink)}
 html[data-theme=dark] .submit-link,html[data-theme=dark] .cmp-you span,html[data-theme=dark] .pg-submit{color:#162840}
 html[data-theme=dark] .hist-bar .hb-other,html[data-theme=dark] .cmp-bar .hb-other{background:#5f74c9}
 html[data-theme=dark] .rx-dot{opacity:.85}
+html[data-theme=dark] .legacy-note{background:#1b2c47}
 html[data-theme=dark] .year-chips input:checked+span,html[data-theme=dark] .count-chip{background:#3b5bdb;color:#fff}
 html[data-theme=dark] .skip{color:#162840}
 html[data-theme=dark] .kd-tabs button[aria-selected="true"]:not(.x){background:#24406b;color:#fff}
