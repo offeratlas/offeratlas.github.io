@@ -23,8 +23,8 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .hist-bar .hb-other,{D} .cmp-bar .hb-other{{background:#5f74c9}}
 {D} .rx-dot{{opacity:.85}}
 {D} .legacy-note{{background:#1b2c47}}
-{D} .since-banner,{D} .since-banner.has-new::after{{background:#0b1626}}
-{D} .wb-tile b{{box-shadow:0 0 0 2px #0b1626}}
+{D} .since-banner{{background:linear-gradient(100deg,#2b1f78,#4430a8);box-shadow:none}}
+{D} .since-banner .wb-tile b{{background:#fff;color:#3d2aa8;box-shadow:0 0 0 2px #36279a}}
 {D} .al-what code{{background:#1b2c47}}
 {D} .al-btn{{background:#15233a;color:#e7edf5}}
 {D} .al-btn.primary{{background:#3b5bdb;border-color:#3b5bdb;color:#fff}}
