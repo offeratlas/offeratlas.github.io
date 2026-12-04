@@ -477,22 +477,22 @@
 },
 {
 "date": "2026-12-04",
-"new": 36,
+"new": 41,
 "edited": 9,
-"total": 13930,
+"total": 13935,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
+"Wilfrid Laurier University|Business Administration",
 "University of Waterloo|Public Health",
 "McMaster University|Environmental and Earth Sciences Gateway",
-"McMaster University|Business I",
-"Wilfrid Laurier University|Business Administration"
+"McMaster University|Business I"
 ],
 "offerCounts": {
-"McMaster University|Mathematics and Statistics Gateway": 6,
+"McMaster University|Mathematics and Statistics Gateway": 7,
+"Wilfrid Laurier University|Business Administration": 3,
 "University of Waterloo|Public Health": 2,
 "McMaster University|Environmental and Earth Sciences Gateway": 2,
 "McMaster University|Business I": 2,
-"Wilfrid Laurier University|Business Administration": 2,
 "McMaster University|Life Sciences": 2,
 "Western University|Social Science": 1,
 "McMaster University|Life Sciences Gateway": 1,
@@ -512,7 +512,10 @@
 "McMaster University|Business 1": 1,
 "University of Waterloo|Honours Climate and Environmental Change": 1,
 "University of Waterloo|Honours Environment, Resources and Sustainability, Co- op": 1,
-"Wilfrid Laurier University|Health Sciences": 1
+"Wilfrid Laurier University|Health Sciences": 1,
+"Carleton University|Civil engineering(cooperative education)": 1,
+"Ontario Tech University|DNC": 1,
+"University of Waterloo|Physical Science (Earth Sciences)": 1
 }
 }
 ]
