@@ -51,9 +51,14 @@
 .rx-fact strong{font-size:14px;font-weight:650;overflow-wrap:anywhere;line-height:1.35}
 .legacy-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:-3px 0 -3px 4px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;vertical-align:middle}
 .legacy-i svg{display:block}
+.legacy-i{transition:color .2s,transform .25s}
 .legacy-i:hover,.legacy-i[aria-expanded=true]{color:var(--blue)}
+.legacy-i[aria-expanded=true]{transform:rotate(360deg)}
+.legacy-slide{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-4px);visibility:hidden;transition:grid-template-rows .28s ease,opacity .22s ease,transform .28s ease,visibility 0s .28s}
+.legacy-slide>div{overflow:hidden;min-height:0}
+.legacy-slide.open{grid-template-rows:1fr;opacity:1;transform:none;visibility:visible;transition:grid-template-rows .28s ease,opacity .22s ease,transform .28s ease}
 .legacy-note{display:block;margin-top:4px;background:#eef2ff;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.4;color:var(--ink)}
-.legacy-note[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.legacy-i,.legacy-slide{transition:none}}
 .rx-unstated{font-size:13px!important;color:var(--muted);margin:8px 0 0!important;line-height:1.5!important}
 .rx-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .rx-pill{font-size:12px;font-weight:650;padding:5px 10px;border-radius:20px;line-height:1.3}
