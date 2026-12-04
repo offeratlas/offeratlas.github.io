@@ -1,8 +1,14 @@
 {
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "cycle": "Fall 2027",
  "items": 16,
  "upcoming": 12,
- "needsAttention": 0,
- "issues": []
+ "needsAttention": 1,
+ "issues": [
+  {
+   "id": "mac-bhsc",
+   "problem": "date still not posted: re-check the official page",
+   "url": "https://bhsc.healthsci.mcmaster.ca/"
+  }
+ ]
 }

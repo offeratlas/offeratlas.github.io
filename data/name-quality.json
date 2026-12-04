@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-03",
- "reports": 13527,
- "namesTidied": 2358,
- "distinctNames": 3326,
+ "checked": "2026-12-04",
+ "reports": 13534,
+ "namesTidied": 2356,
+ "distinctNames": 3319,
  "needsAttention": 127,
  "newThisWeekNeedingAttention": 0,
  "examples": [
@@ -809,6 +809,6 @@
    ]
   }
  ],
- "hiddenNotOfficial": 341,
- "hiddenThisYear": 23
+ "hiddenNotOfficial": 340,
+ "hiddenThisYear": 22
 }
