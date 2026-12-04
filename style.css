@@ -61,6 +61,27 @@
 .legacy-slide.open{grid-template-rows:1fr;opacity:1;transform:none;visibility:visible;transition:grid-template-rows .28s ease,opacity .22s ease,transform .28s ease}
 .legacy-note{display:block;margin-top:4px;background:#eef2ff;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.4;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.legacy-i,.legacy-slide{transition:none}}
+/* New since you last checked (starred programs) */
+.since-banner{max-width:1800px;width:92%;margin:14px auto 0;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:12px 16px;font-size:14px}
+.sb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.sb-head p{margin:0;line-height:1.4}.sb-head p span{display:block;color:var(--muted);font-size:13px}
+.sb-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.sb-prog{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;text-align:left;font:inherit;color:inherit;background:#f4f6fb;border:0;border-radius:10px;padding:8px 10px;cursor:pointer}
+.sb-prog:hover{background:#eaeffc}
+.sb-prog span{display:flex;flex-direction:column;min-width:0}.sb-prog small{color:var(--muted);font-size:12.5px}
+.sb-prog em{font-style:normal;font-weight:700;color:var(--green,#247458);font-size:13px}
+.sb-more,.sb-foot{margin:8px 0 0;color:var(--muted);font-size:13px}
+/* Phone alerts dialog */
+.al-lead{margin:10px 0 6px;line-height:1.5}
+.al-steps{margin:0 0 12px;padding-left:20px;line-height:1.5;font-size:14px}.al-steps li{margin:4px 0}
+.al-row{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.al-what{display:flex;flex-direction:column;gap:2px;min-width:0}.al-what small{color:var(--muted);font-size:13px}
+.al-what code{font-size:12.5px;background:#f1f3f8;border-radius:6px;padding:2px 6px;align-self:flex-start;max-width:100%;overflow-wrap:anywhere}
+.al-acts{display:flex;flex-wrap:wrap;gap:8px}
+.al-btn{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:7px 14px;text-decoration:none;cursor:pointer}
+.al-btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.al-fine{margin-top:4px}
+@media(max-width:600px){.since-banner{width:calc(100% - 32px)}}
 .rx-unstated{font-size:13px!important;color:var(--muted);margin:8px 0 0!important;line-height:1.5!important}
 .rx-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .rx-pill{font-size:12px;font-weight:650;padding:5px 10px;border-radius:20px;line-height:1.3}
@@ -1127,6 +1148,12 @@ html[data-theme=dark] .submit-link,html[data-theme=dark] .cmp-you span,html[data
 html[data-theme=dark] .hist-bar .hb-other,html[data-theme=dark] .cmp-bar .hb-other{background:#5f74c9}
 html[data-theme=dark] .rx-dot{opacity:.85}
 html[data-theme=dark] .legacy-note{background:#1b2c47}
+html[data-theme=dark] .since-banner{background:#15233a}
+html[data-theme=dark] .sb-prog{background:#1b2c47}
+html[data-theme=dark] .sb-prog:hover{background:#22385a}
+html[data-theme=dark] .al-what code{background:#1b2c47}
+html[data-theme=dark] .al-btn{background:#15233a;color:#e7edf5}
+html[data-theme=dark] .al-btn.primary{background:#3b5bdb;border-color:#3b5bdb;color:#fff}
 html[data-theme=dark] .year-chips input:checked+span,html[data-theme=dark] .count-chip{background:#3b5bdb;color:#fff}
 html[data-theme=dark] .skip{color:#162840}
 html[data-theme=dark] .kd-tabs button[aria-selected="true"]:not(.x){background:#24406b;color:#fff}
@@ -1178,6 +1205,10 @@ html[data-theme=dark] .rx-nav button:hover:not(:disabled){background:#24406b;bor
 html[data-theme=dark] .rx-timeline{background:#1b2c47}
 html[data-theme=dark] .rx-gap::before{border-top:2px dashed #2f4566}
 html[data-theme=dark] .rx-gap span{background:#1b2c47}
+html[data-theme=dark] /* New since you last checked (starred programs) */
+.since-banner{background:#15233a}
+html[data-theme=dark] .al-btn{background:#15233a}
+html[data-theme=dark] .al-btn.primary{background:#24406b;border-color:#24406b}
 html[data-theme=dark] .rx-pill.ok{background:#163a2c;color:#6fdcaa}
 html[data-theme=dark] .rx-pill.warn{background:#33270f;color:#f2c879}
 html[data-theme=dark] .rx-note-card{background:#1b2c47}

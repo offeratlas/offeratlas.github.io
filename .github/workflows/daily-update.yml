@@ -107,6 +107,12 @@ jobs:
           ok=""; for i in 1 2 3; do if git pull --rebase -q origin main && git push; then ok=1; break; fi; sleep 10; done
           [ -n "$ok" ]   # fail the step (and alert your phone) if the push never went through
 
+      - name: Alert people who follow a program or school (public ntfy topics)
+        # Only after an hourly update that published. Never stops the job; your own summary below still sends.
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && steps.gate.outputs.run == 'true' && success()
+        continue-on-error: true
+        run: node tools/notify-followers.mjs --send
+
       - name: Send phone notification (ntfy)
         # After every hourly update: what's new this hour. The first update at or after 7 AM also
         # summarises yesterday. Failures always send an alert.
