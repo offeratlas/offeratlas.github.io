@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa66';
-import {initEntering} from './entering.js?v=oa66';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa66';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa66';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa66';
+import {layoutDots} from './plot.js?v=oa67';
+import {initEntering} from './entering.js?v=oa67';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa67';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa67';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa67';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -114,7 +114,7 @@ function sources(){const sheet=reports.filter(r=>r.sourceType==='Spreadsheet');$
 function freshness(){const t=runtimeStatus.lastUpdated?new Intl.DateTimeFormat('en-CA',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Toronto'}).format(new Date(runtimeStatus.lastUpdated))+' Toronto time':'bundled research snapshot';$('#freshness-text').textContent='Last saved update: '+t+'. Self-reports are not a representative admissions database.';$('#coverage-summary').textContent=`${fmt(reports.length)} source outcomes · ${fmt(new Set(reports.map(r=>r.university)).size)} Canadian institution / campus groups. ${ALLY()?'All years are loaded.':'Fall '+(archiveInfo.currentYear||2027)+' is loaded; earlier years load on request.'}`;}
 // OUAC renamed the 101 applicant group to Group A and 105 to Group B in 2024. Older reports still use the old labels.
 const legacyGroup=v=>/^\s*101(?!\d)/.test(String(v))?'Group A':/^\s*105/i.test(String(v))?'Group B':'';
-const INFO_SVG='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="4.75" r="1" fill="currentColor"/><rect x="7.25" y="6.75" width="1.5" height="5.5" rx=".75" fill="currentColor"/></svg>';
+const INFO_SVG='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.15" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="4.8" r="1.15" fill="currentColor"/><rect x="7.1" y="7" width="1.8" height="5.3" rx=".9" fill="currentColor"/></svg>';
 document.addEventListener('click',e=>{const b=e.target.closest('.legacy-i');if(!b)return;const n=b.closest('.rx-fact')?.querySelector('.legacy-slide');if(!n)return;const open=n.classList.toggle('open');n.setAttribute('aria-hidden',String(!open));b.setAttribute('aria-expanded',String(open));});
 const RECEIPT_LABELS={applicantGroup:'Applicant group',citizenship:'Citizenship',province:'Province / state',residenceCountry:'Country of residence',ouacCode:'OUAC code',grade11Average:'Grade 11 final',grade12MidtermAverage:'Grade 12 midterm',grade12PredictedAverage:'Grade 12 predicted',grade12FinalAverage:'Grade 12 final',grade12Average:'Grade 12 average',coreAverage:'Core average',scholarship:'Scholarship / aid'};
 const rxDate=t=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(t||'').trim());return m?new Date(Date.UTC(+m[3],m[1]-1,+m[2])):null;};
@@ -683,7 +683,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa66',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa67',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
