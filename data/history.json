@@ -474,5 +474,23 @@
 "University of Waterloo|Artsand Regular)": 1,
 "McMaster University|McMaster University - Chemical and Physical Sciences Gateway (Chemistry)": 1
 }
+},
+{
+"date": "2026-12-04",
+"new": 5,
+"edited": 0,
+"total": 13899,
+"programs": [
+"McMaster University|Mathematics and Statistics Gateway",
+"Western University|Social Science",
+"McMaster University|Life Sciences Gateway",
+"Wilfrid Laurier University|Psychology BA"
+],
+"offerCounts": {
+"McMaster University|Mathematics and Statistics Gateway": 2,
+"Western University|Social Science": 1,
+"McMaster University|Life Sciences Gateway": 1,
+"Wilfrid Laurier University|Psychology BA": 1
+}
 }
 ]
