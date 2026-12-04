@@ -477,32 +477,35 @@
 },
 {
 "date": "2026-12-04",
-"new": 19,
+"new": 25,
 "edited": 8,
-"total": 13913,
+"total": 13919,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "University of Waterloo|Public Health",
-"Western University|Social Science",
-"McMaster University|Life Sciences Gateway",
-"Wilfrid Laurier University|Psychology BA"
+"McMaster University|Environmental and Earth Sciences Gateway",
+"McMaster University|Business I",
+"Western University|Social Science"
 ],
 "offerCounts": {
-"McMaster University|Mathematics and Statistics Gateway": 4,
+"McMaster University|Mathematics and Statistics Gateway": 5,
 "University of Waterloo|Public Health": 2,
+"McMaster University|Environmental and Earth Sciences Gateway": 2,
+"McMaster University|Business I": 2,
 "Western University|Social Science": 1,
 "McMaster University|Life Sciences Gateway": 1,
 "Wilfrid Laurier University|Psychology BA": 1,
 "McMaster University|Life Sciences": 1,
 "Toronto Metropolitan University|Biomedical Sciences": 1,
 "York University|Life Sciences Gateway": 1,
-"McMaster University|Environmental and Earth Sciences Gateway": 1,
 "McMaster University|Humanities 1- History": 1,
 "University of Waterloo|Honors Artsand regular) History": 1,
 "University of Waterloo|Recreation and Leisure Studies - Therapeutic Recreation": 1,
-"McMaster University|Business I": 1,
 "University of Waterloo|Geography and Aviation": 1,
-"University of Ottawa|Hons International Development and Globalization": 1
+"University of Ottawa|Hons International Development and Globalization": 1,
+"Ontario Tech University|Nuclear Engineering (coop)": 1,
+"Wilfrid Laurier University|Mathematics (BA)": 1,
+"Wilfrid Laurier University|Business Administration": 1
 }
 }
 ]
