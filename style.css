@@ -49,8 +49,10 @@
 .rx-fact.wide{grid-column:span 2}
 .rx-fact span{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
 .rx-fact strong{font-size:14px;font-weight:650;overflow-wrap:anywhere;line-height:1.35}
-.legacy-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:-3px 0 -3px 4px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;vertical-align:middle}
-.legacy-i svg{display:block}
+/* the circle is exactly as tall as the digits beside it: 1cap = the font's capital/digit height, sitting on the baseline */
+.legacy-i{position:relative;display:inline-block;font:inherit;width:.72em;height:.72em;width:1cap;height:1cap;margin:0 0 0 .3em;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;vertical-align:baseline}
+.legacy-i:after{content:"";position:absolute;inset:-7px}
+.legacy-i svg{display:block;width:100%;height:100%;overflow:visible}
 .legacy-i{transition:color .2s,transform .25s}
 .legacy-i:hover,.legacy-i[aria-expanded=true]{color:var(--blue)}
 .legacy-i[aria-expanded=true]{transform:rotate(360deg)}
