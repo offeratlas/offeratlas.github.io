@@ -477,9 +477,9 @@
 },
 {
 "date": "2026-12-04",
-"new": 41,
+"new": 44,
 "edited": 9,
-"total": 13935,
+"total": 13938,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "Wilfrid Laurier University|Business Administration",
@@ -515,7 +515,10 @@
 "Wilfrid Laurier University|Health Sciences": 1,
 "Carleton University|Civil engineering(cooperative education)": 1,
 "Ontario Tech University|DNC": 1,
-"University of Waterloo|Physical Science (Earth Sciences)": 1
+"University of Waterloo|Physical Science (Earth Sciences)": 1,
+"University of Ottawa|Chemical Engineering": 1,
+"University of Waterloo|Chemical Engineering": 1,
+"University of Guelph|Science, Biological & Pharmaceutical Chemistry (coop)": 1
 }
 }
 ]
