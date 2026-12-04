@@ -422,27 +422,27 @@
 },
 {
 "date": "2026-12-03",
-"new": 64,
-"edited": 31,
-"total": 13876,
+"new": 67,
+"edited": 32,
+"total": 13879,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "McMaster University|Mathematics and Statistics Gateway",
 "McMaster University|Kinesiology",
 "McMaster University|Chemical and Physical Sciences Gateway",
-"McMaster University|Life Science Gateway"
+"Wilfrid Laurier University|Business Administration"
 ],
 "offerCounts": {
 "McMaster University|Life Sciences Gateway": 6,
 "McMaster University|Mathematics and Statistics Gateway": 5,
 "McMaster University|Kinesiology": 4,
 "McMaster University|Chemical and Physical Sciences Gateway": 3,
+"Wilfrid Laurier University|Business Administration": 3,
 "McMaster University|Life Science Gateway": 2,
 "University of Alberta|Bachelor of Science in Engineering": 2,
 "University of Calgary|Schulich School of Engineering": 2,
 "University of Waterloo|Kinesiology": 2,
 "University of Waterloo|Physical Sciences": 2,
-"Wilfrid Laurier University|Business Administration": 2,
 "McMaster University|Environmental and Earth Sciences Gateway": 2,
 "Western University|Social Sciences (Economics)": 1,
 "University of Ottawa|Commerce (Accounting) (French immersion)": 1,
