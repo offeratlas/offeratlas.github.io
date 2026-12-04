@@ -23,6 +23,12 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .hist-bar .hb-other,{D} .cmp-bar .hb-other{{background:#5f74c9}}
 {D} .rx-dot{{opacity:.85}}
 {D} .legacy-note{{background:#1b2c47}}
+{D} .since-banner{{background:#15233a}}
+{D} .sb-prog{{background:#1b2c47}}
+{D} .sb-prog:hover{{background:#22385a}}
+{D} .al-what code{{background:#1b2c47}}
+{D} .al-btn{{background:#15233a;color:#e7edf5}}
+{D} .al-btn.primary{{background:#3b5bdb;border-color:#3b5bdb;color:#fff}}
 {D} .year-chips input:checked+span,{D} .count-chip{{background:#3b5bdb;color:#fff}}
 {D} .skip{{color:#162840}}
 {D} .kd-tabs button[aria-selected="true"]:not(.x){{background:#24406b;color:#fff}}
