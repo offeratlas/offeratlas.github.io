@@ -477,20 +477,24 @@
 },
 {
 "date": "2026-12-04",
-"new": 5,
+"new": 9,
 "edited": 0,
-"total": 13899,
+"total": 13903,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "Western University|Social Science",
 "McMaster University|Life Sciences Gateway",
-"Wilfrid Laurier University|Psychology BA"
+"Wilfrid Laurier University|Psychology BA",
+"McMaster University|Life Sciences"
 ],
 "offerCounts": {
-"McMaster University|Mathematics and Statistics Gateway": 2,
+"McMaster University|Mathematics and Statistics Gateway": 3,
 "Western University|Social Science": 1,
 "McMaster University|Life Sciences Gateway": 1,
-"Wilfrid Laurier University|Psychology BA": 1
+"Wilfrid Laurier University|Psychology BA": 1,
+"McMaster University|Life Sciences": 1,
+"Toronto Metropolitan University|Biomedical Sciences": 1,
+"University of Waterloo|Public Health": 1
 }
 }
 ]
