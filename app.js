@@ -1,9 +1,9 @@
-import {layoutDots} from './plot.js?v=oa69';
-import {initEntering} from './entering.js?v=oa69';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa69';
-import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa69';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa69';
-import {programTopic,schoolTopic,subscribeLinks} from './alerts.js?v=oa69';
+import {layoutDots} from './plot.js?v=oa70';
+import {initEntering} from './entering.js?v=oa70';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa70';
+import {months,outcomes,defaultFilters,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa70';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa70';
+import {programTopic,schoolTopic,subscribeLinks} from './alerts.js?v=oa70';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -325,13 +325,13 @@ function newFor(id){if(!pmap.has(id))return [];const k=knownFor(id);return curRe
 function markSeen(ids,all=false){watch.known||(watch.known={});for(const id of ids){watch.known[id]=curReports(id).map(r=>shortId(r.id));watch.seen[id]=Date.now();}if(all)watch.checked=Date.now();store.set('offeratlas.watch',watch);}
 const avgRange=xs=>{const v=xs.filter(Number.isFinite).map(x=>Math.round(x*10)/10).sort((a,b)=>a-b);return !v.length?'':v[0]===v.at(-1)?` (${v[0]}%)`:` (${v[0]}–${v.at(-1)}%)`;};
 function newSummary(rs){const o=rs.filter(r=>r.outcome==='Offer'),rest=rs.length-o.length;return [o.length?`${o.length} offer${o.length>1?'s':''}${avgRange(o.map(r=>r.average))}`:'',rest?`${rest} other decision${rest>1?'s':''}`:''].filter(Boolean).join(', ');}
+const shortSchool=u=>String(u||'').replace(/^University of /,'').replace(/ University$/,'').replace(/ · .*$/,'');
 function sinceBanner(){const el=$('#since-banner');if(!el)return;const ids=watch.ids.filter(id=>pmap.has(id));
  if(!ids.length){el.hidden=true;el.innerHTML='';return;}
- const rows=ids.map(id=>[id,newFor(id)]).sort((x,y)=>(y[1].length>0)-(x[1].length>0)),total=rows.reduce((s,[,n])=>s+n.length,0);
- const day=watch.checked?new Date(watch.checked).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}):'';
- const status=total?`${fmt(total)} new result${total>1?'s':''} since you last checked${day?`, ${day}`:''}`:'No new results since you last checked';
+ const rows=ids.map(id=>[id,newFor(id)]).sort((x,y)=>y[1].length-x[1].length),total=rows.reduce((s,[,n])=>s+n.length,0);
+ const day=watch.checked?new Date(watch.checked).toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'';
  el.hidden=false;el.classList.toggle('has-new',total>0);
- el.innerHTML=`<div class="sb-head"><p><strong>★ Your watchlist</strong><span>${esc(status)}</span></p>${total?'<button type="button" class="db-link" data-since-done>Mark all as seen</button>':''}</div><ul class="sb-list">${rows.map(([id,n])=>{const p=pmap.get(id);return `<li><button type="button" class="sb-prog${n.length?' is-new':''}" data-watch-open="${esc(id)}"><span><strong>${esc(pname(p))}</strong><small>${esc(p.university)}</small></span>${n.length?`<em>+${n.length} · ${esc(newSummary(n))}</em>`:''}</button></li>`;}).join('')}</ul><p class="sb-foot"><button type="button" class="db-link" data-alerts="${esc(rows[0][0])}">🔔 Phone alerts</button><button type="button" class="db-link" data-view="compare">Compare my average →</button></p>`;}
+ el.innerHTML=`<span class="wb-tile" aria-hidden="true">★${total?`<b>${total>99?'99+':total}</b>`:''}</span><span class="wb-label"><strong>Watchlist</strong><small>${total?`${fmt(total)} new${day?` since ${esc(day)}`:''}`:'All caught up'}</small></span><div class="wb-scroll">${rows.map(([id,n])=>{const p=pmap.get(id);return `<button type="button" class="wb-chip${n.length?' is-new':''}" data-watch-open="${esc(id)}" title="${esc(pname(p)+' · '+p.university+(n.length?' · '+n.length+' new: '+newSummary(n):''))}">${n.length?`<em>+${n.length}</em>`:''}<span><strong>${esc(pname(p))}</strong><small>${n.length?esc(newSummary(n)):esc(shortSchool(p.university))}</small></span></button>`;}).join('')}</div>${total?'<button type="button" class="wb-icon" data-since-done title="Mark all as seen" aria-label="Mark all as seen">✓</button>':''}<button type="button" class="wb-icon" data-alerts="${esc(rows[0][0])}" title="Phone alerts" aria-label="Phone alerts">🔔</button>`;}
 // Phone alerts (ntfy) -------------------------------------------------------
 const alertBtn=id=>programTopic(id)?`<button class="plot-share" data-alerts="${esc(id)}" title="Phone alerts for this program" aria-label="Phone alerts for this program">🔔</button>`:'';
 function alertsOpen(id){const p=pmap.get(id),d=$('#alert-dialog');if(!p||!d)return;gc('alerts-open','Phone alerts',true);
@@ -711,7 +711,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa69',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa70',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
