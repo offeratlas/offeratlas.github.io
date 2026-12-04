@@ -477,9 +477,9 @@
 },
 {
 "date": "2026-12-04",
-"new": 25,
+"new": 27,
 "edited": 8,
-"total": 13919,
+"total": 13921,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "University of Waterloo|Public Health",
@@ -505,7 +505,9 @@
 "University of Ottawa|Hons International Development and Globalization": 1,
 "Ontario Tech University|Nuclear Engineering (coop)": 1,
 "Wilfrid Laurier University|Mathematics (BA)": 1,
-"Wilfrid Laurier University|Business Administration": 1
+"Wilfrid Laurier University|Business Administration": 1,
+"University of Waterloo|Recreation and Leisure Studiesand Regular)": 1,
+"University of Waterloo|Health Sciences": 1
 }
 }
 ]
