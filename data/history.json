@@ -477,21 +477,22 @@
 },
 {
 "date": "2026-12-04",
-"new": 27,
+"new": 30,
 "edited": 8,
-"total": 13921,
+"total": 13924,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "University of Waterloo|Public Health",
 "McMaster University|Environmental and Earth Sciences Gateway",
 "McMaster University|Business I",
-"Western University|Social Science"
+"Wilfrid Laurier University|Business Administration"
 ],
 "offerCounts": {
 "McMaster University|Mathematics and Statistics Gateway": 5,
 "University of Waterloo|Public Health": 2,
 "McMaster University|Environmental and Earth Sciences Gateway": 2,
 "McMaster University|Business I": 2,
+"Wilfrid Laurier University|Business Administration": 2,
 "Western University|Social Science": 1,
 "McMaster University|Life Sciences Gateway": 1,
 "Wilfrid Laurier University|Psychology BA": 1,
@@ -505,9 +506,10 @@
 "University of Ottawa|Hons International Development and Globalization": 1,
 "Ontario Tech University|Nuclear Engineering (coop)": 1,
 "Wilfrid Laurier University|Mathematics (BA)": 1,
-"Wilfrid Laurier University|Business Administration": 1,
 "University of Waterloo|Recreation and Leisure Studiesand Regular)": 1,
-"University of Waterloo|Health Sciences": 1
+"University of Waterloo|Health Sciences": 1,
+"University of Guelph|Earth Observation and Geographic Information Science": 1,
+"McMaster University|Business 1": 1
 }
 }
 ]
