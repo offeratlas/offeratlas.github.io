@@ -32,6 +32,12 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .year-chips input:checked+span,{D} .count-chip{{background:#3b5bdb;color:#fff}}
 {D} .origin-chips span{{background:#15233a!important}}
 {D} .st-list li small{{color:#9fb0c6}}
+{D} .season-toggle{{background:#1d2a3d}}
+{D} .season-toggle button{{color:#9aa4b2}}
+{D} .season-toggle button:hover{{color:#e7edf5}}
+{D} .season-toggle button[aria-selected="true"]{{background:#e6e7e9;color:#1f2328}}
+{D} .season-n{{background:#e5484d;color:#fff}}
+{D} .season-empty{{background:#1b2c47}}
 {D} .hc-season .starter-open:hover,{D} .hc-season .starter-open:focus-visible,{D} .round-dialog .st-list li button:hover,{D} .round-dialog .st-list li button:focus-visible{{background:var(--lime)!important;color:#162840}}
 {D} .st-list li b{{color:#3fbf8a}}
 {D} .filters .origin-chips input:checked+span{{background:var(--lime)!important;border-color:var(--lime);color:#162840}}

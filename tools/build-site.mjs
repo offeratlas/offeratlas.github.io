@@ -2,13 +2,16 @@
 // Run from the repository root: node tools/build-site.mjs
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { buildProgramCatalog } from '../catalog.js';
+import { buildProgramCatalog, programIndex } from '../catalog.js';
 import { buildSite } from './site-pages.mjs';
 
 const snap = JSON.parse(readFileSync('snapshot.json', 'utf8'));
 const catalog = buildProgramCatalog(snap.programs, snap.reports, snap.reportSources);
 const readJson = (f, d) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return d; } };
 const files = buildSite({ snap, catalog, changes: readJson('tools/changelog.json', []), history: readJson('data/history.json', []), deadlines: readJson('deadlines.json', null) });
+
+// Program names and first-offer dates for favourites (read by the site; see programIndex in catalog.js).
+files['data/program-index.json'] = JSON.stringify(programIndex(catalog));
 
 // Remove generated page folders that no longer exist, then write only files whose content changed.
 for (const root of ['programs', 'schools']) {  // folders of generated pages

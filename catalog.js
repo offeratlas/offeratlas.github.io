@@ -1,4 +1,4 @@
-import {officialProgramMap,unstatedPrograms} from './official-programs.js?v=oa80';
+import {officialProgramMap,unstatedPrograms} from './official-programs.js?v=oa81';
 const UNSTATED=new Set(unstatedPrograms);
 // Presentation grouping only. Source records and identities stay unchanged in storage.
 const fold=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
@@ -122,4 +122,15 @@ export function buildProgramCatalog(rawPrograms,rawReports,sources){
   views.push({...r,sourceProgram,program:id,programName:name,university,institutionId:institution,submittedProgram:tidySubmitted(submitted,university),rawSubmittedProgram:submitted,averageLabel:tidyLabel(r.averageLabel),studyMode,programVerified:!!m,isSourceCollection,reviewFlags:[...(r.reviewFlags||[]),...(m?.unavailableIntakes?.includes(r.year)?['Reported intake conflicts with the official admission pause. Source claim is preserved, not authenticated.']:[])]});
  });
  return {programs:[...groups.values()],reports:views,hidden};
+}
+
+// Small list of every program for favourites (data/program-index.json, written by tools/build-site.mjs each update):
+// id -> [name, university, {year: first reported offer date}]. Favourites read it so they show the right name and
+// last year's first offer even when the site has only loaded this year's results.
+export function programIndex({programs,reports}){
+ const first={};
+ for(const r of reports){if(r.isSourceCollection||r.outcome!=='Offer'||!r.decisionDate)continue;const m=first[r.program]||(first[r.program]={});if(!m[r.year]||r.decisionDate<m[r.year])m[r.year]=r.decisionDate;}
+ const out={};
+ for(const p of programs){if(String(p.id).startsWith('SOURCE_'))continue;out[p.id]=[p.displayName||p.name,p.university,first[p.id]||{}];}
+ return out;
 }

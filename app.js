@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa80';
-import {initEntering} from './entering.js?v=oa80';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa80';
-import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa80';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa80';
+import {layoutDots} from './plot.js?v=oa81';
+import {initEntering} from './entering.js?v=oa81';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa81';
+import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa81';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa81';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -682,17 +682,26 @@ function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=to
   ${firsts.length?`<p class="hc-label">First offers this week</p><ol class="hc-list">${firsts.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)} · first on ${shortDay(r.first)}</small></span><em class="hc-plus">${fmt(r.curN)}</em></li>`).join('')}</ol>`:''}
   <div class="hc-links"><button type="button" class="hc-link" data-wk-open="all">See all ${fmt(wk.length)} results →</button></div>`;}
 // Your favourites in the Offer season card: this year's offers so far, or when they came last year.
-// Name, school and last year's first offer are remembered for each favourite (offeratlas.favInfo), so the card can
-// show favourites even before older years load (the site opens with only this year's data).
+// Favourites in the Offer season card. Names, schools and first-offer dates come from data/program-index.json
+// (every program, all years; built by tools/build-site.mjs each update), so they are right even when the site has only
+// loaded this year's results. The last good details are also kept in this browser (offeratlas.favInfo) as a backup.
+let PIDX=null;fetch('data/program-index.json?v=oa81',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
 const FAV_INFO_KEY='offeratlas.favInfo';let favInfo=store.get(FAV_INFO_KEY,{})||{};
 const idLabel=s=>String(s||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-function favMeta(id){const p=pmap.get(id),old=favInfo[id]||{};
- if(p){const cy=CUR(),rs=progReports().get(id)||[],prev=rs.filter(r=>r.year===cy-1&&r.outcome==='Offer').map(r=>r.decisionDate).filter(Boolean).sort()[0];
-  const m={n:pname(p),u:p.university,last:prev||(ALLY()?'':old.last||'')};if(m.n!==old.n||m.u!==old.u||m.last!==old.last){favInfo[id]=m;store.set(FAV_INFO_KEY,favInfo);}return m;}
- if(old.n)return old;const k=/^(?:OFFICIAL|REPORTED)_(.+?)__(.+)$/.exec(id);return {n:k?idLabel(k[2]):id,u:k?idLabel(k[1]):'',last:''};}
-function favRowsHtml(){if(!favs.length)return '';const cy=CUR(),idx=progReports();
- return `<p class="hc-label">★ Your favourites</p><ul class="hc-season fav-season">${favs.map(id=>{const m=favMeta(id),cur=(idx.get(id)||[]).filter(r=>r.year===cy&&r.outcome==='Offer');
+function favMeta(id){const cy=CUR(),x=PIDX?.[id],p=pmap.get(id),old=favInfo[id]||{};let m=null;
+ if(x)m={n:x[0],u:x[1],last:x[2]?.[cy-1]||''};
+ else if(p){const prev=(progReports().get(id)||[]).filter(r=>r.year===cy-1&&r.outcome==='Offer').map(r=>r.decisionDate).filter(Boolean).sort()[0];m={n:pname(p),u:p.university,last:prev||(ALLY()?'':old.last||'')};}
+ if(m){if(m.n!==old.n||m.u!==old.u||m.last!==old.last){favInfo[id]=m;store.set(FAV_INFO_KEY,favInfo);}return m;}
+ if(old.n)return old;const k=/^(?:OFFICIAL|REPORTED)_(.+?)__(.+)$/.exec(id),nm=k&&!/^[0-9a-f]{12,}$/.test(k[2])?idLabel(k[2]):'A program no longer listed';return {n:nm,u:k?idLabel(k[1]):'',last:''};}
+function favRowsHtml(){if(!favs.length)return '<p class="season-empty">No favourites yet. Tap ☆ next to any program on the chart, a program card or a receipt, and it shows up here.</p>';const cy=CUR(),idx=progReports();
+ return `<ul class="hc-season fav-season">${favs.map(id=>{const m=favMeta(id),cur=(idx.get(id)||[]).filter(r=>r.year===cy&&r.outcome==='Offer');
   return `<li><button type="button" class="starter-open fav-open" data-only-program="${esc(id)}" data-explore="true"><span class="hc-nm"><b title="${esc(m.n)}">${esc(m.n)}</b><small>${esc(m.u)}${!cur.length&&m.last?' · last year '+shortDay(m.last):''}</small></span>${cur.length?`<em class="go">✓ ${fmt(cur.length)} offer${cur.length===1?'':'s'}</em>`:'<em class="wait">Not yet</em>'}</button>${favBtn(id)}</li>`;}).join('')}</ul>`;}
+// Toggle between the most-reported programs and your favourites. Your choice is remembered; until you choose, the card
+// shows Favourites whenever you have any.
+const SEASON_VIEW_KEY='offeratlas.seasonView';
+const seasonView=()=>{const v=store.get(SEASON_VIEW_KEY,null);return v==='top'||v==='fav'?v:(favs.length?'fav':'top');};
+function seasonToggle(view){return `<div class="season-toggle" role="tablist" aria-label="Which programs to show"><button type="button" role="tab" data-season-view="top" aria-selected="${view==='top'}">Most reported</button><button type="button" role="tab" data-season-view="fav" aria-selected="${view==='fav'}">★ Favourites${favs.length?`<b class="season-n" aria-label="${favs.length} favourites">${favs.length}</b>`:''}</button></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-season-view]');if(!b)return;store.set(SEASON_VIEW_KEY,b.dataset.seasonView);seasonCard();document.querySelector(`[data-season-view="${b.dataset.seasonView}"]`)?.focus();});
 // "Newest schools to start": tap a school to see every Fall offer reported for it so far (each opens its receipt).
 function starterDialog(uni){const cy=CUR(),today=todayISO();const rs=reports.filter(r=>r.year===cy&&r.outcome==='Offer'&&r.university===uni&&r.decisionDate&&r.decisionDate<=today).sort((a,b)=>b.decisionDate.localeCompare(a.decisionDate)||(b.average||0)-(a.average||0));if(!rs.length)return;const d=roundEl();
  d.innerHTML=`<div class="rd-head"><div><p class="eyebrow">Fall ${cy} · first offer ${esc(shortDay(rs.at(-1).decisionDate))}</p><h2>${esc(uni)}</h2><p class="rd-sub"><b>${fmt(rs.length)}</b> offer${rs.length===1?'':'s'} reported so far. Tap one to see its receipt.</p></div><button type="button" class="pill-button" data-rd-close>Close</button></div>
@@ -700,20 +709,20 @@ function starterDialog(uni){const cy=CUR(),today=todayISO();const rs=reports.fil
  <button type="button" class="pill-button rd-go" data-round-uni="${esc(uni)}">Show ${esc(uni.replace(/ University$/,'').replace(/^University of /,''))} on the chart →</button>`;
  d.showModal();}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-starter-uni]');if(b)starterDialog(b.dataset.starterUni);});
-function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerRows(),out=rows.filter(r=>r.cls==='out');
+function seasonCard(){const el=$('#hc-season');if(!el)return;const view=seasonView();const rows=trackerRows(),out=rows.filter(r=>r.cls==='out');
  const pop=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,5);
  const big=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,20),bigOut=big.filter(r=>r.cls==='out').length;
  const st=new Map();for(const r of reports){if(r.year!==CUR()||r.outcome!=='Offer'||!r.decisionDate||r.decisionDate>todayISO())continue;const e=st.get(r.university)||[r.decisionDate,0];e[0]=r.decisionDate<e[0]?r.decisionDate:e[0];e[1]++;st.set(r.university,e);}
  const starters=[...st].map(([u,[d,n]])=>[u,d,n]).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,4);
  el.innerHTML=`<h3>Offer season</h3><p class="hc-sub"><strong>${fmt(out.length)}</strong> programs have reported Fall ${CUR()} offers so far</p>
   ${ALLY()?`<div class="season-meter" aria-label="${bigOut} of ${big.length} of the most-reported programs have started"><i style="width:${big.length?bigOut/big.length*100:0}%"></i></div><p class="season-cap"><b>${bigOut} of ${big.length}</b> of the most-reported programs (this year and last) have started</p>`:''}
-  ${favs.length?'':`<ul class="hc-season">${pop.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)}${r.cls!=='out'&&r.pFirst?' · last year '+shortDay(r.pFirst):''}</small></span>${r.cls==='out'?`<em class="go">✓ ${fmt(r.curN)} offer${r.curN===1?'':'s'}</em>`:`<em class="wait">${r.pFirst?'Not yet':'—'}</em>`}</li>`).join('')}</ul>`}
-  ${favRowsHtml()}
+  ${seasonToggle(view)}
+  ${view==='fav'?favRowsHtml():`<ul class="hc-season">${pop.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)}${r.cls!=='out'&&r.pFirst?' · last year '+shortDay(r.pFirst):''}</small></span>${r.cls==='out'?`<em class="go">✓ ${fmt(r.curN)} offer${r.curN===1?'':'s'}</em>`:`<em class="wait">${r.pFirst?'Not yet':'—'}</em>`}</li>`).join('')}</ul>`}
   <p class="hc-label">Newest schools to start</p><ul class="hc-season">${starters.map(([u,d,n])=>`<li><button type="button" class="starter-open" data-starter-uni="${esc(u)}" aria-label="See the ${fmt(n)} offer${n===1?'':'s'} reported for ${esc(u)}"><span class="hc-nm"><b>${esc(u)}</b><small>${fmt(n)} offer${n===1?'':'s'} reported so far ›</small></span><em class="go">since ${shortDay(d)}</em></button></li>`).join('')}</ul>
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa80',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa81',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
