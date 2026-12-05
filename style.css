@@ -1143,12 +1143,10 @@ html[data-theme=dark] .recap-stack.recap-stack{background:#0b1626;color:#fff}
 html[data-theme=dark] .recap-pill.recap-pill{background:#0b1626;color:#fff}
 @media(prefers-reduced-motion:reduce){.recap-pill{transition:none}}
 
-/* Favourites in the Offer season card */
-.fav-season li{align-items:center}
-.fav-season .fav-open{text-align:left;font:inherit;color:inherit;padding:0;flex:1;min-width:0;cursor:pointer}
-.fav-season .fav-open:hover b{text-decoration:underline}
-.fav-season .star-btn{font-size:17px;padding:2px 4px;margin-left:-4px}
-
+/* Favourites in the Offer season card (rows use the same hover fill as "Newest schools to start") */
+.fav-season li{display:flex;align-items:flex-start;gap:4px}
+.fav-season .starter-open{flex:1;min-width:0;width:auto!important;margin:-6px 0 -6px -8px}
+.fav-season .star-btn{font-size:17px;padding:2px 4px;align-self:center}
 /* Newest schools to start: clickable rows and their offers list */
 .starter-open{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer}
 .starter-open{margin:-6px -8px;padding:6px 8px!important;width:calc(100% + 16px)!important;border-radius:10px;transition:background-color .18s ease,color .18s ease,transform .12s ease}
