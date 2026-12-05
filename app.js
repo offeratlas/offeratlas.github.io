@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa77';
-import {initEntering} from './entering.js?v=oa77';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa77';
-import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa77';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa77';
+import {layoutDots} from './plot.js?v=oa79';
+import {initEntering} from './entering.js?v=oa79';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa79';
+import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa79';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa79';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -96,7 +96,8 @@ document.addEventListener('focusin',e=>{const b=e.target.closest?.('.rs-bar');if
 document.addEventListener('focusout',e=>{const b=e.target.closest?.('.rs-bar');if(b)roundTip(b,false);});
 document.addEventListener('click',e=>{const o=e.target.closest?.('[data-round-open]');if(o){roundDialog(+o.dataset.roundOpen);return;}
  const b=e.target.closest?.('.rs-bar');if(b&&matchMedia('(hover:none)').matches){const box=b.closest('.round-chart').querySelector('.round-tip');roundTip(b,box.hidden||box.dataset.day!==b.dataset.day);box.dataset.day=b.dataset.day;}});
-function roundDialog(i){const r=RD?.list?.[i];if(!r)return;let d=$('#round-dialog');if(!d){d=document.createElement('dialog');d.id='round-dialog';d.className='round-dialog';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-rd-close]'))d.close();if(e.target.closest('[data-round-uni]'))d.close();});}
+function roundEl(){let d=$('#round-dialog');if(!d){d=document.createElement('dialog');d.id='round-dialog';d.className='round-dialog';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-rd-close]'))d.close();if(e.target.closest('[data-round-uni],[data-record]'))d.close();});}return d;}
+function roundDialog(i){const r=RD?.list?.[i];if(!r)return;const d=roundEl();
  const list=RD.progList(r.rs),mx=Math.max(1,...list.map(x=>x[1]));
  d.innerHTML=`<div class="rd-head"><div><p class="eyebrow">${esc(whenLabel(r.from,r.to))} · admission round</p><h2>${esc(r.uni)}</h2><p class="rd-sub"><b>${fmt(r.rs.length)}</b> offers reported across <b>${fmt(list.length)}</b> program${list.length===1?'':'s'}</p></div><button type="button" class="pill-button" data-rd-close>Close</button></div>
  <ul class="rd-list">${list.map(([p,k])=>`<li><span>${esc(p)}</span><i style="width:${k/mx*100}%"></i><b>${fmt(k)}</b></li>`).join('')}</ul>
@@ -684,6 +685,13 @@ function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=to
 function favRowsHtml(){const ids=favs.filter(id=>pmap.has(id));if(!ids.length)return '';const cy=CUR(),today=todayISO(),idx=progReports();
  return `<p class="hc-label">★ Your favourites</p><ul class="hc-season fav-season">${ids.map(id=>{const p=pmap.get(id),rs=idx.get(id)||[],cur=rs.filter(r=>r.year===cy&&r.outcome==='Offer'),pd=rs.filter(r=>r.year===cy-1&&r.outcome==='Offer').map(r=>r.decisionDate).filter(Boolean).sort()[0];
   return `<li><button type="button" class="hc-nm fav-open" data-only-program="${esc(id)}" data-explore="true"><b title="${esc(pname(p))}">${esc(pname(p))}</b><small>${esc(p.university)}${!cur.length&&pd?' · last year '+shortDay(pd):''}</small></button>${cur.length?`<em class="go">✓ ${fmt(cur.length)} offer${cur.length===1?'':'s'}</em>`:'<em class="wait">Not yet</em>'}${favBtn(id)}</li>`;}).join('')}</ul>`;}
+// "Newest schools to start": tap a school to see every Fall offer reported for it so far (each opens its receipt).
+function starterDialog(uni){const cy=CUR(),today=todayISO();const rs=reports.filter(r=>r.year===cy&&r.outcome==='Offer'&&r.university===uni&&r.decisionDate&&r.decisionDate<=today).sort((a,b)=>b.decisionDate.localeCompare(a.decisionDate)||(b.average||0)-(a.average||0));if(!rs.length)return;const d=roundEl();
+ d.innerHTML=`<div class="rd-head"><div><p class="eyebrow">Fall ${cy} · first offer ${esc(shortDay(rs.at(-1).decisionDate))}</p><h2>${esc(uni)}</h2><p class="rd-sub"><b>${fmt(rs.length)}</b> offer${rs.length===1?'':'s'} reported so far. Tap one to see its receipt.</p></div><button type="button" class="pill-button" data-rd-close>Close</button></div>
+ <ul class="rd-list st-list">${rs.map(r=>`<li><button type="button" data-record="${esc(r.id)}"><span><strong>${esc(r.programName)}</strong><small>${esc(shortDay(r.decisionDate))}${r.sourceType?' · '+esc(r.sourceType):''}</small></span><b>${Number.isFinite(r.average)?esc(r.averageLabel)+'%':'—'}</b></button></li>`).join('')}</ul>
+ <button type="button" class="pill-button rd-go" data-round-uni="${esc(uni)}">Show ${esc(uni.replace(/ University$/,'').replace(/^University of /,''))} on the chart →</button>`;
+ d.showModal();}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-starter-uni]');if(b)starterDialog(b.dataset.starterUni);});
 function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerRows(),out=rows.filter(r=>r.cls==='out');
  const pop=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,5);
  const big=[...rows].sort((x,y)=>(y.curN+y.prevN)-(x.curN+x.prevN)).slice(0,20),bigOut=big.filter(r=>r.cls==='out').length;
@@ -693,11 +701,11 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?`<div class="season-meter" aria-label="${bigOut} of ${big.length} of the most-reported programs have started"><i style="width:${big.length?bigOut/big.length*100:0}%"></i></div><p class="season-cap"><b>${bigOut} of ${big.length}</b> of the most-reported programs (this year and last) have started</p>`:''}
   ${favs.some(id=>pmap.has(id))?'':`<ul class="hc-season">${pop.map(r=>`<li><span class="hc-nm"><b title="${esc(pname(r.p))}">${esc(pname(r.p))}</b><small>${esc(r.p.university)}${r.cls!=='out'&&r.pFirst?' · last year '+shortDay(r.pFirst):''}</small></span>${r.cls==='out'?`<em class="go">✓ ${fmt(r.curN)} offer${r.curN===1?'':'s'}</em>`:`<em class="wait">${r.pFirst?'Not yet':'—'}</em>`}</li>`).join('')}</ul>`}
   ${favRowsHtml()}
-  <p class="hc-label">Newest schools to start</p><ul class="hc-season">${starters.map(([u,d,n])=>`<li><span class="hc-nm"><b>${esc(u)}</b><small>${fmt(n)} offer${n===1?'':'s'} reported so far</small></span><em class="go">since ${shortDay(d)}</em></li>`).join('')}</ul>
+  <p class="hc-label">Newest schools to start</p><ul class="hc-season">${starters.map(([u,d,n])=>`<li><button type="button" class="starter-open" data-starter-uni="${esc(u)}" aria-label="See the ${fmt(n)} offer${n===1?'':'s'} reported for ${esc(u)}"><span class="hc-nm"><b>${esc(u)}</b><small>${fmt(n)} offer${n===1?'':'s'} reported so far ›</small></span><em class="go">since ${shortDay(d)}</em></button></li>`).join('')}</ul>
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa77',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa79',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
