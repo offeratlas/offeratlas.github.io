@@ -528,18 +528,24 @@
 },
 {
 "date": "2026-12-05",
-"new": 3,
+"new": 8,
 "edited": 5,
-"total": 13953,
+"total": 13958,
 "programs": [
+"McMaster University|Business 1",
 "Trent University|Business Administration",
 "McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)",
-"University of Ottawa|Health Sciences"
+"University of Ottawa|Health Sciences",
+"Wilfrid Laurier University|Laurier BBA and Financial Math"
 ],
 "offerCounts": {
+"McMaster University|Business 1": 2,
 "Trent University|Business Administration": 1,
 "McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)": 1,
-"University of Ottawa|Health Sciences": 1
+"University of Ottawa|Health Sciences": 1,
+"Wilfrid Laurier University|Laurier BBA and Financial Math": 1,
+"University of Ottawa|Honours Bachelor of Commerce (Option in Finance)": 1,
+"Wilfrid Laurier University|Business Administration": 1
 }
 }
 ]
