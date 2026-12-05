@@ -525,5 +525,19 @@
 "Trent University|Conservation Biology": 1,
 "Carleton University|Engineering: Electrical": 1
 }
+},
+{
+"date": "2026-12-05",
+"new": 2,
+"edited": 0,
+"total": 13952,
+"programs": [
+"Trent University|Business Administration",
+"McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)"
+],
+"offerCounts": {
+"Trent University|Business Administration": 1,
+"McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)": 1
+}
 }
 ]
