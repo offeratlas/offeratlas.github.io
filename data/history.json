@@ -477,9 +477,9 @@
 },
 {
 "date": "2026-12-04",
-"new": 53,
+"new": 54,
 "edited": 26,
-"total": 13947,
+"total": 13948,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "McMaster University|Life Sciences Gateway",
@@ -497,6 +497,7 @@
 "McMaster University|Life Sciences": 2,
 "University of Waterloo|Health Sciences": 2,
 "McMaster University|Business 1": 2,
+"University of Waterloo|Geography and Aviation": 2,
 "Western University|Social Science": 1,
 "Wilfrid Laurier University|Psychology BA": 1,
 "Toronto Metropolitan University|Biomedical Sciences": 1,
@@ -504,7 +505,6 @@
 "McMaster University|Humanities 1- History": 1,
 "University of Waterloo|Honors Artsand regular) History": 1,
 "University of Waterloo|Recreation and Leisure Studies - Therapeutic Recreation": 1,
-"University of Waterloo|Geography and Aviation": 1,
 "University of Ottawa|Hons International Development and Globalization": 1,
 "Ontario Tech University|Nuclear Engineering (coop)": 1,
 "Wilfrid Laurier University|Mathematics (BA)": 1,
