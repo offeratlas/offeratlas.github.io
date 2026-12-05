@@ -528,16 +528,18 @@
 },
 {
 "date": "2026-12-05",
-"new": 2,
+"new": 3,
 "edited": 0,
-"total": 13952,
+"total": 13953,
 "programs": [
 "Trent University|Business Administration",
-"McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)"
+"McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)",
+"University of Ottawa|Health Sciences"
 ],
 "offerCounts": {
 "Trent University|Business Administration": 1,
-"McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)": 1
+"McMaster University|Humanities 1 (Intergrated Rehabilitation and Humanities)": 1,
+"University of Ottawa|Health Sciences": 1
 }
 }
 ]
