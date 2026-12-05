@@ -32,6 +32,8 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .year-chips input:checked+span,{D} .count-chip{{background:#3b5bdb;color:#fff}}
 {D} .origin-chips span{{background:#15233a!important}}
 {D} .st-list li small{{color:#9fb0c6}}
+{D} .fav-chart-all{{background:#e6e7e9;color:#1f2328}}
+{D} .fav-chart-all:hover{{background:#ffffff}}
 {D} .season-toggle{{background:#1d2a3d}}
 {D} .season-toggle button{{color:#9aa4b2}}
 {D} .season-toggle button:hover{{color:#e7edf5}}

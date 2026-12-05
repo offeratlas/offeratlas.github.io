@@ -1147,6 +1147,10 @@ html[data-theme=dark] .recap-pill.recap-pill{background:#0b1626;color:#fff}
 .fav-season li{display:flex;align-items:flex-start;gap:4px}
 .fav-season .starter-open{flex:1;min-width:0;width:auto!important;margin:-6px 0 -6px -8px}
 .fav-season .star-btn{font-size:17px;padding:2px 4px;align-self:center}
+.fav-chart-all{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;font:inherit;font-size:14px;font-weight:700;color:#fff;background:#3a3d42;border-radius:10px;padding:10px 12px;margin:2px 0 12px;transition:background-color .18s ease,transform .1s ease}
+.fav-chart-all:hover{background:#24262a}
+.fav-chart-all:active{transform:scale(.98)}
+.fav-chart-all:disabled{opacity:.7;cursor:progress}
 /* Newest schools to start: clickable rows and their offers list */
 .starter-open{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer}
 .starter-open{margin:-6px -8px;padding:6px 8px!important;width:calc(100% + 16px)!important;border-radius:10px;transition:background-color .18s ease,color .18s ease,transform .12s ease}
@@ -1191,6 +1195,8 @@ html[data-theme=dark] .al-btn.primary{background:#3b5bdb;border-color:#3b5bdb;co
 html[data-theme=dark] .year-chips input:checked+span,html[data-theme=dark] .count-chip{background:#3b5bdb;color:#fff}
 html[data-theme=dark] .origin-chips span{background:#15233a!important}
 html[data-theme=dark] .st-list li small{color:#9fb0c6}
+html[data-theme=dark] .fav-chart-all{background:#e6e7e9;color:#1f2328}
+html[data-theme=dark] .fav-chart-all:hover{background:#ffffff}
 html[data-theme=dark] .season-toggle{background:#1d2a3d}
 html[data-theme=dark] .season-toggle button{color:#9aa4b2}
 html[data-theme=dark] .season-toggle button:hover{color:#e7edf5}
