@@ -477,9 +477,9 @@
 },
 {
 "date": "2026-12-04",
-"new": 55,
+"new": 56,
 "edited": 26,
-"total": 13949,
+"total": 13950,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
 "McMaster University|Life Sciences Gateway",
@@ -522,7 +522,8 @@
 "Brock University|Concurrent Ed/Senior Level": 1,
 "Trent University|Business Administration- Accounting": 1,
 "University of Guelph|Mechanical Engineering": 1,
-"Trent University|Conservation Biology": 1
+"Trent University|Conservation Biology": 1,
+"Carleton University|Engineering: Electrical": 1
 }
 }
 ]
