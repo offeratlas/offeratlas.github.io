@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa76';
-import {initEntering} from './entering.js?v=oa76';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa76';
-import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa76';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa76';
+import {layoutDots} from './plot.js?v=oa77';
+import {initEntering} from './entering.js?v=oa77';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa77';
+import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa77';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa77';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -183,7 +183,7 @@ function evidence(id,b){if(b)gc('receipt-open','Open a receipt',true);
   const raw=[['Submitted program',s.rawProgram||p.name],['Submitted decision',s.rawOutcome||r.outcome],['Submitted average',s.rawAverage],['Sheet submission / post',s.submissionTimestamp||date(s.reportDate)]].filter(x=>x[1]&&String(x[1]).trim());
   $('#evidence-content').innerHTML=`
   <header class="rx-top">
-    <div class="dialog-eyebrow"><span class="badge">SELF-REPORTED</span><span>Fall ${r.year} · ${esc(r.sourceType)}</span></div><div class="rx-topright">${r.isSourceCollection?'':starBtn(r.program)}${nav}</div>
+    <div class="dialog-eyebrow"><span class="badge">SELF-REPORTED</span><span>Fall ${r.year} · ${esc(r.sourceType)}</span></div><div class="rx-topright">${r.isSourceCollection?'':favBtn(r.program)}${nav}</div>
   </header>
   <div class="rx-hero">
     <div class="rx-title"><h2 id="evidence-title">${esc(r.isSourceCollection?(r.submittedProgram||s.rawProgram||r.programName):r.programName)}</h2><p>${esc(r.university)}${r.isSourceCollection?' · <span class="rx-muted">not assigned to a single official program</span>':''}</p></div>
@@ -697,7 +697,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const rows=trackerR
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa76',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa77',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
