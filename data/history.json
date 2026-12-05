@@ -528,9 +528,9 @@
 },
 {
 "date": "2026-12-05",
-"new": 8,
+"new": 9,
 "edited": 5,
-"total": 13958,
+"total": 13959,
 "programs": [
 "McMaster University|Business 1",
 "Trent University|Business Administration",
@@ -545,7 +545,8 @@
 "University of Ottawa|Health Sciences": 1,
 "Wilfrid Laurier University|Laurier BBA and Financial Math": 1,
 "University of Ottawa|Honours Bachelor of Commerce (Option in Finance)": 1,
-"Wilfrid Laurier University|Business Administration": 1
+"Wilfrid Laurier University|Business Administration": 1,
+"McMaster University|Kinesiology": 1
 }
 }
 ]
