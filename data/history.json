@@ -477,24 +477,24 @@
 },
 {
 "date": "2026-12-04",
-"new": 50,
-"edited": 9,
-"total": 13944,
+"new": 53,
+"edited": 18,
+"total": 13947,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
+"McMaster University|Life Sciences Gateway",
 "Wilfrid Laurier University|Business Administration",
 "University of Waterloo|Public Health",
-"McMaster University|Environmental and Earth Sciences Gateway",
-"McMaster University|Business I"
+"McMaster University|Environmental and Earth Sciences Gateway"
 ],
 "offerCounts": {
 "McMaster University|Mathematics and Statistics Gateway": 7,
+"McMaster University|Life Sciences Gateway": 4,
 "Wilfrid Laurier University|Business Administration": 3,
 "University of Waterloo|Public Health": 2,
 "McMaster University|Environmental and Earth Sciences Gateway": 2,
 "McMaster University|Business I": 2,
 "McMaster University|Life Sciences": 2,
-"McMaster University|Life Sciences Gateway": 2,
 "University of Waterloo|Health Sciences": 2,
 "McMaster University|Business 1": 2,
 "Western University|Social Science": 1,
@@ -521,7 +521,8 @@
 "University of Guelph|Science, Biological & Pharmaceutical Chemistry (coop)": 1,
 "Brock University|Concurrent Ed/Senior Level": 1,
 "Trent University|Business Administration- Accounting": 1,
-"University of Guelph|Mechanical Engineering": 1
+"University of Guelph|Mechanical Engineering": 1,
+"Trent University|Conservation Biology": 1
 }
 }
 ]
