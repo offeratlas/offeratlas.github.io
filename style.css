@@ -1105,8 +1105,13 @@ html[data-theme=dark] .hero-rounds .round-list button{border-color:#2f4566}
 .rc-dots button[aria-current="true"]{background:#162840;width:22px;border-radius:5px}
 .rc-title{text-align:center;margin:8px 0 10px;font-weight:800;font-size:15px}
 .rc-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.rc-actions button{min-width:140px}
+.rc-actions button{min-width:150px}
 .rc-dialog .rc-actions .db-ghost{background:#ffffffb3;border-color:#ffffff;color:#162840}
+.rc-stage.dragging .rc-card{transition:none}
+.rc-dl-row{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:#3b4d66}
+.rc-dl-row span{font-weight:700}
+.rc-dl-row button{border:0;background:none;color:#162840;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 6px;cursor:pointer}
+.rc-msg{text-align:center;min-height:1.3em;margin:6px 0 0;font-size:13px;font-weight:700;color:#162840}
 .rc-note{text-align:center;color:#3b4d66;margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){.rc-card{transition:none}}
 @media(max-width:760px){.rc-dialog{padding:12px 10px 14px;border-radius:18px}.rc-stage{height:min(58vh,470px)}.rc-card{margin-top:calc(min(58vh,470px) * -.37);height:calc(min(58vh,470px) * .74)}.rc-arrow{width:36px;height:36px;font-size:24px}.rc-actions button{min-width:0;flex:1}}

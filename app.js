@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa82';
-import {initEntering} from './entering.js?v=oa82';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa82';
-import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa82';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa82';
+import {layoutDots} from './plot.js?v=oa83';
+import {initEntering} from './entering.js?v=oa83';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa83';
+import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa83';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa83';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -572,27 +572,40 @@ let rc=null;const RC_MS=2000;
 function recapCarousel(slides,range){let d=$('#rc-dialog');if(!d){d=document.createElement('dialog');d.id='rc-dialog';d.className='rc-dialog';d.setAttribute('aria-label','Weekly recap images');
   d.innerHTML=`<div class="rc-top"><div><b>Weekly recap</b><span class="rc-range"></span></div><button type="button" class="rc-pause" aria-label="Pause">❚❚</button><button type="button" class="rc-close" aria-label="Close">×</button></div>
   <div class="rc-stage"><div class="rc-ring"></div><button type="button" class="rc-arrow prev" aria-label="Previous image">‹</button><button type="button" class="rc-arrow next" aria-label="Next image">›</button></div>
-  <div class="rc-dots"></div><p class="rc-title"></p><div class="rc-actions"><button type="button" class="db-primary rc-share">Share…</button><button type="button" class="db-ghost rc-dl">Download this</button><button type="button" class="db-ghost rc-dlall">Download all</button></div><p class="fine rc-note">New images every week · Instagram size (1080×1350)</p>`;
+  <div class="rc-dots"></div><p class="rc-title"></p><div class="rc-actions"><button type="button" class="db-primary rc-copy">Copy image</button><button type="button" class="db-ghost rc-share">Share…</button></div><div class="rc-dl-row"><span>Download</span><button type="button" class="rc-dl">this image</button><button type="button" class="rc-dlall">all images</button></div><p class="rc-msg" role="status" aria-live="polite"></p><p class="fine rc-note">New images every week · Instagram size (1080×1350)</p>`;
   document.body.appendChild(d);
   d.addEventListener('click',e=>{const t=e.target;if(t===d||t.closest('.rc-close')){d.close();return;}if(t.closest('.rc-arrow.prev')){rcGo(rc.i-1,true);return;}if(t.closest('.rc-arrow.next')){rcGo(rc.i+1,true);return;}if(t.closest('.rc-pause')){rcPause(!rc.paused);return;}
-   const card=t.closest('.rc-card');if(card&&!rc.dragged){rcGo(+card.dataset.i,true);return;}const dot=t.closest('[data-rc-dot]');if(dot){rcGo(+dot.dataset.rcDot,true);return;}
+   const card=t.closest('.rc-card');if(card){if(!rc.dragged){const n=rc.slides.length;let o=+card.dataset.i-rc.i;if(o>n/2)o-=n;if(o<-n/2)o+=n;if(Math.abs(o)===1)rcGo(rc.i+o,true);}return;}const dot=t.closest('[data-rc-dot]');if(dot){rcGo(+dot.dataset.rcDot,true);return;}
    const s=rc.slides[rc.i];if(t.closest('.rc-dl')){const a=document.createElement('a');a.href=s.url;a.download=s.file.name;a.click();}
    if(t.closest('.rc-dlall'))rc.slides.forEach((x,k)=>setTimeout(()=>{const a=document.createElement('a');a.href=x.url;a.download=x.file.name;a.click();},k*400));
-   if(t.closest('.rc-share'))navigator.share({files:[s.file],title:'Offer Atlas weekly recap'}).catch(()=>{});});
+   if(t.closest('.rc-copy'))rcCopy(s);
+   if(t.closest('.rc-share'))rcShare(s);});
   d.addEventListener('close',()=>clearInterval(rc?.timer));
   d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rcGo(rc.i+1,true);if(e.key==='ArrowLeft')rcGo(rc.i-1,true);});
   const stage=d.querySelector('.rc-stage');stage.addEventListener('mouseenter',()=>{rc.hover=true;});stage.addEventListener('mouseleave',()=>{rc.hover=false;});
-  let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX;rc.dragged=false;rc.hold=true;});stage.addEventListener('pointerup',e=>{rc.hold=false;if(sx!==null&&Math.abs(e.clientX-sx)>40){rc.dragged=true;rcGo(rc.i+(e.clientX<sx?1:-1),true);}sx=null;});stage.addEventListener('pointercancel',()=>{rc.hold=false;sx=null;});}
+  let drag=null;const step=()=>Math.max(70,(stage.querySelector('.rc-card')?.offsetWidth||300)*.45);
+  stage.addEventListener('pointerdown',e=>{if(e.button>0)return;drag={x:e.clientX,pts:[[e.clientX,performance.now()]],touch:e.pointerType!=='mouse'};rc.dragged=false;rc.hold=true;});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!rc.dragged&&Math.abs(dx)<8)return;if(!rc.dragged){rc.dragged=true;stage.classList.add('dragging');}drag.pts.push([e.clientX,performance.now()]);if(drag.pts.length>6)drag.pts.shift();rcLayout(rc.i-dx/step());});
+  // Finger swipes (phone) travel as far as you flick: a long fast swipe rotates through several images. A mouse drag moves one image.
+  const endDrag=(e,cancel)=>{if(!drag)return;const dd=drag;drag=null;rc.hold=false;stage.classList.remove('dragging');if(!rc.dragged)return;if(cancel){rcLayout();return;}let pos=rc.i-(e.clientX-dd.x)/step();if(dd.touch){const a=dd.pts[0],b=dd.pts[dd.pts.length-1],v=(b[0]-a[0])/Math.max(1,b[1]-a[1]);pos-=v*160/step();const lim=rc.slides.length-1;rcGo(Math.max(rc.i-lim,Math.min(rc.i+lim,Math.round(pos))),true);}else rcGo(Math.max(rc.i-1,Math.min(rc.i+1,Math.round(pos))),true);};
+  addEventListener('pointerup',e=>endDrag(e));addEventListener('pointercancel',e=>endDrag(e,true));}
  d.querySelector('.rc-range').textContent=range;
  d.querySelector('.rc-ring').innerHTML=slides.map((s,i)=>`<button type="button" class="rc-card" data-i="${i}" aria-label="${esc(s.title)}"><img src="${s.url}" alt="Weekly recap: ${esc(s.title)}" draggable="false"></button>`).join('');
  d.querySelector('.rc-dots').innerHTML=slides.map((s,i)=>`<button type="button" data-rc-dot="${i}" aria-label="Show ${esc(s.title)}"></button>`).join('');
- const can=navigator.canShare&&navigator.canShare({files:[slides[0].file]});d.querySelector('.rc-share').hidden=!can;
+ 
  clearInterval(rc?.timer);rc={slides,i:0,paused:matchMedia('(prefers-reduced-motion: reduce)').matches,hover:false,hold:false,dragged:false};rcLayout();rcPause(rc.paused);
  rc.timer=setInterval(()=>{if(!rc.paused&&!rc.hover&&!rc.hold&&d.open)rcGo(rc.i+1);},RC_MS);if(!d.open)d.showModal();requestAnimationFrame(rcLayout);}
 function rcGo(i,user){const n=rc.slides.length;rc.i=(i%n+n)%n;rcLayout();if(user){clearInterval(rc.timer);const d=$('#rc-dialog');rc.timer=setInterval(()=>{if(!rc.paused&&!rc.hover&&!rc.hold&&d.open)rcGo(rc.i+1);},RC_MS);}}
+function rcMsg(t){const m=$('#rc-dialog .rc-msg');m.textContent=t;clearTimeout(rcMsg.t);rcMsg.t=setTimeout(()=>{m.textContent='';},4000);}
+function rcDownload(s){const a=document.createElement('a');a.href=s.url;a.download=s.file.name;a.click();}
+async function rcCopy(s){try{await navigator.clipboard.write([new ClipboardItem({'image/png':s.file})]);rcMsg('Copied. Paste it into a post or message.');return true;}catch{rcDownload(s);rcMsg("This browser can't copy images, so it downloaded instead.");return false;}}
+async function rcShare(s){const cancelled=e=>e&&e.name==='AbortError';
+ try{if(navigator.share&&navigator.canShare?.({files:[s.file]})){await navigator.share({files:[s.file],title:'Offer Atlas weekly recap'});return;}}catch(e){if(cancelled(e))return;}
+ try{if(navigator.share){await navigator.share({title:'Offer Atlas weekly recap',text:'Weekly admissions recap from Offer Atlas',url:location.origin+'/'});return;}}catch(e){if(cancelled(e))return;}
+ if(await rcCopy(s))rcMsg("Sharing isn't available here, so the image was copied. Paste it where you want to share.");}
 function rcPause(p){rc.paused=p;const b=$('#rc-dialog .rc-pause');b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?'Play':'Pause');}
-function rcLayout(){const d=$('#rc-dialog'),n=rc.slides.length;d.querySelectorAll('.rc-card').forEach((c,i)=>{let o=i-rc.i;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
-  const st=d.querySelector('.rc-stage'),W=st.clientWidth,cw=c.offsetWidth||360,want=cw*.7+2*cw*.42,k=W?Math.max(.45,Math.min(1,(W/2-cw*.18)/want)):1,dx=Math.sign(o)*(a?(cw*.7+(a-1)*cw*.42)*k:0);c.style.transform=`translateX(calc(-50% + ${dx}px)) translateZ(${-a*90}px) rotateY(${o*-28}deg) scale(${1-a*.13})`;c.style.zIndex=String(20-a);c.style.opacity=a>3?'0':String(1-a*.16);c.style.pointerEvents=a>3?'none':'';c.classList.toggle('on',o===0);c.tabIndex=o===0?0:-1;});
+function rcLayout(pos){if(pos===undefined)pos=rc.i;const d=$('#rc-dialog'),n=rc.slides.length;d.querySelectorAll('.rc-card').forEach((c,i)=>{let o=i-pos;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
+  const st=d.querySelector('.rc-stage'),W=st.clientWidth,cw=c.offsetWidth||360,want=cw*.7+2*cw*.42,k=W?Math.max(.45,Math.min(1,(W/2-cw*.18)/want)):1,dx=Math.sign(o)*(a>=1?cw*.7+(a-1)*cw*.42:a*cw*.7)*k;c.style.transform=`translateX(calc(-50% + ${dx}px)) translateZ(${-a*90}px) rotateY(${o*-28}deg) scale(${1-a*.13})`;c.style.zIndex=String(20-a);c.style.opacity=a>3?'0':String(1-a*.16);c.style.pointerEvents=a>3?'none':'';c.classList.toggle('on',a<.5);c.tabIndex=a<.5?0:-1;});
  d.querySelectorAll('[data-rc-dot]').forEach((b,i)=>b.setAttribute('aria-current',String(i===rc.i)));d.querySelector('.rc-title').textContent=`${rc.i+1} of ${n} · ${rc.slides[rc.i].title}`;}
 function var_sp(){const st=$('#rc-dialog .rc-stage'),w=st?.clientWidth||800,cw=st?.querySelector('.rc-card')?.offsetWidth||360;return Math.max(cw*.42,Math.min(cw*.72,w*.2));}
 addEventListener('resize',()=>{if($('#rc-dialog')?.open)rcLayout();});
@@ -685,7 +698,7 @@ function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=to
 // Favourites in the Offer season card. Names, schools and first-offer dates come from data/program-index.json
 // (every program, all years; built by tools/build-site.mjs each update), so they are right even when the site has only
 // loaded this year's results. The last good details are also kept in this browser (offeratlas.favInfo) as a backup.
-let PIDX=null;fetch('data/program-index.json?v=oa82',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
+let PIDX=null;fetch('data/program-index.json?v=oa83',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
 const FAV_INFO_KEY='offeratlas.favInfo';let favInfo=store.get(FAV_INFO_KEY,{})||{};
 const idLabel=s=>String(s||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 function favMeta(id){const cy=CUR(),x=PIDX?.[id],p=pmap.get(id),old=favInfo[id]||{};let m=null;
@@ -722,7 +735,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const view=seasonVi
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa82',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa83',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
