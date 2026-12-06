@@ -1,5 +1,5 @@
-import {reports,programs} from './data.js?v=oa84';
-import {matchesStudyMode} from './catalog.js?v=oa84';
+import {reports,programs} from './data.js?v=oa85';
+import {matchesStudyMode} from './catalog.js?v=oa85';
 // Admissions-cycle order: applications open in the fall, decisions run from fall through summer.
 export const months=['September','October','November','December','January','February','March','April','May','June','July','August','Unknown'];
 export const outcomes=['Offer','Rejected','Deferred','Alternate','Waitlisted','Unstated'];

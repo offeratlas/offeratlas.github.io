@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa84';
-import {initEntering} from './entering.js?v=oa84';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa84';
-import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa84';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa84';
+import {layoutDots} from './plot.js?v=oa85';
+import {initEntering} from './entering.js?v=oa85';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa85';
+import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa85';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa85';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -595,7 +595,7 @@ function recapCarousel(slides,range){let d=$('#rc-dialog');if(!d){d=document.cre
  d.querySelector('.rc-dots').innerHTML=slides.map((s,i)=>`<button type="button" data-rc-dot="${i}" aria-label="Show ${esc(s.title)}"></button>`).join('');
  
  clearInterval(rc?.timer);rc={slides,i:0,paused:matchMedia('(prefers-reduced-motion: reduce)').matches,hover:false,hold:false,dragged:false};rcLayout();rcPause(rc.paused);
- rc.timer=setInterval(()=>{if(!rc.paused&&!rc.hover&&!rc.hold&&d.open)rcGo(rc.i+1);},RC_MS);if(!d.open)d.showModal();requestAnimationFrame(rcLayout);}
+ rc.timer=setInterval(()=>{if(!rc.paused&&!rc.hover&&!rc.hold&&d.open)rcGo(rc.i+1);},RC_MS);if(!d.open)d.showModal();requestAnimationFrame(()=>rcLayout());}
 function rcGo(i,user){const n=rc.slides.length;rc.i=(i%n+n)%n;rcLayout();if(user){clearInterval(rc.timer);const d=$('#rc-dialog');rc.timer=setInterval(()=>{if(!rc.paused&&!rc.hover&&!rc.hold&&d.open)rcGo(rc.i+1);},RC_MS);}}
 function rcMsg(t){const m=$('#rc-dialog .rc-msg');m.textContent=t;clearTimeout(rcMsg.t);rcMsg.t=setTimeout(()=>{m.textContent='';},4000);}
 function rcDownload(s){const a=document.createElement('a');a.href=s.url;a.download=s.file.name;a.click();}
@@ -699,7 +699,7 @@ function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=to
 // Favourites in the Offer season card. Names, schools and first-offer dates come from data/program-index.json
 // (every program, all years; built by tools/build-site.mjs each update), so they are right even when the site has only
 // loaded this year's results. The last good details are also kept in this browser (offeratlas.favInfo) as a backup.
-let PIDX=null;fetch('data/program-index.json?v=oa84',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
+let PIDX=null;fetch('data/program-index.json?v=oa85',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
 const FAV_INFO_KEY='offeratlas.favInfo';let favInfo=store.get(FAV_INFO_KEY,{})||{};
 const idLabel=s=>String(s||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 function favMeta(id){const cy=CUR(),x=PIDX?.[id],p=pmap.get(id),old=favInfo[id]||{};let m=null;
@@ -736,7 +736,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const view=seasonVi
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa84',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa85',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
