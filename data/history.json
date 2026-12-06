@@ -528,9 +528,9 @@
 },
 {
 "date": "2026-12-05",
-"new": 9,
+"new": 10,
 "edited": 5,
-"total": 13959,
+"total": 13960,
 "programs": [
 "McMaster University|Business 1",
 "Trent University|Business Administration",
@@ -546,7 +546,8 @@
 "Wilfrid Laurier University|Laurier BBA and Financial Math": 1,
 "University of Ottawa|Honours Bachelor of Commerce (Option in Finance)": 1,
 "Wilfrid Laurier University|Business Administration": 1,
-"McMaster University|Kinesiology": 1
+"McMaster University|Kinesiology": 1,
+"University of Ottawa|Joint Honours BSc in Computer Science and Mathematics (120 units)": 1
 }
 }
 ]
