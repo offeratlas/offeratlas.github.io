@@ -552,20 +552,28 @@
 },
 {
 "date": "2026-12-06",
-"new": 4,
+"new": 12,
 "edited": 0,
-"total": 13964,
+"total": 13972,
 "programs": [
+"Trent University|Chemistry - Co-op",
 "McMaster University|Buisness 1",
 "Wilfrid Laurier University|Health Sciences",
 "Carleton University|Cognitive Science",
 "University of Waterloo|Planning"
 ],
 "offerCounts": {
+"Trent University|Chemistry - Co-op": 2,
 "McMaster University|Buisness 1": 1,
 "Wilfrid Laurier University|Health Sciences": 1,
 "Carleton University|Cognitive Science": 1,
-"University of Waterloo|Planning": 1
+"University of Waterloo|Planning": 1,
+"University of Ottawa|Electrical Engineering": 1,
+"Ontario Tech University|Electrical Engineering": 1,
+"Toronto Metropolitan University|Philosophy (Co-op available)": 1,
+"University of Guelph|Honours Co-op Chemistry": 1,
+"McMaster University|Chemical & Physical Sciences": 1,
+"Ontario Tech University|Chemistry": 1
 }
 }
 ]
