@@ -4,6 +4,10 @@
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
 <id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-06T12:00:00Z</updated>
+<entry><title>Offer · 93% · Business (McMaster University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_d1e7be7ba031e44af787431d2c4d36ff</id><updated>2026-12-06T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__business&amp;r=R_d1e7be7ba031e44af787431d2c4d36ff"/>
+<summary>Offer for Business at McMaster University, Fall 2027. Reported average 93%. Decision Dec 1, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 89.83% · Health Sciences (Wilfrid Laurier University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_77ef3fd49456f201afeaf46eed2e495c</id><updated>2026-12-06T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Laurier__health_sciences&amp;r=R_77ef3fd49456f201afeaf46eed2e495c"/>
@@ -32,6 +36,10 @@
 <id>tag:offeratlas.github.io,2026:report:R_2db33629dd9e970f4ef981d38fae1355</id><updated>2026-12-06T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Guelph__chemistry&amp;r=R_2db33629dd9e970f4ef981d38fae1355"/>
 <summary>Offer for Chemistry at University of Guelph, Fall 2027. Reported average 92.16%. Decision Nov 19, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 92.16% · Chemical &amp; Physical Sciences Gateway (McMaster University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_6688a2cb33ea53e42468121a792169c8</id><updated>2026-12-06T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__chemical_and_physical_sciences_gateway&amp;r=R_6688a2cb33ea53e42468121a792169c8"/>
+<summary>Offer for Chemical &amp; Physical Sciences Gateway at McMaster University, Fall 2027. Reported average 92.16%. Decision Dec 3, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 92.16% · Chemistry (Trent University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_733d22947f949f564f26625b67e78c94</id><updated>2026-12-06T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Trent__chemistry&amp;r=R_733d22947f949f564f26625b67e78c94"/>
@@ -236,12 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_ebd8323277027de72833d49f37d31979</id><updated>2026-12-04T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Trent__conservation_biology_co_op&amp;r=R_ebd8323277027de72833d49f37d31979"/>
 <summary>Offer for Conservation Biology – Co-op at Trent University, Fall 2027. Reported average 96.33%. Decision Dec 4, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 96.18% · Geography and Aviation (University of Waterloo) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_05f787045c7010eb363579456c59e43a</id><updated>2026-12-04T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__geography_and_aviation&amp;r=R_05f787045c7010eb363579456c59e43a"/>
-<summary>Offer for Geography and Aviation at University of Waterloo, Fall 2027. Reported average 96.18%. Decision Dec 3, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 92.33% · Health Sciences (Wilfrid Laurier University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_9899a74ed25ffa80533b1512caa2110e</id><updated>2026-12-04T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Laurier__health_sciences&amp;r=R_9899a74ed25ffa80533b1512caa2110e"/>
-<summary>Offer for Health Sciences at Wilfrid Laurier University, Fall 2027. Reported average 92.33%. Decision Nov 28, 2026. Self-reported and unverified.</summary></entry>
 </feed>
