@@ -552,9 +552,9 @@
 },
 {
 "date": "2026-12-06",
-"new": 12,
+"new": 13,
 "edited": 0,
-"total": 13972,
+"total": 13973,
 "programs": [
 "Trent University|Chemistry - Co-op",
 "McMaster University|Buisness 1",
@@ -573,7 +573,8 @@
 "Toronto Metropolitan University|Philosophy (Co-op available)": 1,
 "University of Guelph|Honours Co-op Chemistry": 1,
 "McMaster University|Chemical & Physical Sciences": 1,
-"Ontario Tech University|Chemistry": 1
+"Ontario Tech University|Chemistry": 1,
+"Wilfrid Laurier University|Chemistry": 1
 }
 }
 ]
