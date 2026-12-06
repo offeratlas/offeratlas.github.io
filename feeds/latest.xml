@@ -3,7 +3,19 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-05T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-06T12:00:00Z</updated>
+<entry><title>Offer · 89.83% · Health Sciences (Wilfrid Laurier University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_77ef3fd49456f201afeaf46eed2e495c</id><updated>2026-12-06T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Laurier__health_sciences&amp;r=R_77ef3fd49456f201afeaf46eed2e495c"/>
+<summary>Offer for Health Sciences at Wilfrid Laurier University, Fall 2027. Reported average 89.83%. Decision Nov 11, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 90.66% · Cognitive Science (Carleton University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_c3dbdf445f00ca0ae93fefcb9448353a</id><updated>2026-12-06T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Carleton__cognitive_science&amp;r=R_c3dbdf445f00ca0ae93fefcb9448353a"/>
+<summary>Offer for Cognitive Science at Carleton University, Fall 2027. Reported average 90.66%. Decision Nov 10, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 92.66% · Planning (University of Waterloo) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_b599fcac2121771e657506ca079ca4ef</id><updated>2026-12-06T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__planning&amp;r=R_b599fcac2121771e657506ca079ca4ef"/>
+<summary>Offer for Planning at University of Waterloo, Fall 2027. Reported average 92.66%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 93.67% · Health Sciences (University of Ottawa) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_e9c76a8e7728bdaf74d394a35ff87208</id><updated>2026-12-05T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Ottawa__health_sciences&amp;r=R_e9c76a8e7728bdaf74d394a35ff87208"/>
@@ -232,16 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_fea99d0cbf088a82dfcfd0cbe91f83d4</id><updated>2026-12-03T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__honours_kinesiology&amp;r=R_fea99d0cbf088a82dfcfd0cbe91f83d4"/>
 <summary>Offer for Honours Kinesiology at McMaster University, Fall 2027. Reported average 94.5%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 94.5% · Medical Sciences (Brock University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_a897543e8e80ebb4fb8ca3150f026161</id><updated>2026-12-03T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Brock__medical_sciences&amp;r=R_a897543e8e80ebb4fb8ca3150f026161"/>
-<summary>Offer for Medical Sciences at Brock University, Fall 2027. Reported average 94.5%. Decision Nov 25, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 97.4% · Life Sciences Gateway (McMaster University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_ce91431ebc65409ffebfd44782e113f2</id><updated>2026-12-03T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__life_sciences_gateway&amp;r=R_ce91431ebc65409ffebfd44782e113f2"/>
-<summary>Offer for Life Sciences Gateway at McMaster University, Fall 2027. Reported average 97.4%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 96.33% · Life Sciences Gateway (McMaster University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_1a05b30bb6536150262a347db19e52af</id><updated>2026-12-03T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__life_sciences_gateway&amp;r=R_1a05b30bb6536150262a347db19e52af"/>
-<summary>Offer for Life Sciences Gateway at McMaster University, Fall 2027. Reported average 96.33%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
 </feed>

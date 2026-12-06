@@ -549,5 +549,23 @@
 "McMaster University|Kinesiology": 1,
 "University of Ottawa|Joint Honours BSc in Computer Science and Mathematics (120 units)": 1
 }
+},
+{
+"date": "2026-12-06",
+"new": 4,
+"edited": 0,
+"total": 13964,
+"programs": [
+"McMaster University|Buisness 1",
+"Wilfrid Laurier University|Health Sciences",
+"Carleton University|Cognitive Science",
+"University of Waterloo|Planning"
+],
+"offerCounts": {
+"McMaster University|Buisness 1": 1,
+"Wilfrid Laurier University|Health Sciences": 1,
+"Carleton University|Cognitive Science": 1,
+"University of Waterloo|Planning": 1
+}
 }
 ]
