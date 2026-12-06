@@ -1098,7 +1098,9 @@ html[data-theme=dark] .hero-rounds .round-list button{border-color:#2f4566}
 .rc-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .rc-card.on{box-shadow:0 30px 70px #0b182b80;cursor:default}
 .rc-card:focus-visible{outline:4px solid #5b3fd6;outline-offset:3px}
-.rc-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:40;border:0;width:44px;height:44px;border-radius:50%;background:#ffffffcc;color:#162840;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 18px #0002}
+.rc-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:40;border:0;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#ffffffcc;color:#162840;cursor:pointer;box-shadow:0 6px 18px #0002}
+.rc-arrow svg{display:block}
+.rc-stage{cursor:pointer}
 .rc-arrow.prev{left:4px}.rc-arrow.next{right:4px}
 .rc-dots{display:flex;justify-content:center;gap:7px;margin-top:6px}
 .rc-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#16284055;cursor:pointer}

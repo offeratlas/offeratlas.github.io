@@ -1,8 +1,8 @@
-import {layoutDots} from './plot.js?v=oa83';
-import {initEntering} from './entering.js?v=oa83';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa83';
-import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa83';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa83';
+import {layoutDots} from './plot.js?v=oa84';
+import {initEntering} from './entering.js?v=oa84';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa84';
+import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa84';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa84';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -571,11 +571,12 @@ async function weeklyRecap(){gc('weekly-recap','Weekly recap image',true);try{aw
 let rc=null;const RC_MS=2000;
 function recapCarousel(slides,range){let d=$('#rc-dialog');if(!d){d=document.createElement('dialog');d.id='rc-dialog';d.className='rc-dialog';d.setAttribute('aria-label','Weekly recap images');
   d.innerHTML=`<div class="rc-top"><div><b>Weekly recap</b><span class="rc-range"></span></div><button type="button" class="rc-pause" aria-label="Pause">❚❚</button><button type="button" class="rc-close" aria-label="Close">×</button></div>
-  <div class="rc-stage"><div class="rc-ring"></div><button type="button" class="rc-arrow prev" aria-label="Previous image">‹</button><button type="button" class="rc-arrow next" aria-label="Next image">›</button></div>
+  <div class="rc-stage"><div class="rc-ring"></div><button type="button" class="rc-arrow prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rc-arrow next" aria-label="Next image"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="rc-dots"></div><p class="rc-title"></p><div class="rc-actions"><button type="button" class="db-primary rc-copy">Copy image</button><button type="button" class="db-ghost rc-share">Share…</button></div><div class="rc-dl-row"><span>Download</span><button type="button" class="rc-dl">this image</button><button type="button" class="rc-dlall">all images</button></div><p class="rc-msg" role="status" aria-live="polite"></p><p class="fine rc-note">New images every week · Instagram size (1080×1350)</p>`;
   document.body.appendChild(d);
   d.addEventListener('click',e=>{const t=e.target;if(t===d||t.closest('.rc-close')){d.close();return;}if(t.closest('.rc-arrow.prev')){rcGo(rc.i-1,true);return;}if(t.closest('.rc-arrow.next')){rcGo(rc.i+1,true);return;}if(t.closest('.rc-pause')){rcPause(!rc.paused);return;}
-   const card=t.closest('.rc-card');if(card){if(!rc.dragged){const n=rc.slides.length;let o=+card.dataset.i-rc.i;if(o>n/2)o-=n;if(o<-n/2)o+=n;if(Math.abs(o)===1)rcGo(rc.i+o,true);}return;}const dot=t.closest('[data-rc-dot]');if(dot){rcGo(+dot.dataset.rcDot,true);return;}
+   // Clicking anywhere left or right of the front image (a side image, its shadow, the space beside it) moves one step that way.
+   if(t.closest('.rc-stage')){if(!rc.dragged){const on=d.querySelector('.rc-card.on')?.getBoundingClientRect();if(on&&e.clientX<on.left)rcGo(rc.i-1,true);else if(on&&e.clientX>on.right)rcGo(rc.i+1,true);}return;}const dot=t.closest('[data-rc-dot]');if(dot){rcGo(+dot.dataset.rcDot,true);return;}
    const s=rc.slides[rc.i];if(t.closest('.rc-dl')){const a=document.createElement('a');a.href=s.url;a.download=s.file.name;a.click();}
    if(t.closest('.rc-dlall'))rc.slides.forEach((x,k)=>setTimeout(()=>{const a=document.createElement('a');a.href=x.url;a.download=x.file.name;a.click();},k*400));
    if(t.closest('.rc-copy'))rcCopy(s);
@@ -698,7 +699,7 @@ function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=to
 // Favourites in the Offer season card. Names, schools and first-offer dates come from data/program-index.json
 // (every program, all years; built by tools/build-site.mjs each update), so they are right even when the site has only
 // loaded this year's results. The last good details are also kept in this browser (offeratlas.favInfo) as a backup.
-let PIDX=null;fetch('data/program-index.json?v=oa83',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
+let PIDX=null;fetch('data/program-index.json?v=oa84',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
 const FAV_INFO_KEY='offeratlas.favInfo';let favInfo=store.get(FAV_INFO_KEY,{})||{};
 const idLabel=s=>String(s||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 function favMeta(id){const cy=CUR(),x=PIDX?.[id],p=pmap.get(id),old=favInfo[id]||{};let m=null;
@@ -735,7 +736,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const view=seasonVi
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa83',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa84',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
