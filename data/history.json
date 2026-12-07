@@ -552,9 +552,9 @@
 },
 {
 "date": "2026-12-06",
-"new": 20,
+"new": 23,
 "edited": 12,
-"total": 13980,
+"total": 13983,
 "programs": [
 "Trent University|Chemistry - Co-op",
 "McMaster University|Buisness 1",
@@ -581,7 +581,10 @@
 "Wilfrid Laurier University|Business Administration": 1,
 "University of Waterloo|Global Business and Digital Artsonly)": 1,
 "Wilfrid Laurier University|Mathematics (BSc)": 1,
-"University of Waterloo|Honours Artsand Regular) (Psychologyal))": 1
+"University of Waterloo|Honours Artsand Regular) (Psychologyal))": 1,
+"Brock University|Concurrent BA/Bed - intermediate": 1,
+"University of Windsor|Business Administration": 1,
+"Wilfrid Laurier University|Business administration BBA": 1
 }
 }
 ]
