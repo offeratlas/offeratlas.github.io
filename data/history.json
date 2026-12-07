@@ -589,9 +589,9 @@
 },
 {
 "date": "2026-12-07",
-"new": 13,
+"new": 18,
 "edited": 2,
-"total": 13996,
+"total": 14001,
 "programs": [
 "University of Waterloo|Health Sciences",
 "McMaster University|Chemical & Physical Science Gateway",
@@ -612,7 +612,12 @@
 "University of Waterloo|English: Rhetoric, Media and Professional Communication": 1,
 "York University|Information Technology (BA": 1,
 "York University|Psychology": 1,
-"York University|Psychology (BA": 1
+"York University|Psychology (BA": 1,
+"York University|Kinesiology & Health Science": 1,
+"University of Ottawa|University of Ottawa - UO: Honours BA Psychology (120 units)": 1,
+"Carleton University|Neuroscience and Mental Health": 1,
+"York University|Nursing": 1,
+"York University|Kinesiology (BSc)": 1
 }
 }
 ]
