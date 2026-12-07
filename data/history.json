@@ -589,9 +589,9 @@
 },
 {
 "date": "2026-12-07",
-"new": 11,
+"new": 13,
 "edited": 2,
-"total": 13994,
+"total": 13996,
 "programs": [
 "University of Waterloo|Health Sciences",
 "McMaster University|Chemical & Physical Science Gateway",
@@ -610,7 +610,9 @@
 "York University|Nursing (Direct Entry)": 1,
 "Queen’s University|Kinesiology": 1,
 "University of Waterloo|English: Rhetoric, Media and Professional Communication": 1,
-"York University|Information Technology (BA": 1
+"York University|Information Technology (BA": 1,
+"York University|Psychology": 1,
+"York University|Psychology (BA": 1
 }
 }
 ]
