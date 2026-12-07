@@ -589,9 +589,9 @@
 },
 {
 "date": "2026-12-07",
-"new": 7,
+"new": 9,
 "edited": 2,
-"total": 13990,
+"total": 13992,
 "programs": [
 "University of Waterloo|Health Sciences",
 "McMaster University|Chemical & Physical Science Gateway",
@@ -606,7 +606,9 @@
 "Mount Allison University|Aviation + BComm": 1,
 "Carleton University|Science Honours": 1,
 "Trent University|Chemistry - Co-op": 1,
-"Dalhousie University|Science": 1
+"Dalhousie University|Science": 1,
+"York University|Nursing (Direct Entry)": 1,
+"Queen’s University|Kinesiology": 1
 }
 }
 ]
