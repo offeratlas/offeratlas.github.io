@@ -589,14 +589,18 @@
 },
 {
 "date": "2026-12-07",
-"new": 1,
+"new": 3,
 "edited": 0,
-"total": 13984,
+"total": 13986,
 "programs": [
-"University of Waterloo|Health Sciences"
+"University of Waterloo|Health Sciences",
+"McMaster University|Chemical & Physical Science Gateway",
+"University of Waterloo|Physical Science (Mathematical Physics)"
 ],
 "offerCounts": {
-"University of Waterloo|Health Sciences": 1
+"University of Waterloo|Health Sciences": 1,
+"McMaster University|Chemical & Physical Science Gateway": 1,
+"University of Waterloo|Physical Science (Mathematical Physics)": 1
 }
 }
 ]
