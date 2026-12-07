@@ -589,9 +589,9 @@
 },
 {
 "date": "2026-12-07",
-"new": 6,
+"new": 7,
 "edited": 2,
-"total": 13989,
+"total": 13990,
 "programs": [
 "University of Waterloo|Health Sciences",
 "McMaster University|Chemical & Physical Science Gateway",
@@ -605,7 +605,8 @@
 "University of Waterloo|Physical Science (Mathematical Physics)": 1,
 "Mount Allison University|Aviation + BComm": 1,
 "Carleton University|Science Honours": 1,
-"Trent University|Chemistry - Co-op": 1
+"Trent University|Chemistry - Co-op": 1,
+"Dalhousie University|Science": 1
 }
 }
 ]
