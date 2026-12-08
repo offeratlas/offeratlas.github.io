@@ -625,9 +625,9 @@
 },
 {
 "date": "2026-12-08",
-"new": 17,
+"new": 18,
 "edited": 6,
-"total": 14025,
+"total": 14026,
 "programs": [
 "Ontario Tech University|Human Health Sci",
 "University of Waterloo|Waterloo Biomed Sci",
@@ -652,7 +652,8 @@
 "Wilfrid Laurier University|Health Sciences": 1,
 "McMaster University|social science 1": 1,
 "Toronto Metropolitan University|Nursing at TMU": 1,
-"York University|Political Science": 1
+"York University|Political Science": 1,
+"York University|Psychology": 1
 }
 }
 ]
