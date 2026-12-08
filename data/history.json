@@ -625,9 +625,9 @@
 },
 {
 "date": "2026-12-08",
-"new": 14,
+"new": 17,
 "edited": 6,
-"total": 14022,
+"total": 14025,
 "programs": [
 "Ontario Tech University|Human Health Sci",
 "University of Waterloo|Waterloo Biomed Sci",
@@ -649,7 +649,10 @@
 "Toronto Metropolitan University|Business technology management": 1,
 "Toronto Metropolitan University|Mechanical Engineering": 1,
 "Toronto Metropolitan University|Mechatronics Engineering": 1,
-"Wilfrid Laurier University|Health Sciences": 1
+"Wilfrid Laurier University|Health Sciences": 1,
+"McMaster University|social science 1": 1,
+"Toronto Metropolitan University|Nursing at TMU": 1,
+"York University|Political Science": 1
 }
 }
 ]
