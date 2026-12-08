@@ -622,5 +622,19 @@
 "Toronto Metropolitan University|Mechanical Engineering": 1,
 "Wilfrid Laurier University|Health Sciences": 1
 }
+},
+{
+"date": "2026-12-08",
+"new": 2,
+"edited": 0,
+"total": 14010,
+"programs": [
+"Ontario Tech University|Human Health Sci",
+"University of Waterloo|Waterloo Biomed Sci"
+],
+"offerCounts": {
+"Ontario Tech University|Human Health Sci": 1,
+"University of Waterloo|Waterloo Biomed Sci": 1
+}
 }
 ]
