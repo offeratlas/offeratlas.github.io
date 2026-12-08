@@ -589,19 +589,19 @@
 },
 {
 "date": "2026-12-07",
-"new": 22,
+"new": 25,
 "edited": 13,
-"total": 14005,
+"total": 14008,
 "programs": [
-"York University|Nursing",
 "York University|Nursing (Direct Entry)",
+"York University|Nursing",
 "York University|Kinesiology & Health Science",
 "University of Waterloo|Health Sciences",
 "McMaster University|Chemical & Physical Science Gateway"
 ],
 "offerCounts": {
+"York University|Nursing (Direct Entry)": 3,
 "York University|Nursing": 2,
-"York University|Nursing (Direct Entry)": 2,
 "York University|Kinesiology & Health Science": 2,
 "University of Waterloo|Health Sciences": 1,
 "McMaster University|Chemical & Physical Science Gateway": 1,
@@ -618,7 +618,9 @@
 "University of Ottawa|University of Ottawa - UO: Honours BA Psychology (120 units)": 1,
 "Carleton University|Neuroscience and Mental Health": 1,
 "York University|Kinesiology (BSc)": 1,
-"York University|Engineering": 1
+"York University|Engineering": 1,
+"Toronto Metropolitan University|Mechanical Engineering": 1,
+"Wilfrid Laurier University|Health Sciences": 1
 }
 }
 ]
