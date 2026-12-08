@@ -625,16 +625,18 @@
 },
 {
 "date": "2026-12-08",
-"new": 2,
+"new": 3,
 "edited": 0,
-"total": 14010,
+"total": 14011,
 "programs": [
 "Ontario Tech University|Human Health Sci",
-"University of Waterloo|Waterloo Biomed Sci"
+"University of Waterloo|Waterloo Biomed Sci",
+"York University|Sociology"
 ],
 "offerCounts": {
 "Ontario Tech University|Human Health Sci": 1,
-"University of Waterloo|Waterloo Biomed Sci": 1
+"University of Waterloo|Waterloo Biomed Sci": 1,
+"York University|Sociology": 1
 }
 }
 ]

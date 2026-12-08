@@ -3,7 +3,11 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-07T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-08T12:00:00Z</updated>
+<entry><title>Offer · 93.5% · Sociology (York University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_11647e234d291e3ce308c45c236e2af0</id><updated>2026-12-08T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_York__sociology&amp;r=R_11647e234d291e3ce308c45c236e2af0"/>
+<summary>Offer for Sociology at York University, Fall 2027. Reported average 93.5%. Decision Dec 7, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 97% · Chemical &amp; Physical Sciences Gateway (McMaster University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_87b553873ff7ec5be961428e62a95ce3</id><updated>2026-12-07T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__chemical_and_physical_sciences_gateway&amp;r=R_87b553873ff7ec5be961428e62a95ce3"/>
@@ -240,8 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_19d2b48b7993d5968fa8a1bb5eb4d368</id><updated>2026-12-04T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__environmental_and_earth_sciences_gateway&amp;r=R_19d2b48b7993d5968fa8a1bb5eb4d368"/>
 <summary>Offer for Environmental &amp; Earth Sciences Gateway at McMaster University, Fall 2027. Reported average 95.33%. Decision Dec 3, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 91.5% · Honours Arts (University of Waterloo) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_61edcb3be03f730f093d484f47111835</id><updated>2026-12-04T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__honours_arts&amp;r=R_61edcb3be03f730f093d484f47111835"/>
-<summary>Offer for Honours Arts at University of Waterloo, Fall 2027. Reported average 91.5%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
 </feed>
