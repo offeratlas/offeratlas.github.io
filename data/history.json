@@ -589,17 +589,18 @@
 },
 {
 "date": "2026-12-07",
-"new": 18,
+"new": 20,
 "edited": 2,
-"total": 14001,
+"total": 14003,
 "programs": [
+"York University|Nursing",
 "University of Waterloo|Health Sciences",
 "McMaster University|Chemical & Physical Science Gateway",
 "University of Waterloo|Physical Science (Mathematical Physics)",
-"Mount Allison University|Aviation + BComm",
-"Carleton University|Science Honours"
+"Mount Allison University|Aviation + BComm"
 ],
 "offerCounts": {
+"York University|Nursing": 2,
 "University of Waterloo|Health Sciences": 1,
 "McMaster University|Chemical & Physical Science Gateway": 1,
 "University of Waterloo|Physical Science (Mathematical Physics)": 1,
@@ -616,8 +617,8 @@
 "York University|Kinesiology & Health Science": 1,
 "University of Ottawa|University of Ottawa - UO: Honours BA Psychology (120 units)": 1,
 "Carleton University|Neuroscience and Mental Health": 1,
-"York University|Nursing": 1,
-"York University|Kinesiology (BSc)": 1
+"York University|Kinesiology (BSc)": 1,
+"York University|Engineering": 1
 }
 }
 ]
