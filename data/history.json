@@ -625,35 +625,41 @@
 },
 {
 "date": "2026-12-08",
-"new": 18,
+"new": 27,
 "edited": 6,
-"total": 14026,
+"total": 14035,
 "programs": [
+"York University|Nursing",
+"Toronto Metropolitan University|Business technology management",
+"McMaster University|Social Sciences I",
 "Ontario Tech University|Human Health Sci",
-"University of Waterloo|Waterloo Biomed Sci",
-"York University|Sociology",
-"York University|Computer Science",
-"York University|Nursing"
+"University of Waterloo|Waterloo Biomed Sci"
 ],
 "offerCounts": {
+"York University|Nursing": 2,
+"Toronto Metropolitan University|Business technology management": 2,
+"McMaster University|Social Sciences I": 2,
 "Ontario Tech University|Human Health Sci": 1,
 "University of Waterloo|Waterloo Biomed Sci": 1,
 "York University|Sociology": 1,
 "York University|Computer Science": 1,
-"York University|Nursing": 1,
 "Toronto Metropolitan University|Public Health": 1,
 "York University|Engineering": 1,
 "Brock University|Nursing": 1,
 "Western University|Computer Engineering": 1,
 "Western University|Mechatronics Systems Engineering": 1,
-"Toronto Metropolitan University|Business technology management": 1,
 "Toronto Metropolitan University|Mechanical Engineering": 1,
 "Toronto Metropolitan University|Mechatronics Engineering": 1,
 "Wilfrid Laurier University|Health Sciences": 1,
 "McMaster University|social science 1": 1,
 "Toronto Metropolitan University|Nursing at TMU": 1,
 "York University|Political Science": 1,
-"York University|Psychology": 1
+"York University|Psychology": 1,
+"Toronto Metropolitan University|biomedical science": 1,
+"McMaster University|Economics I": 1,
+"Toronto Metropolitan University|Business Management": 1,
+"Toronto Metropolitan University|Accounting and Finance": 1,
+"McMaster University|Honours Economics I (Economics)": 1
 }
 }
 ]
