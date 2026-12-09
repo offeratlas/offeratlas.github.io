@@ -680,9 +680,9 @@
 },
 {
 "date": "2026-12-09",
-"new": 15,
+"new": 20,
 "edited": 1,
-"total": 14090,
+"total": 14095,
 "programs": [
 "York University|Kinesiology & Health Science",
 "Toronto Metropolitan University|Public Health",
@@ -704,7 +704,12 @@
 "Trent University|Environmental Geoscience": 1,
 "University of Waterloo|Environment, Resources and Sustainability": 1,
 "York University|Biomedical Science": 1,
-"York University|Social Work (BSW)": 1
+"York University|Social Work (BSW)": 1,
+"University of Ottawa|Bachelors Degree of Health Sciences (french immersion)": 1,
+"University of Ottawa|Honours BSc Biomedical Sciences (french immersion)": 1,
+"Carleton University|Health Siences Honours": 1,
+"University of Alberta|Engineering": 1,
+"Toronto Metropolitan University|Journalism": 1
 }
 }
 ]
