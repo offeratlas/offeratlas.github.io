@@ -625,21 +625,23 @@
 },
 {
 "date": "2026-12-08",
-"new": 52,
-"edited": 6,
-"total": 14060,
+"new": 57,
+"edited": 26,
+"total": 14065,
 "programs": [
 "McMaster University|Social Sciences I",
 "Toronto Metropolitan University|Business technology management",
 "York University|Nursing",
 "York University|Psychology",
-"Ontario Tech University|Human Health Sci"
+"Toronto Metropolitan University|Accounting and Finance"
 ],
 "offerCounts": {
 "McMaster University|Social Sciences I": 4,
 "Toronto Metropolitan University|Business technology management": 3,
 "York University|Nursing": 3,
 "York University|Psychology": 3,
+"Toronto Metropolitan University|Accounting and Finance": 2,
+"York University|Nursing (Direct Entry)": 2,
 "Ontario Tech University|Human Health Sci": 1,
 "University of Waterloo|Waterloo Biomed Sci": 1,
 "York University|Sociology": 1,
@@ -658,7 +660,6 @@
 "Toronto Metropolitan University|biomedical science": 1,
 "McMaster University|Economics I": 1,
 "Toronto Metropolitan University|Business Management": 1,
-"Toronto Metropolitan University|Accounting and Finance": 1,
 "McMaster University|Honours Economics I (Economics)": 1,
 "Ontario Tech University|Biomedical Science": 1,
 "McMaster University|social science": 1,
@@ -666,7 +667,6 @@
 "York University|Social work": 1,
 "McMaster University|McMaster University - Social Sciences I (Social Psychology)": 1,
 "Wilfrid Laurier University|Business Administration and Financial Mathematics and Analytics Double Degree, Waterloo Campus": 1,
-"York University|Nursing (Direct Entry)": 1,
 "Western University|Science": 1,
 "McMaster University|Mathematics and Statistics Gateway": 1,
 "Toronto Metropolitan University|Biology": 1,
