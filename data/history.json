@@ -677,5 +677,19 @@
 "Wilfrid Laurier University|Wilfrid Laurier University - Business Technology Management (BBTM), Milton Campus": 1,
 "York University|York University - Nursing (Direct Entry) (BScN)": 1
 }
+},
+{
+"date": "2026-12-09",
+"new": 2,
+"edited": 0,
+"total": 14077,
+"programs": [
+"Toronto Metropolitan University|Public Health",
+"University of Ottawa|Honours BCom in International Management"
+],
+"offerCounts": {
+"Toronto Metropolitan University|Public Health": 1,
+"University of Ottawa|Honours BCom in International Management": 1
+}
 }
 ]
