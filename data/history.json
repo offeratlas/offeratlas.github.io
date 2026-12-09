@@ -625,9 +625,9 @@
 },
 {
 "date": "2026-12-08",
-"new": 57,
+"new": 63,
 "edited": 26,
-"total": 14065,
+"total": 14071,
 "programs": [
 "McMaster University|Social Sciences I",
 "Toronto Metropolitan University|Business technology management",
@@ -636,12 +636,13 @@
 "Toronto Metropolitan University|Accounting and Finance"
 ],
 "offerCounts": {
-"McMaster University|Social Sciences I": 4,
+"McMaster University|Social Sciences I": 5,
 "Toronto Metropolitan University|Business technology management": 3,
 "York University|Nursing": 3,
 "York University|Psychology": 3,
-"Toronto Metropolitan University|Accounting and Finance": 2,
+"Toronto Metropolitan University|Accounting and Finance": 3,
 "York University|Nursing (Direct Entry)": 2,
+"Toronto Metropolitan University|Business Management": 2,
 "Ontario Tech University|Human Health Sci": 1,
 "University of Waterloo|Waterloo Biomed Sci": 1,
 "York University|Sociology": 1,
@@ -659,7 +660,6 @@
 "York University|Political Science": 1,
 "Toronto Metropolitan University|biomedical science": 1,
 "McMaster University|Economics I": 1,
-"Toronto Metropolitan University|Business Management": 1,
 "McMaster University|Honours Economics I (Economics)": 1,
 "Ontario Tech University|Biomedical Science": 1,
 "McMaster University|social science": 1,
