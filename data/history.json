@@ -680,9 +680,9 @@
 },
 {
 "date": "2026-12-09",
-"new": 11,
-"edited": 0,
-"total": 14086,
+"new": 13,
+"edited": 1,
+"total": 14088,
 "programs": [
 "Toronto Metropolitan University|Public Health",
 "University of Ottawa|Honours BCom in International Management",
@@ -701,7 +701,9 @@
 "York University|Global Health (HBsc)": 1,
 "Toronto Metropolitan University|Accounting and Finance": 1,
 "Trent University|Environmental Geoscience": 1,
-"University of Waterloo|Environment, Resources and Sustainability": 1
+"University of Waterloo|Environment, Resources and Sustainability": 1,
+"York University|Biomedical Science": 1,
+"York University|Kinesiology & Health Science": 1
 }
 }
 ]
