@@ -6,7 +6,7 @@
 <url><loc>https://offeratlas.github.io/guides/</loc><lastmod>2026-11-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/changelog/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/brock-university/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://offeratlas.github.io/schools/carleton-university/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://offeratlas.github.io/schools/carleton-university/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/dalhousie-university/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/huron-university-western/</loc><lastmod>2026-05-25</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/king-s-university-college-western/</loc><lastmod>2026-03-16</lastmod></url>
@@ -24,7 +24,7 @@
 <url><loc>https://offeratlas.github.io/schools/university-of-british-columbia-okanagan/</loc><lastmod>2026-04-23</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/university-of-british-columbia-vancouver-unstated/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/university-of-calgary/</loc><lastmod>2026-03-27</lastmod></url>
-<url><loc>https://offeratlas.github.io/schools/university-of-guelph/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://offeratlas.github.io/schools/university-of-guelph/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/university-of-ottawa/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/university-of-toronto-campus-unstated/</loc><lastmod>2026-02-07</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/university-of-toronto-mississauga/</loc><lastmod>2026-06-10</lastmod></url>
@@ -50,7 +50,7 @@
 <url><loc>https://offeratlas.github.io/programs/sport-management-brock-university/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/women-s-and-gender-studies-brock-university/</loc><lastmod>2026-10-29</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/accounting-carleton-university/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://offeratlas.github.io/programs/aerospace-engineering-carleton-university/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/aerospace-engineering-carleton-university/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/architectural-studies-carleton-university/</loc><lastmod>2026-04-27</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/bachelor-of-arts-carleton-university/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/biomedical-and-electrical-engineering-carleton-university/</loc><lastmod>2026-11-13</lastmod></url>
@@ -176,6 +176,7 @@
 <url><loc>https://offeratlas.github.io/programs/media-production-toronto-metropolitan-university/</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/medical-physics-toronto-metropolitan-university/</loc><lastmod>2026-11-08</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/nursing-collaborative-program-toronto-metropolitan-university/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/nutrition-and-food-toronto-metropolitan-university/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/politics-and-governance-toronto-metropolitan-university/</loc><lastmod>2026-11-16</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/professional-communication-toronto-metropolitan-university/</loc><lastmod>2026-11-20</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/psychology-toronto-metropolitan-university/</loc><lastmod>2026-11-19</lastmod></url>
@@ -230,7 +231,7 @@
 <url><loc>https://offeratlas.github.io/programs/molecular-biology-and-genetics-university-of-guelph/</loc><lastmod>2026-03-05</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/neuroscience-university-of-guelph/</loc><lastmod>2026-05-22</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/one-health-university-of-guelph/</loc><lastmod>2026-11-21</lastmod></url>
-<url><loc>https://offeratlas.github.io/programs/psychology-university-of-guelph/</loc><lastmod>2026-11-17</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/psychology-university-of-guelph/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/software-engineering-university-of-guelph/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/wildlife-biology-and-conservation-university-of-guelph/</loc><lastmod>2026-11-19</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/zoology-university-of-guelph/</loc><lastmod>2026-11-19</lastmod></url>
@@ -363,6 +364,7 @@
 <url><loc>https://offeratlas.github.io/programs/nanotechnology-engineering-university-of-waterloo/</loc><lastmod>2026-05-14</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/physical-sciences-university-of-waterloo/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/planning-university-of-waterloo/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/psychology-university-of-waterloo/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/public-health-university-of-waterloo/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/science-and-aviation-university-of-waterloo/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/science-and-business-university-of-waterloo/</loc><lastmod>2026-01-15</lastmod></url>
@@ -407,7 +409,7 @@
 <url><loc>https://offeratlas.github.io/programs/honours-science-wilfrid-laurier-university/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/kinesiology-wilfrid-laurier-university/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/political-science-wilfrid-laurier-university/</loc><lastmod>2026-10-24</lastmod></url>
-<url><loc>https://offeratlas.github.io/programs/psychology-wilfrid-laurier-university/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/psychology-wilfrid-laurier-university/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/biochemistry-york-university/</loc><lastmod>2026-01-27</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/biology-york-university/</loc><lastmod>2026-03-19</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/biomedical-science-york-university/</loc><lastmod>2026-12-09</lastmod></url>

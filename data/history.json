@@ -680,18 +680,19 @@
 },
 {
 "date": "2026-12-09",
-"new": 21,
+"new": 31,
 "edited": 1,
-"total": 14096,
+"total": 14106,
 "programs": [
 "York University|Kinesiology & Health Science",
+"Toronto Metropolitan University|Nursing at TMU",
 "Toronto Metropolitan University|Public Health",
 "University of Ottawa|Honours BCom in International Management",
-"McMaster University|Chemical and Physical Sciences Gateway",
-"University of Waterloo|Kinesiologyand Regular)"
+"McMaster University|Chemical and Physical Sciences Gateway"
 ],
 "offerCounts": {
 "York University|Kinesiology & Health Science": 2,
+"Toronto Metropolitan University|Nursing at TMU": 2,
 "Toronto Metropolitan University|Public Health": 1,
 "University of Ottawa|Honours BCom in International Management": 1,
 "McMaster University|Chemical and Physical Sciences Gateway": 1,
@@ -710,7 +711,15 @@
 "Carleton University|Health Siences Honours": 1,
 "University of Alberta|Engineering": 1,
 "Toronto Metropolitan University|Journalism": 1,
-"Toronto Metropolitan University|Nursing at TMU": 1
+"McMaster University|Social Science I (Psych, Neuro & Behaviour)": 1,
+"Wilfrid Laurier University|Psychology BA": 1,
+"Carleton University|Engineering: Aerospace": 1,
+"Toronto Metropolitan University|Nutrition and Food": 1,
+"York University|Communication and Media Studies": 1,
+"Toronto Metropolitan University|SAA": 1,
+"University of Guelph|Arts - Psychology": 1,
+"University of Waterloo|Arts - Psychology": 1,
+"University of Guelph|Arts, Psychology Coop": 1
 }
 }
 ]
