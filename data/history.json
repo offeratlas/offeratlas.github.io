@@ -625,9 +625,9 @@
 },
 {
 "date": "2026-12-08",
-"new": 45,
+"new": 52,
 "edited": 6,
-"total": 14053,
+"total": 14060,
 "programs": [
 "McMaster University|Social Sciences I",
 "Toronto Metropolitan University|Business technology management",
@@ -639,7 +639,7 @@
 "McMaster University|Social Sciences I": 4,
 "Toronto Metropolitan University|Business technology management": 3,
 "York University|Nursing": 3,
-"York University|Psychology": 2,
+"York University|Psychology": 3,
 "Ontario Tech University|Human Health Sci": 1,
 "University of Waterloo|Waterloo Biomed Sci": 1,
 "York University|Sociology": 1,
@@ -672,7 +672,10 @@
 "Toronto Metropolitan University|Biology": 1,
 "University of Alberta|Health Science": 1,
 "Carleton University|Global & International Studies": 1,
-"York University|Human Resource Management": 1
+"York University|Human Resource Management": 1,
+"Carleton University|Bachelor of Accounting Honours": 1,
+"Wilfrid Laurier University|Wilfrid Laurier University - Business Technology Management (BBTM), Milton Campus": 1,
+"York University|York University - Nursing (Direct Entry) (BScN)": 1
 }
 }
 ]
