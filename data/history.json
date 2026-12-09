@@ -625,20 +625,21 @@
 },
 {
 "date": "2026-12-08",
-"new": 39,
+"new": 45,
 "edited": 6,
-"total": 14047,
+"total": 14053,
 "programs": [
-"Toronto Metropolitan University|Business technology management",
 "McMaster University|Social Sciences I",
+"Toronto Metropolitan University|Business technology management",
 "York University|Nursing",
-"Ontario Tech University|Human Health Sci",
-"University of Waterloo|Waterloo Biomed Sci"
+"York University|Psychology",
+"Ontario Tech University|Human Health Sci"
 ],
 "offerCounts": {
+"McMaster University|Social Sciences I": 4,
 "Toronto Metropolitan University|Business technology management": 3,
-"McMaster University|Social Sciences I": 3,
-"York University|Nursing": 2,
+"York University|Nursing": 3,
+"York University|Psychology": 2,
 "Ontario Tech University|Human Health Sci": 1,
 "University of Waterloo|Waterloo Biomed Sci": 1,
 "York University|Sociology": 1,
@@ -654,7 +655,6 @@
 "McMaster University|social science 1": 1,
 "Toronto Metropolitan University|Nursing at TMU": 1,
 "York University|Political Science": 1,
-"York University|Psychology": 1,
 "Toronto Metropolitan University|biomedical science": 1,
 "McMaster University|Economics I": 1,
 "Toronto Metropolitan University|Business Management": 1,
@@ -669,7 +669,10 @@
 "York University|Nursing (Direct Entry)": 1,
 "Western University|Science": 1,
 "McMaster University|Mathematics and Statistics Gateway": 1,
-"Toronto Metropolitan University|Biology": 1
+"Toronto Metropolitan University|Biology": 1,
+"University of Alberta|Health Science": 1,
+"Carleton University|Global & International Studies": 1,
+"York University|Human Resource Management": 1
 }
 }
 ]
