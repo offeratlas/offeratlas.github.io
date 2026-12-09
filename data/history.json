@@ -680,17 +680,18 @@
 },
 {
 "date": "2026-12-09",
-"new": 13,
+"new": 15,
 "edited": 1,
-"total": 14088,
+"total": 14090,
 "programs": [
+"York University|Kinesiology & Health Science",
 "Toronto Metropolitan University|Public Health",
 "University of Ottawa|Honours BCom in International Management",
 "McMaster University|Chemical and Physical Sciences Gateway",
-"University of Waterloo|Kinesiologyand Regular)",
-"Wilfrid Laurier University|Kinesiology"
+"University of Waterloo|Kinesiologyand Regular)"
 ],
 "offerCounts": {
+"York University|Kinesiology & Health Science": 2,
 "Toronto Metropolitan University|Public Health": 1,
 "University of Ottawa|Honours BCom in International Management": 1,
 "McMaster University|Chemical and Physical Sciences Gateway": 1,
@@ -703,7 +704,7 @@
 "Trent University|Environmental Geoscience": 1,
 "University of Waterloo|Environment, Resources and Sustainability": 1,
 "York University|Biomedical Science": 1,
-"York University|Kinesiology & Health Science": 1
+"York University|Social Work (BSW)": 1
 }
 }
 ]
