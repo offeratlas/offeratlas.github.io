@@ -680,16 +680,25 @@
 },
 {
 "date": "2026-12-09",
-"new": 2,
+"new": 8,
 "edited": 0,
-"total": 14077,
+"total": 14083,
 "programs": [
 "Toronto Metropolitan University|Public Health",
-"University of Ottawa|Honours BCom in International Management"
+"University of Ottawa|Honours BCom in International Management",
+"McMaster University|Chemical and Physical Sciences Gateway",
+"University of Waterloo|Kinesiologyand Regular)",
+"Wilfrid Laurier University|Kinesiology"
 ],
 "offerCounts": {
 "Toronto Metropolitan University|Public Health": 1,
-"University of Ottawa|Honours BCom in International Management": 1
+"University of Ottawa|Honours BCom in International Management": 1,
+"McMaster University|Chemical and Physical Sciences Gateway": 1,
+"University of Waterloo|Kinesiologyand Regular)": 1,
+"Wilfrid Laurier University|Kinesiology": 1,
+"McMaster University|Social Sciences 1": 1,
+"University of Ottawa|Public Administration and Political Science": 1,
+"York University|Global Health (HBsc)": 1
 }
 }
 ]
