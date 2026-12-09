@@ -680,9 +680,9 @@
 },
 {
 "date": "2026-12-09",
-"new": 8,
+"new": 9,
 "edited": 0,
-"total": 14083,
+"total": 14084,
 "programs": [
 "Toronto Metropolitan University|Public Health",
 "University of Ottawa|Honours BCom in International Management",
@@ -698,7 +698,8 @@
 "Wilfrid Laurier University|Kinesiology": 1,
 "McMaster University|Social Sciences 1": 1,
 "University of Ottawa|Public Administration and Political Science": 1,
-"York University|Global Health (HBsc)": 1
+"York University|Global Health (HBsc)": 1,
+"Toronto Metropolitan University|Accounting and Finance": 1
 }
 }
 ]
