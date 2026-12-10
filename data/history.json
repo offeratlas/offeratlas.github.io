@@ -735,9 +735,9 @@
 },
 {
 "date": "2026-12-10",
-"new": 8,
+"new": 11,
 "edited": 4,
-"total": 14157,
+"total": 14160,
 "programs": [
 "Toronto Metropolitan University|Social Work",
 "York University|Criminology",
@@ -753,7 +753,10 @@
 "York University|Kinesiology & Health Science": 1,
 "York University|Theatre Studies (BA)": 1,
 "York University|Psychology BSC": 1,
-"York University|YHW": 1
+"York University|YHW": 1,
+"McMaster University|Life Sciences Gateway": 1,
+"University of Guelph|Biomedical Science": 1,
+"York University|Law and Society": 1
 }
 }
 ]
