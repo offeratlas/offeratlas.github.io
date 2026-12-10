@@ -34,6 +34,17 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .st-list li small{{color:#9fb0c6}}
 {D} .fav-chart-all{{background:#e6e7e9;color:#1f2328}}
 {D} .fav-chart-all:hover{{background:#ffffff}}
+{D} .offer-band{{background:#2f8a6233;border-color:#3f9c74}}
+{D} .legend-band{{background:#2f8a6255;border-color:#3f9c74}}
+{D} .plot-row .plot-tracks .plot-track.rest{{background:repeating-linear-gradient(to right,#33293c 0,#33293c 1px,transparent 1px,transparent 25%) #221d30}}
+{D} .trk-cap.ok{{color:#6fdcaa}}
+{D} .trk-cap.no{{color:#ff8fa1}}
+{D} .cut-tag{{background:#26325c;color:#c5cdff}}
+{D} .plot-tracks .median-tick,{D} .ts-bar .ts-mid{{background:#e7edf5}}
+{D} .ts-bar{{background:#1f3049}}
+{D} .ts-fill.early{{background:#3f9c74}}
+{D} .ts-fill.late{{background:#6f8be0}}
+{D} .ts-bar .ts-you{{background:none;border-color:#b9a8ff}}
 {D} .season-toggle{{background:#1d2a3d}}
 {D} .season-toggle button{{color:#9aa4b2}}
 {D} .season-toggle button:hover{{color:#e7edf5}}
