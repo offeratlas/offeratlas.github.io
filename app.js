@@ -1,8 +1,8 @@
-import {stackDots,dotSize} from './plot.js?v=oa89';
-import {initEntering} from './entering.js?v=oa89';
-import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa89';
-import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa89';
-import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa89';
+import {stackDots,dotSize} from './plot.js?v=oa90';
+import {initEntering} from './entering.js?v=oa90';
+import {programs,reports,reportSources,officialSources,checked,loadSnapshot,runtimeStatus,guidance,datasets,importAudit,refreshAudit,archiveInfo,loadState,loadArchive,resetReports} from './data.js?v=oa90';
+import {months,outcomes,defaultFilters,citizenGroup,provinceGroup,PROVINCES,filterReports,summarize,median,timingCounts,sortedRows,toCsv} from './model.js?v=oa90';
+import {buildProgramCatalog,matchesStudyMode} from './catalog.js?v=oa90';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const date=d=>d?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Toronto'}).format(new Date(d+'T12:00:00Z')):'Unstated';
@@ -93,7 +93,7 @@ function programTracks(pid,p,rs,nums,useHist,yp,R,pct){const off=nums.filter(r=>
  const hb=useHist?histogram(pid,p,off):'',[od,oh]=useHist?['',0]:dots(off),[rd,rh]=useHist?['',0]:dots(rest);
  const counts=['Rejected','Waitlisted','Deferred','Alternate','Unstated'].map(o=>[o,rest.filter(r=>r.outcome===o).length]).filter(x=>x[1]).map(([o,n])=>`${fmt(n)} ${o==='Rejected'?`rejection${n===1?'':'s'}`:o==='Alternate'?`alternate offer${n===1?'':'s'}`:o==='Unstated'?'unstated':o.toLowerCase()}`).join(' · ');
  const top=off.length||!rest.length;
- return `<div class="plot-tracks">${top?`<p class="trk-cap ok">${fmt(off.length)} offer${off.length===1?'':'s'}${band?'<small> · shaded: 8 in 10 of them</small>':''}</p><div class="plot-track${useHist?' hist':''}${rest.length?'':' last'}" style="height:${useHist?HIST_H+8:Math.max(64,oh)}px">${band}${useHist?hb:od}${tick}${yp.line}${rest.length?'':axis}</div>`:''}${rest.length?`<p class="trk-cap no">${counts}</p><div class="plot-track rest last${useHist?' hist':''}" style="height:${useHist?56:Math.max(40,rh)}px">${useHist?histogram(pid,p,rest,0,48):rd}${top?yp.bare:yp.line}${axis}</div>`:''}${timeSplit(rs,pct)}</div>`;}
+ return `<div class="plot-tracks">${top?`<p class="trk-cap ok">${fmt(off.length)} offer${off.length===1?'':'s'}${band?'<small> · Middle 80%: '+rangeTxt(R)+'</small>':''}</p><div class="plot-track${useHist?' hist':''}${rest.length?'':' last'}" style="height:${useHist?HIST_H+8:Math.max(64,oh)}px">${band}${useHist?hb:od}${tick}${yp.line}${rest.length?'':axis}</div>`:''}${rest.length?`<p class="trk-cap no">${counts}</p><div class="plot-track rest last${useHist?' hist':''}" style="height:${useHist?56:Math.max(40,rh)}px">${useHist?histogram(pid,p,rest,0,48):rd}${top?yp.bare:yp.line}${axis}</div>`:''}${timeSplit(rs,pct)}</div>`;}
 function youSetup(){const el=$('#you-avg');if(!el||el.dataset.ready)return;el.dataset.ready='1';const clr=$('.you-clear');const box=el.closest('.you-box'),mark=()=>box?.classList.toggle('filled',!!el.value);mark();el.addEventListener('input',mark);clr?.addEventListener('click',()=>setTimeout(mark));
  const sync=()=>{el.value=Number.isFinite(youAvg)?String(youAvg):el.value;clr.hidden=!el.value;};
  if(Number.isFinite(youAvg))el.value=String(youAvg);clr.hidden=!el.value;
@@ -735,7 +735,7 @@ function weekCard(){const el=$('#hc-week');if(!el)return;const cy=CUR(),today=to
 // Favourites in the Offer season card. Names, schools and first-offer dates come from data/program-index.json
 // (every program, all years; built by tools/build-site.mjs each update), so they are right even when the site has only
 // loaded this year's results. The last good details are also kept in this browser (offeratlas.favInfo) as a backup.
-let PIDX=null;fetch('data/program-index.json?v=oa89',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
+let PIDX=null;fetch('data/program-index.json?v=oa90',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){PIDX=j;try{seasonCard();}catch{}}}).catch(()=>{});
 const FAV_INFO_KEY='offeratlas.favInfo';let favInfo=store.get(FAV_INFO_KEY,{})||{};
 const idLabel=s=>String(s||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 function favMeta(id){const cy=CUR(),x=PIDX?.[id],p=pmap.get(id),old=favInfo[id]||{};let m=null;
@@ -772,7 +772,7 @@ function seasonCard(){const el=$('#hc-season');if(!el)return;const view=seasonVi
   ${ALLY()?'':'<p class="fine">Load all years to see which big programs haven’t started yet. <button class="db-link" data-archive="load">Load all years</button></p>'}
   <button type="button" class="hc-link" data-view="tracker">Open the offer tracker →</button>`;}
 // ---- Deadlines (deadlines.json, copied from official university pages) ----
-let DL=null;fetch('deadlines.json?v=oa89',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
+let DL=null;fetch('deadlines.json?v=oa90',{cache:'no-cache'}).then(r=>r.json()).then(j=>{DL=j;datesCard();}).catch(()=>{});
 const kdVersion=()=>{try{return new URLSearchParams(location.search).get('kd')||localStorage.getItem('offeratlas.kd')||'a';}catch{return 'a';}};
 const dlDays=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(todayISO()+'T12:00:00Z'))/864e5);
 const dlDate=(d,y)=>new Intl.DateTimeFormat('en-CA',{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
