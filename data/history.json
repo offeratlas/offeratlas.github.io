@@ -732,5 +732,19 @@
 "York University|Criminology": 1,
 "Dalhousie University|Bcomm": 1
 }
+},
+{
+"date": "2026-12-10",
+"new": 2,
+"edited": 0,
+"total": 14151,
+"programs": [
+"Toronto Metropolitan University|Social Work",
+"York University|Criminology"
+],
+"offerCounts": {
+"Toronto Metropolitan University|Social Work": 1,
+"York University|Criminology": 1
+}
 }
 ]
