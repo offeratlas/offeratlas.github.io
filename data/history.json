@@ -680,9 +680,9 @@
 },
 {
 "date": "2026-12-09",
-"new": 72,
+"new": 74,
 "edited": 45,
-"total": 14147,
+"total": 14149,
 "programs": [
 "York University|Nursing (Direct Entry)",
 "York University|Kinesiology & Health Science",
@@ -691,7 +691,7 @@
 "Wilfrid Laurier University|Kinesiology"
 ],
 "offerCounts": {
-"York University|Nursing (Direct Entry)": 5,
+"York University|Nursing (Direct Entry)": 6,
 "York University|Kinesiology & Health Science": 4,
 "Toronto Metropolitan University|Nursing at TMU": 3,
 "York University|Communication and Media Studies": 2,
