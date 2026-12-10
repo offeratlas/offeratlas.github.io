@@ -735,9 +735,9 @@
 },
 {
 "date": "2026-12-10",
-"new": 16,
-"edited": 8,
-"total": 14165,
+"new": 19,
+"edited": 10,
+"total": 14168,
 "programs": [
 "Toronto Metropolitan University|Social Work",
 "York University|Criminology",
@@ -761,7 +761,10 @@
 "University of Ottawa|Health Sciences": 1,
 "York University|Cognitive Science (BA)": 1,
 "York University|Nursing (Direct Entry)": 1,
-"McMaster University|Social Sciences I": 1
+"McMaster University|Social Sciences I": 1,
+"Carleton University|Engineering: Civil": 1,
+"Carleton University|Science - Neuroscience & Biology": 1,
+"University of Ottawa|Civil Engineering": 1
 }
 }
 ]
