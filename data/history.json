@@ -735,9 +735,9 @@
 },
 {
 "date": "2026-12-10",
-"new": 7,
+"new": 8,
 "edited": 4,
-"total": 14156,
+"total": 14157,
 "programs": [
 "Toronto Metropolitan University|Social Work",
 "York University|Criminology",
@@ -752,7 +752,8 @@
 "York University|Social work": 1,
 "York University|Kinesiology & Health Science": 1,
 "York University|Theatre Studies (BA)": 1,
-"York University|Psychology BSC": 1
+"York University|Psychology BSC": 1,
+"York University|YHW": 1
 }
 }
 ]
