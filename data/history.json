@@ -735,17 +735,18 @@
 },
 {
 "date": "2026-12-10",
-"new": 26,
+"new": 28,
 "edited": 10,
-"total": 14175,
+"total": 14177,
 "programs": [
+"Toronto Metropolitan University|Biomedical Sciences",
 "Toronto Metropolitan University|Social Work",
 "York University|Criminology",
 "Toronto Metropolitan University|Computer Engineering",
-"York University|Social work",
-"York University|Kinesiology & Health Science"
+"York University|Social work"
 ],
 "offerCounts": {
+"Toronto Metropolitan University|Biomedical Sciences": 2,
 "Toronto Metropolitan University|Social Work": 1,
 "York University|Criminology": 1,
 "Toronto Metropolitan University|Computer Engineering": 1,
@@ -757,7 +758,6 @@
 "McMaster University|Life Sciences Gateway": 1,
 "University of Guelph|Biomedical Science": 1,
 "York University|Law and Society": 1,
-"Toronto Metropolitan University|Biomedical Sciences": 1,
 "University of Ottawa|Health Sciences": 1,
 "York University|Cognitive Science (BA)": 1,
 "York University|Nursing (Direct Entry)": 1,
@@ -771,7 +771,8 @@
 "Trent University|Psychology & Forensics (Honours Arts)": 1,
 "Toronto Metropolitan University|Early Childhood Studies": 1,
 "York University|Kinesiology & Health Science - BSc": 1,
-"Toronto Metropolitan University|Accounting and Finance": 1
+"Toronto Metropolitan University|Accounting and Finance": 1,
+"Wilfrid Laurier University|Health Sciences": 1
 }
 }
 ]
