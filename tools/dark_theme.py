@@ -34,6 +34,9 @@ ROOT = f"""{D}{{--ink:#e7edf5;--muted:#9fb0c6;--paper:#0d1726;--line:#2a3d5a;--b
 {D} .st-list li small{{color:#9fb0c6}}
 {D} .fav-chart-all{{background:#e6e7e9;color:#1f2328}}
 {D} .fav-chart-all:hover{{background:#ffffff}}
+{D} .plot-track .dot-tip{{background:#e7edf5;color:#162840}}
+{D} .plot-tracks .chart-point{{border:0}}
+{D} .plot-tracks .chart-point.near{{box-shadow:0 0 0 1px #15233a}}
 {D} .offer-band{{background:#2f8a6233;border-color:#3f9c74}}
 {D} .legend-band{{background:#2f8a6255;border-color:#3f9c74}}
 {D} .plot-row .plot-tracks .plot-track.rest{{background:repeating-linear-gradient(to right,#33293c 0,#33293c 1px,transparent 1px,transparent 25%) #221d30}}
