@@ -735,9 +735,9 @@
 },
 {
 "date": "2026-12-10",
-"new": 19,
+"new": 26,
 "edited": 10,
-"total": 14168,
+"total": 14175,
 "programs": [
 "Toronto Metropolitan University|Social Work",
 "York University|Criminology",
@@ -764,7 +764,14 @@
 "McMaster University|Social Sciences I": 1,
 "Carleton University|Engineering: Civil": 1,
 "Carleton University|Science - Neuroscience & Biology": 1,
-"University of Ottawa|Civil Engineering": 1
+"University of Ottawa|Civil Engineering": 1,
+"Carleton University|Arts Honours - (Psychology: Forensic Psychologyal))": 1,
+"University of Ottawa|UO: Honours BA Psychology (120 units)": 1,
+"McMaster University|McMaster University - Social Sciences I (Social Psychology (Psychology Specialization))": 1,
+"Trent University|Psychology & Forensics (Honours Arts)": 1,
+"Toronto Metropolitan University|Early Childhood Studies": 1,
+"York University|Kinesiology & Health Science - BSc": 1,
+"Toronto Metropolitan University|Accounting and Finance": 1
 }
 }
 ]
