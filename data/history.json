@@ -779,5 +779,19 @@
 "Carleton University|Honours Biology and Earth Science": 1,
 "Western University|Social Sciences": 1
 }
+},
+{
+"date": "2026-12-11",
+"new": 2,
+"edited": 0,
+"total": 14186,
+"programs": [
+"Toronto Metropolitan University|Electrical Engineering",
+"Dalhousie University|Engineering"
+],
+"offerCounts": {
+"Toronto Metropolitan University|Electrical Engineering": 1,
+"Dalhousie University|Engineering": 1
+}
 }
 ]
