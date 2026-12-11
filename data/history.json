@@ -782,16 +782,23 @@
 },
 {
 "date": "2026-12-11",
-"new": 2,
+"new": 8,
 "edited": 0,
-"total": 14186,
+"total": 14192,
 "programs": [
+"Western University|Management & Organizational Studies",
 "Toronto Metropolitan University|Electrical Engineering",
-"Dalhousie University|Engineering"
+"Dalhousie University|Engineering",
+"Western University|Social Science",
+"Western University|kinesiology western"
 ],
 "offerCounts": {
+"Western University|Management & Organizational Studies": 3,
 "Toronto Metropolitan University|Electrical Engineering": 1,
-"Dalhousie University|Engineering": 1
+"Dalhousie University|Engineering": 1,
+"Western University|Social Science": 1,
+"Western University|kinesiology western": 1,
+"Western University|Engineering": 1
 }
 }
 ]
