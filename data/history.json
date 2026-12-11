@@ -782,29 +782,29 @@
 },
 {
 "date": "2026-12-11",
-"new": 48,
-"edited": 11,
-"total": 14232,
+"new": 63,
+"edited": 12,
+"total": 14247,
 "programs": [
 "Western University|Science",
 "Western University|Social Science",
-"Western University|Management & Organizational Studies",
 "Western University|Engineering",
+"Western University|Management & Organizational Studies",
 "Western University|Medical Science"
 ],
 "offerCounts": {
-"Western University|Science": 7,
-"Western University|Social Science": 6,
+"Western University|Science": 10,
+"Western University|Social Science": 8,
+"Western University|Engineering": 6,
 "Western University|Management & Organizational Studies": 5,
-"Western University|Engineering": 5,
-"Western University|Medical Science": 4,
+"Western University|Medical Science": 5,
 "Western University|Medical Sciences": 4,
 "Western University|Health Science": 2,
+"Western University|Computer Science": 2,
+"York University|Law and Society": 2,
 "Toronto Metropolitan University|Electrical Engineering": 1,
 "Dalhousie University|Engineering": 1,
 "Western University|kinesiology western": 1,
-"Western University|Computer Science": 1,
-"York University|Law and Society": 1,
 "McMaster University|Kinesiology": 1,
 "Western University|Kinesiology": 1,
 "Toronto Metropolitan University|Civil Engineering": 1,
@@ -814,7 +814,13 @@
 "Wilfrid Laurier University|Honours Science, Medical Foundation Partnership Minor": 1,
 "Toronto Metropolitan University|Nursing at TMU": 1,
 "Western University|Management & Organizational Studies (Accounting)": 1,
-"York University|Kinesiology & Health Science (BSc": 1
+"York University|Kinesiology & Health Science (BSc": 1,
+"Lakehead University|Mechanical Engineering": 1,
+"Toronto Metropolitan University|Public Health": 1,
+"Western University|MN: Management & Organizational Studies": 1,
+"Western University|Information and media studies": 1,
+"York University|BA Undecided Major": 1,
+"Toronto Metropolitan University|BSc Biology (Honours)": 1
 }
 }
 ]
