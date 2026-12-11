@@ -782,9 +782,9 @@
 },
 {
 "date": "2026-12-11",
-"new": 82,
+"new": 93,
 "edited": 19,
-"total": 14266,
+"total": 14277,
 "programs": [
 "Western University|Science",
 "Western University|Social Science",
@@ -793,20 +793,21 @@
 "Western University|Engineering"
 ],
 "offerCounts": {
-"Western University|Science": 13,
+"Western University|Science": 14,
 "Western University|Social Science": 12,
 "Western University|Medical Sciences": 9,
-"Western University|Management & Organizational Studies": 7,
-"Western University|Engineering": 6,
+"Western University|Management & Organizational Studies": 8,
+"Western University|Engineering": 8,
 "Western University|Medical Science": 5,
 "Western University|Health Science": 2,
 "Western University|Computer Science": 2,
 "York University|Law and Society": 2,
-"Toronto Metropolitan University|Electrical Engineering": 1,
+"Toronto Metropolitan University|Electrical Engineering": 2,
+"Western University|Kinesiology": 2,
+"York University|Biomedical Science": 2,
 "Dalhousie University|Engineering": 1,
 "Western University|kinesiology western": 1,
 "McMaster University|Kinesiology": 1,
-"Western University|Kinesiology": 1,
 "Toronto Metropolitan University|Civil Engineering": 1,
 "Toronto Metropolitan University|Computer Science": 1,
 "Western University|Western Science": 1,
@@ -824,8 +825,10 @@
 "Western University|Foods & Nutrition": 1,
 "Wilfrid Laurier University|Science Degree (BSc) + Law Degree (LLB), University of Sussex": 1,
 "Western University|Western University - MN: Computer Science (Computer Science)": 1,
-"York University|Biomedical Science": 1,
-"York University|Biology": 1
+"York University|Biology": 1,
+"Dalhousie University|Science": 1,
+"York University|Engineering": 1,
+"York University|Information Technology (Information Technology Auditing and Assurance)": 1
 }
 }
 ]
