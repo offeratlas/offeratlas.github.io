@@ -735,23 +735,23 @@
 },
 {
 "date": "2026-12-10",
-"new": 31,
-"edited": 10,
-"total": 14180,
+"new": 32,
+"edited": 18,
+"total": 14181,
 "programs": [
 "Toronto Metropolitan University|Biomedical Sciences",
+"York University|Kinesiology & Health Science",
 "Toronto Metropolitan University|Social Work",
 "York University|Criminology",
-"Toronto Metropolitan University|Computer Engineering",
-"York University|Social work"
+"Toronto Metropolitan University|Computer Engineering"
 ],
 "offerCounts": {
 "Toronto Metropolitan University|Biomedical Sciences": 2,
+"York University|Kinesiology & Health Science": 2,
 "Toronto Metropolitan University|Social Work": 1,
 "York University|Criminology": 1,
 "Toronto Metropolitan University|Computer Engineering": 1,
 "York University|Social work": 1,
-"York University|Kinesiology & Health Science": 1,
 "York University|Theatre Studies (BA)": 1,
 "York University|Psychology BSC": 1,
 "York University|YHW": 1,
