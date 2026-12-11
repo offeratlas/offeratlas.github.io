@@ -782,32 +782,35 @@
 },
 {
 "date": "2026-12-11",
-"new": 26,
+"new": 36,
 "edited": 5,
-"total": 14210,
+"total": 14220,
 "programs": [
-"Western University|Management & Organizational Studies",
 "Western University|Science",
 "Western University|Social Science",
+"Western University|Management & Organizational Studies",
 "Western University|Engineering",
-"Toronto Metropolitan University|Electrical Engineering"
+"Western University|Medical Science"
 ],
 "offerCounts": {
+"Western University|Science": 6,
+"Western University|Social Science": 5,
 "Western University|Management & Organizational Studies": 4,
-"Western University|Science": 4,
-"Western University|Social Science": 4,
-"Western University|Engineering": 3,
+"Western University|Engineering": 4,
+"Western University|Medical Science": 3,
+"Western University|Medical Sciences": 2,
 "Toronto Metropolitan University|Electrical Engineering": 1,
 "Dalhousie University|Engineering": 1,
 "Western University|kinesiology western": 1,
 "Western University|Computer Science": 1,
-"Western University|Medical Science": 1,
 "York University|Law and Society": 1,
 "McMaster University|Kinesiology": 1,
 "Western University|Kinesiology": 1,
-"Western University|Medical Sciences": 1,
 "Toronto Metropolitan University|Civil Engineering": 1,
-"Toronto Metropolitan University|Computer Science": 1
+"Toronto Metropolitan University|Computer Science": 1,
+"Western University|Health Science": 1,
+"Western University|Western Science": 1,
+"University of Ottawa|Health Sciences": 1
 }
 }
 ]
