@@ -782,20 +782,20 @@
 },
 {
 "date": "2026-12-11",
-"new": 78,
+"new": 82,
 "edited": 19,
-"total": 14262,
+"total": 14266,
 "programs": [
-"Western University|Social Science",
 "Western University|Science",
+"Western University|Social Science",
 "Western University|Medical Sciences",
 "Western University|Management & Organizational Studies",
 "Western University|Engineering"
 ],
 "offerCounts": {
+"Western University|Science": 13,
 "Western University|Social Science": 12,
-"Western University|Science": 11,
-"Western University|Medical Sciences": 7,
+"Western University|Medical Sciences": 9,
 "Western University|Management & Organizational Studies": 7,
 "Western University|Engineering": 6,
 "Western University|Medical Science": 5,
