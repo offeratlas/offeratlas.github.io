@@ -782,23 +782,23 @@
 },
 {
 "date": "2026-12-11",
-"new": 63,
-"edited": 12,
-"total": 14247,
+"new": 72,
+"edited": 19,
+"total": 14256,
 "programs": [
 "Western University|Science",
 "Western University|Social Science",
+"Western University|Medical Sciences",
 "Western University|Engineering",
-"Western University|Management & Organizational Studies",
-"Western University|Medical Science"
+"Western University|Management & Organizational Studies"
 ],
 "offerCounts": {
-"Western University|Science": 10,
-"Western University|Social Science": 8,
+"Western University|Science": 11,
+"Western University|Social Science": 11,
+"Western University|Medical Sciences": 7,
 "Western University|Engineering": 6,
-"Western University|Management & Organizational Studies": 5,
+"Western University|Management & Organizational Studies": 6,
 "Western University|Medical Science": 5,
-"Western University|Medical Sciences": 4,
 "Western University|Health Science": 2,
 "Western University|Computer Science": 2,
 "York University|Law and Society": 2,
@@ -820,7 +820,8 @@
 "Western University|MN: Management & Organizational Studies": 1,
 "Western University|Information and media studies": 1,
 "York University|BA Undecided Major": 1,
-"Toronto Metropolitan University|BSc Biology (Honours)": 1
+"Toronto Metropolitan University|BSc Biology (Honours)": 1,
+"Western University|Foods & Nutrition": 1
 }
 }
 ]
