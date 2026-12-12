@@ -782,9 +782,9 @@
 },
 {
 "date": "2026-12-11",
-"new": 102,
+"new": 103,
 "edited": 19,
-"total": 14286,
+"total": 14287,
 "programs": [
 "Western University|Science",
 "Western University|Social Science",
@@ -799,7 +799,7 @@
 "Western University|Management & Organizational Studies": 9,
 "Western University|Engineering": 8,
 "Western University|Medical Science": 5,
-"Western University|Computer Science": 3,
+"Western University|Computer Science": 4,
 "Western University|Health Science": 2,
 "York University|Law and Society": 2,
 "Toronto Metropolitan University|Electrical Engineering": 2,
