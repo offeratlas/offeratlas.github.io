@@ -834,5 +834,21 @@
 "University of Ottawa|honours bachelor of science in biomedical science": 1,
 "Carleton University|Health Science Honours": 1
 }
+},
+{
+"date": "2026-12-12",
+"new": 3,
+"edited": 11,
+"total": 14304,
+"programs": [
+"McMaster University|Environmental and Earth Sciences Gateway",
+"Toronto Metropolitan University|Civil Engineering",
+"Western University|Medical Sciences"
+],
+"offerCounts": {
+"McMaster University|Environmental and Earth Sciences Gateway": 1,
+"Toronto Metropolitan University|Civil Engineering": 1,
+"Western University|Medical Sciences": 1
+}
 }
 ]
