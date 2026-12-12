@@ -837,9 +837,9 @@
 },
 {
 "date": "2026-12-12",
-"new": 9,
+"new": 10,
 "edited": 11,
-"total": 14310,
+"total": 14311,
 "programs": [
 "York University|Biomedical Science",
 "McMaster University|Environmental and Earth Sciences Gateway",
@@ -855,7 +855,8 @@
 "Toronto Metropolitan University|Undeclared Engineering": 1,
 "York University|Engineering": 1,
 "University of Alberta|Ecology, Evolution and Environmental Biology": 1,
-"Wilfrid Laurier University|Health Sciences": 1
+"Wilfrid Laurier University|Health Sciences": 1,
+"York University|Health Sciences": 1
 }
 }
 ]
