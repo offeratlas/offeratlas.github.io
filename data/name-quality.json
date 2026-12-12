@@ -1,10 +1,10 @@
 {
  "checked": "2026-12-12",
- "reports": 13914,
- "namesTidied": 2387,
- "distinctNames": 3348,
- "needsAttention": 128,
- "newThisWeekNeedingAttention": 2,
+ "reports": 13917,
+ "namesTidied": 2386,
+ "distinctNames": 3347,
+ "needsAttention": 127,
+ "newThisWeekNeedingAttention": 1,
  "examples": [
   {
    "university": "Wilfrid Laurier University",
@@ -74,16 +74,6 @@
    "recent": null,
    "problems": [
     "unknown short form \"BM\""
-   ]
-  },
-  {
-   "university": "Western University",
-   "raw": "Western University - MN: Computer Science (Computer Science)",
-   "shown": "MN: Computer Science (Computer Science)",
-   "reports": 1,
-   "recent": true,
-   "problems": [
-    "unknown short form \"MN\""
    ]
   },
   {
@@ -807,8 +797,18 @@
    "problems": [
     "unknown short form \"MN\""
    ]
+  },
+  {
+   "university": "Toronto Metropolitan University",
+   "raw": "Nursing @ TMU George Brown Site",
+   "shown": "Nursing @ TMU George Brown Site",
+   "reports": 1,
+   "recent": false,
+   "problems": [
+    "unusual symbols"
+   ]
   }
  ],
- "hiddenNotOfficial": 383,
- "hiddenThisYear": 65
+ "hiddenNotOfficial": 384,
+ "hiddenThisYear": 66
 }
