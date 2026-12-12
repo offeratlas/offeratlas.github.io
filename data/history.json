@@ -837,27 +837,28 @@
 },
 {
 "date": "2026-12-12",
-"new": 11,
+"new": 14,
 "edited": 11,
-"total": 14312,
+"total": 14315,
 "programs": [
 "York University|Biomedical Science",
-"McMaster University|Environmental and Earth Sciences Gateway",
-"Toronto Metropolitan University|Civil Engineering",
 "Western University|Medical Sciences",
-"Toronto Metropolitan University|Undeclared Engineering"
+"Wilfrid Laurier University|Health Sciences",
+"McMaster University|Environmental and Earth Sciences Gateway",
+"Toronto Metropolitan University|Civil Engineering"
 ],
 "offerCounts": {
 "York University|Biomedical Science": 2,
+"Western University|Medical Sciences": 2,
+"Wilfrid Laurier University|Health Sciences": 2,
 "McMaster University|Environmental and Earth Sciences Gateway": 1,
 "Toronto Metropolitan University|Civil Engineering": 1,
-"Western University|Medical Sciences": 1,
 "Toronto Metropolitan University|Undeclared Engineering": 1,
 "York University|Engineering": 1,
 "University of Alberta|Ecology, Evolution and Environmental Biology": 1,
-"Wilfrid Laurier University|Health Sciences": 1,
 "York University|Health Sciences": 1,
-"York University|Biology": 1
+"York University|Biology": 1,
+"York University|Computer Science": 1
 }
 }
 ]
