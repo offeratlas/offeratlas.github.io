@@ -782,9 +782,9 @@
 },
 {
 "date": "2026-12-11",
-"new": 103,
+"new": 106,
 "edited": 19,
-"total": 14287,
+"total": 14290,
 "programs": [
 "Western University|Science",
 "Western University|Social Science",
@@ -793,14 +793,14 @@
 "Western University|Engineering"
 ],
 "offerCounts": {
-"Western University|Science": 14,
+"Western University|Science": 15,
 "Western University|Social Science": 12,
 "Western University|Medical Sciences": 10,
 "Western University|Management & Organizational Studies": 9,
 "Western University|Engineering": 8,
 "Western University|Medical Science": 5,
-"Western University|Computer Science": 4,
-"Western University|Health Science": 2,
+"Western University|Computer Science": 5,
+"Western University|Health Science": 3,
 "York University|Law and Society": 2,
 "Toronto Metropolitan University|Electrical Engineering": 2,
 "Western University|Kinesiology": 2,
