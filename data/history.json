@@ -874,5 +874,17 @@
 "University of Waterloo|Life Sciences": 1,
 "University of Waterloo|Honours Science (Regular)": 1
 }
+},
+{
+"date": "2026-12-13",
+"new": 1,
+"edited": 0,
+"total": 14334,
+"programs": [
+"Western University|Social Science (Economics)"
+],
+"offerCounts": {
+"Western University|Social Science (Economics)": 1
+}
 }
 ]
