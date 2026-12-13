@@ -877,20 +877,22 @@
 },
 {
 "date": "2026-12-13",
-"new": 4,
+"new": 6,
 "edited": 0,
-"total": 14337,
+"total": 14339,
 "programs": [
 "Western University|Social Science (Economics)",
 "Brock University|Political Science",
 "University of Waterloo|Arts, Co-op",
-"York University|Cities, Regions, Planning"
+"York University|Cities, Regions, Planning",
+"Toronto Metropolitan University|Accounting and Finance"
 ],
 "offerCounts": {
 "Western University|Social Science (Economics)": 1,
 "Brock University|Political Science": 1,
 "University of Waterloo|Arts, Co-op": 1,
-"York University|Cities, Regions, Planning": 1
+"York University|Cities, Regions, Planning": 1,
+"Toronto Metropolitan University|Accounting and Finance": 1
 }
 }
 ]
