@@ -877,17 +877,18 @@
 },
 {
 "date": "2026-12-13",
-"new": 12,
+"new": 13,
 "edited": 0,
-"total": 14345,
+"total": 14346,
 "programs": [
+"Western University|Medical Sciences",
 "Western University|Social Science (Economics)",
 "Brock University|Political Science",
 "University of Waterloo|Arts, Co-op",
-"York University|Cities, Regions, Planning",
-"Toronto Metropolitan University|Accounting and Finance"
+"York University|Cities, Regions, Planning"
 ],
 "offerCounts": {
+"Western University|Medical Sciences": 2,
 "Western University|Social Science (Economics)": 1,
 "Brock University|Political Science": 1,
 "University of Waterloo|Arts, Co-op": 1,
@@ -897,7 +898,6 @@
 "University of Ottawa|Mechanical Engineering": 1,
 "Western University|Social Science": 1,
 "McMaster University|Social Science I": 1,
-"Western University|Medical Sciences": 1,
 "Western University|Health Science": 1
 }
 }
