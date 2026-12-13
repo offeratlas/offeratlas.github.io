@@ -837,21 +837,22 @@
 },
 {
 "date": "2026-12-12",
-"new": 28,
+"new": 32,
 "edited": 15,
-"total": 14329,
+"total": 14333,
 "programs": [
 "Western University|Medical Sciences",
 "York University|Engineering",
 "York University|Biomedical Science",
 "Wilfrid Laurier University|Health Sciences",
-"McMaster University|Environmental and Earth Sciences Gateway"
+"York University|Kinesiology & Health Science"
 ],
 "offerCounts": {
 "Western University|Medical Sciences": 3,
 "York University|Engineering": 3,
 "York University|Biomedical Science": 2,
 "Wilfrid Laurier University|Health Sciences": 2,
+"York University|Kinesiology & Health Science": 2,
 "McMaster University|Environmental and Earth Sciences Gateway": 1,
 "Toronto Metropolitan University|Civil Engineering": 1,
 "Toronto Metropolitan University|Undeclared Engineering": 1,
@@ -864,12 +865,14 @@
 "Toronto Metropolitan University|Electrical Engineering": 1,
 "Western University|Computer Science": 1,
 "Western University|Engineering": 1,
-"York University|Kinesiology & Health Science": 1,
 "Western University|Bachelor of Medical Sciences (BMSc)": 1,
 "Wilfrid Laurier University|Bachelor Business Adminstration (BBA)": 1,
 "Western University|Medical Sciences (BMSc & BSc)": 1,
 "Western University|General Engineering": 1,
-"Western University|Social Science (Psychology)": 1
+"Western University|Social Science (Psychology)": 1,
+"Western University|Foods & Nutrition (Nutrition & Dietetics)": 1,
+"University of Waterloo|Life Sciences": 1,
+"University of Waterloo|Honours Science (Regular)": 1
 }
 }
 ]
