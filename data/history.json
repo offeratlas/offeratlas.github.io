@@ -911,9 +911,9 @@
 },
 {
 "date": "2026-12-14",
-"new": 12,
+"new": 21,
 "edited": 15,
-"total": 14369,
+"total": 14378,
 "programs": [
 "Western University|Medical Science",
 "University of Guelph|Kinesiology",
@@ -932,7 +932,16 @@
 "Ontario Tech University|Mechatronics Engineering": 1,
 "Toronto Metropolitan University|Aerospace Engineering": 1,
 "Western University|Kinesiology": 1,
-"Western University|Medical Sciences (BMSc and BSc) (Biochemistry & Cancer Biology)": 1
+"Western University|Medical Sciences (BMSc and BSc) (Biochemistry & Cancer Biology)": 1,
+"University of Guelph|Criminal Justice and Public Policy": 1,
+"University of Guelph|Family Studies and Human Development": 1,
+"University of Guelph|Bio-Medical Science": 1,
+"University of Guelph|Engineering Systems & Computing": 1,
+"University of Guelph|BA Political Science": 1,
+"York University|Statistics": 1,
+"University of Guelph|Management Economics & Finance": 1,
+"Western University|Science": 1,
+"York University|Biomedical Science": 1
 }
 }
 ]
