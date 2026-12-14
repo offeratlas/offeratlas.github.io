@@ -908,5 +908,17 @@
 "Laurentian University|Nursing": 1,
 "Wilfrid Laurier University|Economics & Financial MO, Waterloo Campus": 1
 }
+},
+{
+"date": "2026-12-14",
+"new": 1,
+"edited": 0,
+"total": 14358,
+"programs": [
+"University of Guelph|Kinesiology"
+],
+"offerCounts": {
+"University of Guelph|Kinesiology": 1
+}
 }
 ]
