@@ -877,9 +877,9 @@
 },
 {
 "date": "2026-12-13",
-"new": 21,
-"edited": 3,
-"total": 14354,
+"new": 22,
+"edited": 7,
+"total": 14355,
 "programs": [
 "Western University|Medical Sciences",
 "Western University|Social Science (Economics)",
@@ -888,7 +888,7 @@
 "York University|Cities, Regions, Planning"
 ],
 "offerCounts": {
-"Western University|Medical Sciences": 2,
+"Western University|Medical Sciences": 3,
 "Western University|Social Science (Economics)": 1,
 "Brock University|Political Science": 1,
 "University of Waterloo|Arts, Co-op": 1,
