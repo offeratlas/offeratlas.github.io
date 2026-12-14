@@ -3,7 +3,15 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-13T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-14T12:00:00Z</updated>
+<entry><title>Offer · 92.25% · Social Sciences I (McMaster University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_6d3baec5548140bccac7e9b104461b5a</id><updated>2026-12-14T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__social_sciences_i&amp;r=R_6d3baec5548140bccac7e9b104461b5a"/>
+<summary>Offer for Social Sciences I at McMaster University, Fall 2027. Reported average 92.25%. Decision Dec 8, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 92.25% · Social Science (Western University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_2f9e9d5ecf4abaaff5e696e79b45e921</id><updated>2026-12-14T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Western__social_science&amp;r=R_2f9e9d5ecf4abaaff5e696e79b45e921"/>
+<summary>Offer for Social Science at Western University, Fall 2027. Reported average 92.25%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 87% · Political Science (Brock University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_7418d945258160be61cc45ad635f8627</id><updated>2026-12-13T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Brock__political_science&amp;r=R_7418d945258160be61cc45ad635f8627"/>
@@ -236,12 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_74e2b00c5f7eea0c5d0bdea5738b0808</id><updated>2026-12-11T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Western__computer_science&amp;r=R_74e2b00c5f7eea0c5d0bdea5738b0808"/>
 <summary>Offer for Computer Science at Western University, Fall 2027. Reported average 95.13%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 98.17% · Science (Western University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_fe8d82b2ddac3aaf430e1814a6143630</id><updated>2026-12-11T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Western__science&amp;r=R_fe8d82b2ddac3aaf430e1814a6143630"/>
-<summary>Offer for Science at Western University, Fall 2027. Reported average 98.17%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 91.5% · Science (Western University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_386be3eabef7d95059433501b468d350</id><updated>2026-12-11T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Western__science&amp;r=R_386be3eabef7d95059433501b468d350"/>
-<summary>Offer for Science at Western University, Fall 2027. Reported average 91.5%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
 </feed>

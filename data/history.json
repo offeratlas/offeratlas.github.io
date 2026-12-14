@@ -911,14 +911,20 @@
 },
 {
 "date": "2026-12-14",
-"new": 1,
+"new": 4,
 "edited": 0,
-"total": 14358,
+"total": 14361,
 "programs": [
-"University of Guelph|Kinesiology"
+"University of Guelph|Kinesiology",
+"McMaster University|Social Sciences I",
+"Western University|Social Science",
+"Toronto Metropolitan University|Social Sciences"
 ],
 "offerCounts": {
-"University of Guelph|Kinesiology": 1
+"University of Guelph|Kinesiology": 1,
+"McMaster University|Social Sciences I": 1,
+"Western University|Social Science": 1,
+"Toronto Metropolitan University|Social Sciences": 1
 }
 }
 ]
