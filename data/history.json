@@ -877,18 +877,19 @@
 },
 {
 "date": "2026-12-13",
-"new": 22,
+"new": 24,
 "edited": 7,
-"total": 14355,
+"total": 14357,
 "programs": [
 "Western University|Medical Sciences",
+"Toronto Metropolitan University|Mechatronics Engineering",
 "Western University|Social Science (Economics)",
 "Brock University|Political Science",
-"University of Waterloo|Arts, Co-op",
-"York University|Cities, Regions, Planning"
+"University of Waterloo|Arts, Co-op"
 ],
 "offerCounts": {
-"Western University|Medical Sciences": 3,
+"Western University|Medical Sciences": 4,
+"Toronto Metropolitan University|Mechatronics Engineering": 2,
 "Western University|Social Science (Economics)": 1,
 "Brock University|Political Science": 1,
 "University of Waterloo|Arts, Co-op": 1,
@@ -905,8 +906,7 @@
 "Toronto Metropolitan University|Aerospace Engineering (Co-op available)": 1,
 "York University|Nursing (Direct Entry)": 1,
 "Laurentian University|Nursing": 1,
-"Wilfrid Laurier University|Economics & Financial MO, Waterloo Campus": 1,
-"Toronto Metropolitan University|Mechatronics Engineering": 1
+"Wilfrid Laurier University|Economics & Financial MO, Waterloo Campus": 1
 }
 }
 ]
