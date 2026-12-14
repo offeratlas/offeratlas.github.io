@@ -877,9 +877,9 @@
 },
 {
 "date": "2026-12-13",
-"new": 18,
+"new": 20,
 "edited": 3,
-"total": 14351,
+"total": 14353,
 "programs": [
 "Western University|Medical Sciences",
 "Western University|Social Science (Economics)",
@@ -903,7 +903,9 @@
 "Brock University|Nursing": 1,
 "Toronto Metropolitan University|Mechatronics": 1,
 "Toronto Metropolitan University|Aerospace Engineering (Co-op available)": 1,
-"York University|Nursing (Direct Entry)": 1
+"York University|Nursing (Direct Entry)": 1,
+"Laurentian University|Nursing": 1,
+"Wilfrid Laurier University|Economics & Financial MO, Waterloo Campus": 1
 }
 }
 ]
