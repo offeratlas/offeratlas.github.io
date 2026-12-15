@@ -1,21 +1,11 @@
 {
- "checked": "2026-12-14",
- "reports": 14001,
+ "checked": "2026-12-15",
+ "reports": 14008,
  "namesTidied": 2378,
- "distinctNames": 3356,
+ "distinctNames": 3360,
  "needsAttention": 127,
- "newThisWeekNeedingAttention": 1,
+ "newThisWeekNeedingAttention": 0,
  "examples": [
-  {
-   "university": "Wilfrid Laurier University",
-   "raw": "Business Technology Management (BBTM)",
-   "shown": "Business Technology Management (BBTM)",
-   "reports": 2,
-   "recent": true,
-   "problems": [
-    "unknown short form \"BBTM\""
-   ]
-  },
   {
    "university": "Wilfrid Laurier University",
    "raw": "Business Administration (BBA) and Computer Science (BCS) at University of Waterloo Double Degree, Waterloo Campus",
@@ -124,6 +114,16 @@
    "recent": false,
    "problems": [
     "very long"
+   ]
+  },
+  {
+   "university": "Wilfrid Laurier University",
+   "raw": "Business Technology Management (BBTM)",
+   "shown": "Business Technology Management (BBTM)",
+   "reports": 2,
+   "recent": false,
+   "problems": [
+    "unknown short form \"BBTM\""
    ]
   },
   {
@@ -809,6 +809,6 @@
    ]
   }
  ],
- "hiddenNotOfficial": 389,
- "hiddenThisYear": 71
+ "hiddenNotOfficial": 391,
+ "hiddenThisYear": 73
 }
