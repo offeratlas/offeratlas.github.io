@@ -963,5 +963,17 @@
 "University of Guelph|Food Science Co-Op": 1,
 "University of Guelph|Human Health and Nutritional Sciences": 1
 }
+},
+{
+"date": "2026-12-15",
+"new": 1,
+"edited": 0,
+"total": 14422,
+"programs": [
+"York University|Engineering"
+],
+"offerCounts": {
+"York University|Engineering": 1
+}
 }
 ]
