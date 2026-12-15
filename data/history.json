@@ -966,18 +966,19 @@
 },
 {
 "date": "2026-12-15",
-"new": 14,
+"new": 17,
 "edited": 58,
-"total": 14435,
+"total": 14438,
 "programs": [
 "York University|Engineering",
+"Western University|HURON Management & Organizational Studies",
 "Western University|Engineering",
 "University of Guelph|Management Economics & Finance",
-"Wilfrid Laurier University|Bachelor of Arts (BA) - Sociology",
-"Western University|Science"
+"Wilfrid Laurier University|Bachelor of Arts (BA) - Sociology"
 ],
 "offerCounts": {
 "York University|Engineering": 2,
+"Western University|HURON Management & Organizational Studies": 2,
 "Western University|Engineering": 1,
 "University of Guelph|Management Economics & Finance": 1,
 "Wilfrid Laurier University|Bachelor of Arts (BA) - Sociology": 1,
@@ -987,9 +988,10 @@
 "University of Guelph|Management (Co-op option)": 1,
 "Wilfrid Laurier University|Health Sciences with management minor": 1,
 "Wilfrid Laurier University|Biology (BA or BSc)": 1,
-"Western University|HURON Management & Organizational Studies": 1,
 "University of Guelph|Psychology": 1,
-"University of Guelph|Water Resources Engineering": 1
+"University of Guelph|Water Resources Engineering": 1,
+"Toronto Metropolitan University|Biomedical Sciences": 1,
+"Toronto Metropolitan University|Business Management": 1
 }
 }
 ]
