@@ -911,25 +911,26 @@
 },
 {
 "date": "2026-12-14",
-"new": 60,
+"new": 64,
 "edited": 16,
-"total": 14417,
+"total": 14421,
 "programs": [
 "Western University|Medical Science",
 "University of Guelph|Bio-Medical Science",
 "University of Guelph|Software Engineering",
-"University of Guelph|Kinesiology",
-"McMaster University|Social Sciences I"
+"York University|Commerce",
+"York University|Engineering"
 ],
 "offerCounts": {
 "Western University|Medical Science": 3,
 "University of Guelph|Bio-Medical Science": 2,
 "University of Guelph|Software Engineering": 2,
+"York University|Commerce": 2,
+"York University|Engineering": 2,
 "University of Guelph|Kinesiology": 1,
 "McMaster University|Social Sciences I": 1,
 "Western University|Social Science": 1,
 "Toronto Metropolitan University|Social Sciences": 1,
-"York University|Commerce": 1,
 "Western University|Management & Organizational Studies": 1,
 "Ontario Tech University|Mechatronics Engineering": 1,
 "Toronto Metropolitan University|Aerospace Engineering": 1,
@@ -960,8 +961,7 @@
 "Carleton University|Global & International Studies": 1,
 "Western University|Arts and Humanities": 1,
 "University of Guelph|Food Science Co-Op": 1,
-"University of Guelph|Human Health and Nutritional Sciences": 1,
-"York University|Actuarial Science": 1
+"University of Guelph|Human Health and Nutritional Sciences": 1
 }
 }
 ]
