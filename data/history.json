@@ -911,19 +911,20 @@
 },
 {
 "date": "2026-12-14",
-"new": 42,
-"edited": 15,
-"total": 14399,
+"new": 53,
+"edited": 16,
+"total": 14410,
 "programs": [
 "Western University|Medical Science",
 "University of Guelph|Bio-Medical Science",
+"University of Guelph|Software Engineering",
 "University of Guelph|Kinesiology",
-"McMaster University|Social Sciences I",
-"Western University|Social Science"
+"McMaster University|Social Sciences I"
 ],
 "offerCounts": {
-"Western University|Medical Science": 2,
+"Western University|Medical Science": 3,
 "University of Guelph|Bio-Medical Science": 2,
+"University of Guelph|Software Engineering": 2,
 "University of Guelph|Kinesiology": 1,
 "McMaster University|Social Sciences I": 1,
 "Western University|Social Science": 1,
@@ -951,7 +952,6 @@
 "University of Guelph|Computer Engineering": 1,
 "Western University|Engineering": 1,
 "University of Guelph|Justice & Legal Studies": 1,
-"University of Guelph|Software Engineering": 1,
 "University of Guelph|Environmental Science Co-op Honours": 1,
 "University of Guelph|Biomedical Engineering": 1,
 "University of Guelph|Guelph Commerce Undeclared": 1,
