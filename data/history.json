@@ -966,18 +966,20 @@
 },
 {
 "date": "2026-12-15",
-"new": 3,
+"new": 5,
 "edited": 58,
-"total": 14424,
+"total": 14426,
 "programs": [
 "York University|Engineering",
 "Western University|Engineering",
-"University of Guelph|Management Economics & Finance"
+"University of Guelph|Management Economics & Finance",
+"Wilfrid Laurier University|Bachelor of Arts (BA) - Sociology"
 ],
 "offerCounts": {
-"York University|Engineering": 1,
+"York University|Engineering": 2,
 "Western University|Engineering": 1,
-"University of Guelph|Management Economics & Finance": 1
+"University of Guelph|Management Economics & Finance": 1,
+"Wilfrid Laurier University|Bachelor of Arts (BA) - Sociology": 1
 }
 }
 ]
