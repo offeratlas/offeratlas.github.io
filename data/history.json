@@ -1010,20 +1010,23 @@
 },
 {
 "date": "2026-12-16",
-"new": 41,
-"edited": 5,
-"total": 14495,
+"new": 49,
+"edited": 23,
+"total": 14503,
 "programs": [
 "Queen’s University|Arts",
+"Queen’s University|Mathematics and Statistics (Mathematics)",
 "Queen’s University|Direct Entry Mechatronics and Robotics Engineering",
 "Queen’s University|Economics",
-"University of Guelph|Environmental Sciences",
-"University of Waterloo|Life Sciences"
+"Queen’s University|Smith Engineering - Common First Year Programs"
 ],
 "offerCounts": {
 "Queen’s University|Arts": 3,
+"Queen’s University|Mathematics and Statistics (Mathematics)": 3,
 "Queen’s University|Direct Entry Mechatronics and Robotics Engineering": 2,
 "Queen’s University|Economics": 2,
+"Queen’s University|Smith Engineering - Common First Year Programs": 2,
+"Queen’s University|Direct Entry Computer Engineering": 2,
 "University of Guelph|Environmental Sciences": 1,
 "University of Waterloo|Life Sciences": 1,
 "York University|York University - Biochemistry (BSc": 1,
@@ -1047,17 +1050,17 @@
 "Toronto Metropolitan University|Biology": 1,
 "University of Waterloo|General Engineering": 1,
 "Queen’s University|Biological and Cognitive Sciences (Biology/Psychology)": 1,
-"Queen’s University|Mathematics and Statistics (Mathematics)": 1,
 "Queen’s University|Life Sciences and Biochemistry": 1,
 "Queen’s University|Mechatronics and Robotics Engineering": 1,
 "Queen’s University|Direct Entry Chemical Engineering": 1,
-"Queen’s University|Smith Engineering - Common First Year Programs": 1,
 "University of Guelph|Arts - Geography": 1,
 "Queen’s University|Arts (Geography)": 1,
 "Carleton University|Public Affairs and Policy Management": 1,
 "McMaster University|Humanities": 1,
 "Queen’s University|Computing": 1,
-"Queen’s University|Direct Entry Computer Engineering": 1
+"Carleton University|Engineering: Electrical": 1,
+"University of Guelph|Electrical Engineering": 1,
+"Trent University|Psychology & Forensics": 1
 }
 }
 ]
