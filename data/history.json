@@ -1010,17 +1010,20 @@
 },
 {
 "date": "2026-12-16",
-"new": 28,
+"new": 41,
 "edited": 5,
-"total": 14482,
+"total": 14495,
 "programs": [
+"Queen’s University|Arts",
+"Queen’s University|Direct Entry Mechatronics and Robotics Engineering",
+"Queen’s University|Economics",
 "University of Guelph|Environmental Sciences",
-"University of Waterloo|Life Sciences",
-"York University|York University - Biochemistry (BSc",
-"University of Waterloo|Life Scienceand regular)",
-"McMaster University|Life Sciences"
+"University of Waterloo|Life Sciences"
 ],
 "offerCounts": {
+"Queen’s University|Arts": 3,
+"Queen’s University|Direct Entry Mechatronics and Robotics Engineering": 2,
+"Queen’s University|Economics": 2,
 "University of Guelph|Environmental Sciences": 1,
 "University of Waterloo|Life Sciences": 1,
 "York University|York University - Biochemistry (BSc": 1,
@@ -1032,7 +1035,6 @@
 "Queen’s University|Electrical engineering": 1,
 "University of Waterloo|University of Waterloo - Recreation and Leisure Studiesand Regular) (Sport and Recreation Managemental))": 1,
 "Queen’s University|Queens Electrical Engineering": 1,
-"Queen’s University|Direct Entry Mechatronics and Robotics Engineering": 1,
 "University of Guelph|Biological and Medical Physics": 1,
 "Western University|Health Science": 1,
 "Western University|Medical Sciences": 1,
@@ -1042,13 +1044,20 @@
 "University of Waterloo|Software Engineering": 1,
 "Brock University|Concurrent BSc (Honours) BEd Interm­ediate/​Senior": 1,
 "York University|Psychology": 1,
-"Queen’s University|Economics": 1,
 "Toronto Metropolitan University|Biology": 1,
 "University of Waterloo|General Engineering": 1,
 "Queen’s University|Biological and Cognitive Sciences (Biology/Psychology)": 1,
 "Queen’s University|Mathematics and Statistics (Mathematics)": 1,
-"Queen’s University|Arts": 1,
-"Queen’s University|Life Sciences and Biochemistry": 1
+"Queen’s University|Life Sciences and Biochemistry": 1,
+"Queen’s University|Mechatronics and Robotics Engineering": 1,
+"Queen’s University|Direct Entry Chemical Engineering": 1,
+"Queen’s University|Smith Engineering - Common First Year Programs": 1,
+"University of Guelph|Arts - Geography": 1,
+"Queen’s University|Arts (Geography)": 1,
+"Carleton University|Public Affairs and Policy Management": 1,
+"McMaster University|Humanities": 1,
+"Queen’s University|Computing": 1,
+"Queen’s University|Direct Entry Computer Engineering": 1
 }
 }
 ]
