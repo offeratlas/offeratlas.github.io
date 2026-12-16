@@ -1010,9 +1010,9 @@
 },
 {
 "date": "2026-12-16",
-"new": 5,
+"new": 13,
 "edited": 0,
-"total": 14459,
+"total": 14467,
 "programs": [
 "University of Guelph|Environmental Sciences",
 "University of Waterloo|Life Sciences",
@@ -1025,7 +1025,15 @@
 "University of Waterloo|Life Sciences": 1,
 "York University|York University - Biochemistry (BSc": 1,
 "University of Waterloo|Life Scienceand regular)": 1,
-"McMaster University|Life Sciences": 1
+"McMaster University|Life Sciences": 1,
+"York University|Queens Electrical Engineering": 1,
+"University of Waterloo|University of Waterloo - Biomedical Engineeringonly)": 1,
+"Queen’s University|Direct Entry Electrical Engineering": 1,
+"Queen’s University|Electrical engineering": 1,
+"University of Waterloo|University of Waterloo - Recreation and Leisure Studiesand Regular) (Sport and Recreation Managemental))": 1,
+"Queen’s University|Queens Electrical Engineering": 1,
+"Queen’s University|Direct Entry Mechatronics and Robotics Engineering": 1,
+"University of Guelph|Biological and Medical Physics": 1
 }
 }
 ]
