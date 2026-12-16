@@ -966,20 +966,21 @@
 },
 {
 "date": "2026-12-15",
-"new": 26,
+"new": 28,
 "edited": 58,
-"total": 14447,
+"total": 14449,
 "programs": [
 "York University|Engineering",
 "Western University|HURON Management & Organizational Studies",
 "Toronto Metropolitan University|Biomedical Sciences",
-"Western University|Engineering",
-"University of Guelph|Management Economics & Finance"
+"University of British Columbia · Vancouver / unstated|Science",
+"Western University|Engineering"
 ],
 "offerCounts": {
 "York University|Engineering": 2,
 "Western University|HURON Management & Organizational Studies": 2,
 "Toronto Metropolitan University|Biomedical Sciences": 2,
+"University of British Columbia · Vancouver / unstated|Science": 2,
 "Western University|Engineering": 1,
 "University of Guelph|Management Economics & Finance": 1,
 "Wilfrid Laurier University|Bachelor of Arts (BA) - Sociology": 1,
@@ -998,8 +999,8 @@
 "Carleton University|Engineering: Civil": 1,
 "Huron University · Western|Management & Organizational Studies": 1,
 "York University|Engineering (BEng": 1,
-"University of British Columbia · Vancouver / unstated|Science": 1,
-"York University|Actuarial Science": 1
+"York University|Actuarial Science": 1,
+"York University|Politic science": 1
 }
 }
 ]
