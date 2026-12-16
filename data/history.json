@@ -1010,20 +1010,22 @@
 },
 {
 "date": "2026-12-16",
-"new": 4,
+"new": 5,
 "edited": 0,
-"total": 14458,
+"total": 14459,
 "programs": [
 "University of Guelph|Environmental Sciences",
 "University of Waterloo|Life Sciences",
 "York University|York University - Biochemistry (BSc",
-"University of Waterloo|Life Scienceand regular)"
+"University of Waterloo|Life Scienceand regular)",
+"McMaster University|Life Sciences"
 ],
 "offerCounts": {
 "University of Guelph|Environmental Sciences": 1,
 "University of Waterloo|Life Sciences": 1,
 "York University|York University - Biochemistry (BSc": 1,
-"University of Waterloo|Life Scienceand regular)": 1
+"University of Waterloo|Life Scienceand regular)": 1,
+"McMaster University|Life Sciences": 1
 }
 }
 ]
