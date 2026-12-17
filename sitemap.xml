@@ -5,8 +5,8 @@
 <url><loc>https://offeratlas.github.io/schools/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/guides/</loc><lastmod>2026-11-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/changelog/</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://offeratlas.github.io/schools/brock-university/</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://offeratlas.github.io/schools/carleton-university/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://offeratlas.github.io/schools/brock-university/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://offeratlas.github.io/schools/carleton-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/dalhousie-university/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/huron-university-western/</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/king-s-university-college-western/</loc><lastmod>2026-03-16</lastmod></url>
@@ -16,7 +16,7 @@
 <url><loc>https://offeratlas.github.io/schools/mcmaster-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/nipissing-university/</loc><lastmod>2026-05-27</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/ontario-tech-university/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://offeratlas.github.io/schools/queen-s-university/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://offeratlas.github.io/schools/queen-s-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/simon-fraser-university/</loc><lastmod>2026-06-10</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/toronto-metropolitan-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/schools/trent-university/</loc><lastmod>2026-11-23</lastmod></url>
@@ -46,7 +46,7 @@
 <url><loc>https://offeratlas.github.io/programs/concurrent-ba-honours-bed-intermediate-senior-brock-university/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/concurrent-bsc-honours-bed-intermediate-senior-brock-university/</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/medical-sciences-brock-university/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://offeratlas.github.io/programs/nursing-brock-university/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/nursing-brock-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/sport-management-brock-university/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/women-s-and-gender-studies-brock-university/</loc><lastmod>2026-10-29</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/accounting-carleton-university/</loc><lastmod>2026-12-08</lastmod></url>
@@ -61,7 +61,7 @@
 <url><loc>https://offeratlas.github.io/programs/computer-systems-engineering-carleton-university/</loc><lastmod>2026-11-20</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/criminology-and-criminal-justice-carleton-university/</loc><lastmod>2026-05-02</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/electrical-engineering-carleton-university/</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://offeratlas.github.io/programs/engineering-physics-carleton-university/</loc><lastmod>2026-11-13</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/engineering-physics-carleton-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/global-and-international-studies-carleton-university/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/health-sciences-carleton-university/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/law-carleton-university/</loc><lastmod>2026-11-02</lastmod></url>
@@ -143,7 +143,7 @@
 <url><loc>https://offeratlas.github.io/programs/kinesiology-queen-s-university/</loc><lastmod>2026-12-16</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/life-sciences-queen-s-university/</loc><lastmod>2024-04-22</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/life-sciences-and-biochemistry-queen-s-university/</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://offeratlas.github.io/programs/mechatronics-and-robotics-engineering-queen-s-university/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/mechatronics-and-robotics-engineering-queen-s-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/mining-engineering-queen-s-university/</loc><lastmod>2026-05-14</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/nursing-queen-s-university/</loc><lastmod>2026-06-10</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/political-studies-queen-s-university/</loc><lastmod>2026-05-21</lastmod></url>
@@ -421,7 +421,7 @@
 <url><loc>https://offeratlas.github.io/programs/biomedical-science-york-university/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/business-administration-york-university/</loc><lastmod>2026-06-10</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/cities-regions-planning-york-university/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://offeratlas.github.io/programs/commerce-york-university/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://offeratlas.github.io/programs/commerce-york-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/computer-science-york-university/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/criminology-york-university/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://offeratlas.github.io/programs/engineering-york-university/</loc><lastmod>2026-12-15</lastmod></url>
