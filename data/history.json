@@ -1065,17 +1065,18 @@
 },
 {
 "date": "2026-12-17",
-"new": 18,
+"new": 22,
 "edited": 14,
-"total": 14547,
+"total": 14551,
 "programs": [
+"McMaster University|Life Sciences Gateway",
 "Huron University · Western|Western University - Huron University College - HR: Management & Organizational Studies",
 "Queen’s University|Kinesiology",
 "Western University|Computer Science",
-"Western University|Science",
-"McMaster University|Nuclear Engineering"
+"Western University|Science"
 ],
 "offerCounts": {
+"McMaster University|Life Sciences Gateway": 2,
 "Huron University · Western|Western University - Huron University College - HR: Management & Organizational Studies": 1,
 "Queen’s University|Kinesiology": 1,
 "Western University|Computer Science": 1,
@@ -1083,7 +1084,6 @@
 "McMaster University|Nuclear Engineering": 1,
 "Western University|Foods & Nutrition (Nutrition & Dietetics)": 1,
 "York University|Computer Science": 1,
-"McMaster University|Life Sciences Gateway": 1,
 "University of Ottawa|Biomedical Sciences": 1,
 "Toronto Metropolitan University|Biomedical Sciences": 1,
 "York University|Bachelor of Commerce Commerce (Finance)": 1,
@@ -1093,7 +1093,10 @@
 "Carleton University|Engineering: Physics": 1,
 "University of Ottawa|Honours Bachelor of Commerce Finance option": 1,
 "Queen’s University|Queen's University - Arts (Political Studies)": 1,
-"Queen’s University|BA in Psychology": 1
+"Queen’s University|BA in Psychology": 1,
+"York University|Schulich BBA": 1,
+"University of British Columbia · Vancouver / unstated|Sauder BCom": 1,
+"Queen’s University|Life Sciences and Biochemistry": 1
 }
 }
 ]
