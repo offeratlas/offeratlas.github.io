@@ -1,11 +1,21 @@
 {
- "checked": "2026-12-16",
- "reports": 14090,
+ "checked": "2026-12-17",
+ "reports": 14098,
  "namesTidied": 2397,
- "distinctNames": 3358,
+ "distinctNames": 3361,
  "needsAttention": 127,
- "newThisWeekNeedingAttention": 0,
+ "newThisWeekNeedingAttention": 1,
  "examples": [
+  {
+   "university": "Western University",
+   "raw": "MN: Science",
+   "shown": "MN: Science",
+   "reports": 4,
+   "recent": true,
+   "problems": [
+    "unknown short form \"MN\""
+   ]
+  },
   {
    "university": "Wilfrid Laurier University",
    "raw": "Business Administration (BBA) and Computer Science (BCS) at University of Waterloo Double Degree, Waterloo Campus",
@@ -14,16 +24,6 @@
    "recent": false,
    "problems": [
     "very long"
-   ]
-  },
-  {
-   "university": "Western University",
-   "raw": "MN: Science",
-   "shown": "MN: Science",
-   "reports": 2,
-   "recent": false,
-   "problems": [
-    "unknown short form \"MN\""
    ]
   },
   {
@@ -809,6 +809,6 @@
    ]
   }
  ],
- "hiddenNotOfficial": 419,
- "hiddenThisYear": 101
+ "hiddenNotOfficial": 421,
+ "hiddenThisYear": 103
 }
