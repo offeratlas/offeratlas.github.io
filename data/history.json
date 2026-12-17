@@ -1010,9 +1010,9 @@
 },
 {
 "date": "2026-12-16",
-"new": 65,
+"new": 67,
 "edited": 25,
-"total": 14519,
+"total": 14521,
 "programs": [
 "Queen’s University|Arts",
 "Queen’s University|Mathematics and Statistics (Mathematics)",
@@ -1031,6 +1031,7 @@
 "Western University|Medical Sciences": 2,
 "Queen’s University|Direct Entry Chemical Engineering": 2,
 "Western University|MN: Science": 2,
+"Queen’s University|Mechatronics and Robotics Engineering": 2,
 "University of Guelph|Environmental Sciences": 1,
 "University of Waterloo|Life Sciences": 1,
 "York University|York University - Biochemistry (BSc": 1,
@@ -1053,7 +1054,6 @@
 "University of Waterloo|General Engineering": 1,
 "Queen’s University|Biological and Cognitive Sciences (Biology/Psychology)": 1,
 "Queen’s University|Life Sciences and Biochemistry": 1,
-"Queen’s University|Mechatronics and Robotics Engineering": 1,
 "University of Guelph|Arts - Geography": 1,
 "Queen’s University|Arts (Geography)": 1,
 "Carleton University|Public Affairs and Policy Management": 1,
