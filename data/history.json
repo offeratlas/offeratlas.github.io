@@ -1065,9 +1065,9 @@
 },
 {
 "date": "2026-12-17",
-"new": 16,
+"new": 17,
 "edited": 14,
-"total": 14545,
+"total": 14546,
 "programs": [
 "Huron University · Western|Western University - Huron University College - HR: Management & Organizational Studies",
 "Queen’s University|Kinesiology",
@@ -1091,7 +1091,8 @@
 "Queen’s University|Direct Entry Mechatronics and Robotics Engineering": 1,
 "Brock University|Nursing": 1,
 "Carleton University|Engineering: Physics": 1,
-"University of Ottawa|Honours Bachelor of Commerce Finance option": 1
+"University of Ottawa|Honours Bachelor of Commerce Finance option": 1,
+"Queen’s University|Queen's University - Arts (Political Studies)": 1
 }
 }
 ]
