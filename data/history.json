@@ -1010,9 +1010,9 @@
 },
 {
 "date": "2026-12-16",
-"new": 67,
+"new": 72,
 "edited": 25,
-"total": 14521,
+"total": 14526,
 "programs": [
 "Queen’s University|Arts",
 "Queen’s University|Mathematics and Statistics (Mathematics)",
@@ -1021,7 +1021,7 @@
 "Queen’s University|Smith Engineering - Common First Year Programs"
 ],
 "offerCounts": {
-"Queen’s University|Arts": 4,
+"Queen’s University|Arts": 5,
 "Queen’s University|Mathematics and Statistics (Mathematics)": 3,
 "Queen’s University|Direct Entry Mechatronics and Robotics Engineering": 2,
 "Queen’s University|Economics": 2,
