@@ -1065,16 +1065,26 @@
 },
 {
 "date": "2026-12-17",
-"new": 2,
+"new": 9,
 "edited": 0,
-"total": 14531,
+"total": 14538,
 "programs": [
 "Huron University · Western|Western University - Huron University College - HR: Management & Organizational Studies",
-"Queen’s University|Kinesiology"
+"Queen’s University|Kinesiology",
+"Western University|Computer Science",
+"Western University|Science",
+"McMaster University|Nuclear Engineering"
 ],
 "offerCounts": {
 "Huron University · Western|Western University - Huron University College - HR: Management & Organizational Studies": 1,
-"Queen’s University|Kinesiology": 1
+"Queen’s University|Kinesiology": 1,
+"Western University|Computer Science": 1,
+"Western University|Science": 1,
+"McMaster University|Nuclear Engineering": 1,
+"Western University|Foods & Nutrition (Nutrition & Dietetics)": 1,
+"York University|Computer Science": 1,
+"McMaster University|Life Sciences Gateway": 1,
+"University of Ottawa|Biomedical Sciences": 1
 }
 }
 ]
