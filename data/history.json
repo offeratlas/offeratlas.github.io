@@ -1105,5 +1105,25 @@
 "University of Windsor|Chemistry": 1,
 "York University|bba": 1
 }
+},
+{
+"date": "2026-12-18",
+"new": 5,
+"edited": 0,
+"total": 14565,
+"programs": [
+"York University|Schulich BBA",
+"Western University|Computer Science",
+"University of Ottawa|Electrical Engineering and Computing Technology",
+"McMaster University|Mathematics and Statistics Gate Way",
+"Western University|Management & Organizational Studies"
+],
+"offerCounts": {
+"York University|Schulich BBA": 1,
+"Western University|Computer Science": 1,
+"University of Ottawa|Electrical Engineering and Computing Technology": 1,
+"McMaster University|Mathematics and Statistics Gate Way": 1,
+"Western University|Management & Organizational Studies": 1
+}
 }
 ]
