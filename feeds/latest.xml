@@ -3,7 +3,15 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-17T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-18T12:00:00Z</updated>
+<entry><title>Offer · 95.17% · Business Administration (York University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_101cfb16deacff0098bd0b4b980456f3</id><updated>2026-12-18T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_York__business_administration&amp;r=R_101cfb16deacff0098bd0b4b980456f3"/>
+<summary>Offer for Business Administration at York University, Fall 2027. Reported average 95.17%. Decision Dec 17, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 97.3% · Accounting and Finance (Toronto Metropolitan University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_90a6fefa40ac84c0f2818d9e9345c62b</id><updated>2026-12-18T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_TMU__accounting_and_finance&amp;r=R_90a6fefa40ac84c0f2818d9e9345c62b"/>
+<summary>Offer for Accounting and Finance at Toronto Metropolitan University, Fall 2027. Reported average 97.3%. Decision Dec 18, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 96% · Computer Science (Western University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_45ff99c8b815b16d5f8197285020ef11</id><updated>2026-12-17T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Western__computer_science&amp;r=R_45ff99c8b815b16d5f8197285020ef11"/>
@@ -236,12 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_ab88facb32ce5d6b0e9895f72fb5c124</id><updated>2026-12-16T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Queens__mechatronics_and_robotics_engineering&amp;r=R_ab88facb32ce5d6b0e9895f72fb5c124"/>
 <summary>Offer for Mechatronics and Robotics Engineering at Queen’s University, Fall 2027. Reported average 99.4%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 97.33% · Electrical Engineering (Carleton University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_c4e03e30b26f77c2d0adca034cacc06e</id><updated>2026-12-16T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Carleton__electrical_engineering&amp;r=R_c4e03e30b26f77c2d0adca034cacc06e"/>
-<summary>Offer for Electrical Engineering at Carleton University, Fall 2027. Reported average 97.33%. Decision Oct 27, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 97.33% · Electrical Engineering (University of Guelph) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_40c0e989d4f0bc4adf8c80050f688d90</id><updated>2026-12-16T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Guelph__electrical_engineering&amp;r=R_40c0e989d4f0bc4adf8c80050f688d90"/>
-<summary>Offer for Electrical Engineering at University of Guelph, Fall 2027. Reported average 97.33%. Decision Nov 16, 2026. Self-reported and unverified.</summary></entry>
 </feed>
