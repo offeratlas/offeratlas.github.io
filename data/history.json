@@ -1065,9 +1065,9 @@
 },
 {
 "date": "2026-12-17",
-"new": 30,
+"new": 31,
 "edited": 14,
-"total": 14559,
+"total": 14560,
 "programs": [
 "McMaster University|Life Sciences Gateway",
 "York University|Schulich BBA",
@@ -1102,7 +1102,8 @@
 "University of Ottawa|Commerce (Accounting)": 1,
 "Queen’s University|Direct Entry Computer Engineering": 1,
 "University of Ottawa|Chimie": 1,
-"University of Windsor|Chemistry": 1
+"University of Windsor|Chemistry": 1,
+"York University|bba": 1
 }
 }
 ]
