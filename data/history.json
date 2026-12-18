@@ -1108,9 +1108,9 @@
 },
 {
 "date": "2026-12-18",
-"new": 12,
+"new": 13,
 "edited": 11,
-"total": 14572,
+"total": 14573,
 "programs": [
 "York University|Schulich BBA",
 "Western University|Computer Science",
@@ -1119,7 +1119,7 @@
 "Western University|Management & Organizational Studies"
 ],
 "offerCounts": {
-"York University|Schulich BBA": 3,
+"York University|Schulich BBA": 4,
 "Western University|Computer Science": 1,
 "University of Ottawa|Electrical Engineering and Computing Technology": 1,
 "McMaster University|Mathematics and Statistics Gate Way": 1,
