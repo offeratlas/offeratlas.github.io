@@ -1136,20 +1136,24 @@
 },
 {
 "date": "2026-12-19",
-"new": 4,
+"new": 7,
 "edited": 4,
-"total": 14580,
+"total": 14583,
 "programs": [
 "University of Waterloo|University of Waterloo - Physical Sciences",
 "Queen’s University|Queen's University - Smith Engineering - Direct Entry Chemical Engineering (with Internship Option)",
 "University of Guelph|Computer Engineering",
-"University of Guelph|Computer Science"
+"University of Guelph|Computer Science",
+"Wilfrid Laurier University|Wilfrid Laurier University - Health Studies (BA) and Master's at Brighton Sussex Medical, Brantford Campus"
 ],
 "offerCounts": {
 "University of Waterloo|University of Waterloo - Physical Sciences": 1,
 "Queen’s University|Queen's University - Smith Engineering - Direct Entry Chemical Engineering (with Internship Option)": 1,
 "University of Guelph|Computer Engineering": 1,
-"University of Guelph|Computer Science": 1
+"University of Guelph|Computer Science": 1,
+"Wilfrid Laurier University|Wilfrid Laurier University - Health Studies (BA) and Master's at Brighton Sussex Medical, Brantford Campus": 1,
+"Queen’s University|Smith Engineering - Direct Entry Computer Engineering": 1,
+"York University|University of Guelph - Computer Engineeringadmission only)": 1
 }
 }
 ]
