@@ -1108,9 +1108,9 @@
 },
 {
 "date": "2026-12-18",
-"new": 14,
+"new": 16,
 "edited": 11,
-"total": 14574,
+"total": 14576,
 "programs": [
 "York University|Schulich BBA",
 "Western University|Computer Science",
@@ -1129,7 +1129,9 @@
 "Toronto Metropolitan University|Accounting and Finance (Co-op available)": 1,
 "University of Victoria|BSc Biology": 1,
 "Queen’s University|Direct Entry Mechanical Engineering": 1,
-"University of Guelph|Arts, Psychology Coop": 1
+"University of Guelph|Arts, Psychology Coop": 1,
+"University of Waterloo|Honours Science (Regular)": 1,
+"York University|Chemistry": 1
 }
 }
 ]
