@@ -1136,16 +1136,20 @@
 },
 {
 "date": "2026-12-19",
-"new": 2,
+"new": 4,
 "edited": 0,
-"total": 14578,
+"total": 14580,
 "programs": [
 "University of Waterloo|University of Waterloo - Physical Sciences",
-"Queen’s University|Queen's University - Smith Engineering - Direct Entry Chemical Engineering (with Internship Option)"
+"Queen’s University|Queen's University - Smith Engineering - Direct Entry Chemical Engineering (with Internship Option)",
+"University of Guelph|Computer Engineering",
+"University of Guelph|Computer Science"
 ],
 "offerCounts": {
 "University of Waterloo|University of Waterloo - Physical Sciences": 1,
-"Queen’s University|Queen's University - Smith Engineering - Direct Entry Chemical Engineering (with Internship Option)": 1
+"Queen’s University|Queen's University - Smith Engineering - Direct Entry Chemical Engineering (with Internship Option)": 1,
+"University of Guelph|Computer Engineering": 1,
+"University of Guelph|Computer Science": 1
 }
 }
 ]

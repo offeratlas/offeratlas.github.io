@@ -3,7 +3,15 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-18T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-19T12:00:00Z</updated>
+<entry><title>Offer · 94.2% · Computer Engineering (University of Guelph) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_0f34fc802838162ea8168106339d07e3</id><updated>2026-12-19T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Guelph__computer_engineering&amp;r=R_0f34fc802838162ea8168106339d07e3"/>
+<summary>Offer for Computer Engineering at University of Guelph, Fall 2027. Reported average 94.2%. Decision Dec 14, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 91% · Computer Science (University of Guelph) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_61e841a6890b9c40404a2146df394eb5</id><updated>2026-12-19T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Guelph__computer_science&amp;r=R_61e841a6890b9c40404a2146df394eb5"/>
+<summary>Offer for Computer Science at University of Guelph, Fall 2027. Reported average 91%. Decision Nov 16, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 95.17% · Business Administration (York University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_101cfb16deacff0098bd0b4b980456f3</id><updated>2026-12-18T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_York__business_administration&amp;r=R_101cfb16deacff0098bd0b4b980456f3"/>
@@ -236,12 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_056621e3bae352c4fce3865d8c61bd6b</id><updated>2026-12-16T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_TMU__biology&amp;r=R_056621e3bae352c4fce3865d8c61bd6b"/>
 <summary>Offer for Biology at Toronto Metropolitan University, Fall 2027. Reported average 84.8%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 95.75% · Arts (Queen’s University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_c4540763298f799271af91253d4d64ec</id><updated>2026-12-16T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Queens__arts&amp;r=R_c4540763298f799271af91253d4d64ec"/>
-<summary>Offer for Arts at Queen’s University, Fall 2027. Reported average 95.75%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 97.67% · Life Sciences and Biochemistry (Queen’s University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_4ff75f64e4fac307cc4d6903594d13b1</id><updated>2026-12-16T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Queens__life_sciences_and_biochemistry&amp;r=R_4ff75f64e4fac307cc4d6903594d13b1"/>
-<summary>Offer for Life Sciences and Biochemistry at Queen’s University, Fall 2027. Reported average 97.67%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
 </feed>
