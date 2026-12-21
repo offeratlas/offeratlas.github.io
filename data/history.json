@@ -1163,9 +1163,9 @@
 },
 {
 "date": "2026-12-20",
-"new": 6,
+"new": 7,
 "edited": 0,
-"total": 14594,
+"total": 14595,
 "programs": [
 "University of Guelph|Bachelor of Arts and Sciences",
 "University of Guelph|Bachelor of Arts, Theatre Studies",
@@ -1179,7 +1179,8 @@
 "Queen’s University|Queen's University - Smith Engineering - Common First Year (with Internship Option)": 1,
 "University of Guelph|Bachelor of Fine Arts, Musical Theatre": 1,
 "University of Waterloo|Honours Arts, Theatre and Performance": 1,
-"York University|York University - Engineering (BEng": 1
+"York University|York University - Engineering (BEng": 1,
+"Queen’s University|Concurrent Education/Arts": 1
 }
 }
 ]
