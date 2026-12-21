@@ -1160,5 +1160,26 @@
 "University of Guelph|Environmental Sciences": 1,
 "Ontario Tech University|Mechatronics Engineering": 1
 }
+},
+{
+"date": "2026-12-20",
+"new": 6,
+"edited": 0,
+"total": 14594,
+"programs": [
+"University of Guelph|Bachelor of Arts and Sciences",
+"University of Guelph|Bachelor of Arts, Theatre Studies",
+"Queen’s University|Queen's University - Smith Engineering - Common First Year (with Internship Option)",
+"University of Guelph|Bachelor of Fine Arts, Musical Theatre",
+"University of Waterloo|Honours Arts, Theatre and Performance"
+],
+"offerCounts": {
+"University of Guelph|Bachelor of Arts and Sciences": 1,
+"University of Guelph|Bachelor of Arts, Theatre Studies": 1,
+"Queen’s University|Queen's University - Smith Engineering - Common First Year (with Internship Option)": 1,
+"University of Guelph|Bachelor of Fine Arts, Musical Theatre": 1,
+"University of Waterloo|Honours Arts, Theatre and Performance": 1,
+"York University|York University - Engineering (BEng": 1
+}
 }
 ]
