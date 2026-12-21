@@ -1186,10 +1186,16 @@
 },
 {
 "date": "2026-12-21",
-"new": 0,
+"new": 2,
 "edited": 9,
-"total": 14596,
-"programs": [],
-"offerCounts": {}
+"total": 14598,
+"programs": [
+"University of Ottawa|Health Sciences",
+"Western University|Medical Sciences"
+],
+"offerCounts": {
+"University of Ottawa|Health Sciences": 1,
+"Western University|Medical Sciences": 1
+}
 }
 ]
