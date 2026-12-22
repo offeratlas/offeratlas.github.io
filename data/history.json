@@ -1210,14 +1210,16 @@
 },
 {
 "date": "2026-12-22",
-"new": 1,
+"new": 2,
 "edited": 6,
-"total": 14607,
+"total": 14608,
 "programs": [
-"Wilfrid Laurier University|Business Administration and Computer Science"
+"Wilfrid Laurier University|Business Administration and Computer Science",
+"Wilfrid Laurier University|Business Administration (BBA) + Computer Science (BSc), Waterloo campus, Laurier-only"
 ],
 "offerCounts": {
-"Wilfrid Laurier University|Business Administration and Computer Science": 1
+"Wilfrid Laurier University|Business Administration and Computer Science": 1,
+"Wilfrid Laurier University|Business Administration (BBA) + Computer Science (BSc), Waterloo campus, Laurier-only": 1
 }
 }
 ]
