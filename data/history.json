@@ -1186,24 +1186,26 @@
 },
 {
 "date": "2026-12-21",
-"new": 7,
+"new": 10,
 "edited": 9,
-"total": 14603,
+"total": 14606,
 "programs": [
+"Western University|Science",
 "University of Ottawa|Health Sciences",
 "Western University|Medical Sciences",
 "Nipissing University|Nursing",
-"Nipissing University|Bachelor of Business Administration",
-"Western University|Science"
+"Nipissing University|Bachelor of Business Administration"
 ],
 "offerCounts": {
+"Western University|Science": 2,
 "University of Ottawa|Health Sciences": 1,
 "Western University|Medical Sciences": 1,
 "Nipissing University|Nursing": 1,
 "Nipissing University|Bachelor of Business Administration": 1,
-"Western University|Science": 1,
 "University of Waterloo|Life Sciences (Biochemistry)": 1,
-"University of Ottawa|Biotechnology": 1
+"University of Ottawa|Biotechnology": 1,
+"McMaster University|Life Sciences Gateway": 1,
+"Queen’s University|Biology and Cognitive Sciences": 1
 }
 }
 ]
