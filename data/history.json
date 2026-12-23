@@ -1210,18 +1210,20 @@
 },
 {
 "date": "2026-12-22",
-"new": 3,
+"new": 4,
 "edited": 6,
-"total": 14609,
+"total": 14610,
 "programs": [
 "Wilfrid Laurier University|Business Administration and Computer Science",
 "Wilfrid Laurier University|Business Administration (BBA) + Computer Science (BSc), Waterloo campus, Laurier-only",
-"Trent University|Biochemistry & Molecular Biology"
+"Trent University|Biochemistry & Molecular Biology",
+"University of Ottawa|Biomedical Science"
 ],
 "offerCounts": {
 "Wilfrid Laurier University|Business Administration and Computer Science": 1,
 "Wilfrid Laurier University|Business Administration (BBA) + Computer Science (BSc), Waterloo campus, Laurier-only": 1,
-"Trent University|Biochemistry & Molecular Biology": 1
+"Trent University|Biochemistry & Molecular Biology": 1,
+"University of Ottawa|Biomedical Science": 1
 }
 }
 ]
