@@ -3,7 +3,15 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-23T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-24T12:00:00Z</updated>
+<entry><title>Offer · 93.67% · Biomedical Sciences (University of Waterloo) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_60ac6bedfb24aa34d41f71cfe0c51e06</id><updated>2026-12-24T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__biomedical_sciences&amp;r=R_60ac6bedfb24aa34d41f71cfe0c51e06"/>
+<summary>Offer for Biomedical Sciences at University of Waterloo, Fall 2027. Reported average 93.67%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 93.67% · Health Sciences (Wilfrid Laurier University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_fffd46e05ebf87893b0c2f714a765b67</id><updated>2026-12-24T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Laurier__health_sciences&amp;r=R_fffd46e05ebf87893b0c2f714a765b67"/>
+<summary>Offer for Health Sciences at Wilfrid Laurier University, Fall 2027. Reported average 93.67%. Decision Nov 11, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 92.67% · Chemistry (Toronto Metropolitan University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_3b0e1965fef4ac84be313372552ff992</id><updated>2026-12-23T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_TMU__chemistry&amp;r=R_3b0e1965fef4ac84be313372552ff992"/>
@@ -236,12 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_886dd3544bf4e45496fbdd28aade4cb6</id><updated>2026-12-17T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_York__business_administration&amp;r=R_886dd3544bf4e45496fbdd28aade4cb6"/>
 <summary>Offer for Business Administration at York University, Fall 2027. Reported average 95.5%. Decision Dec 17, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 96% · Bachelor of Commerce (University of British Columbia · Vancouver / unstated) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_c771893d3f3304f206fd94b18d0d1056</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_UBC__bachelor_of_commerce&amp;r=R_c771893d3f3304f206fd94b18d0d1056"/>
-<summary>Offer for Bachelor of Commerce at University of British Columbia · Vancouver / unstated, Fall 2027. Reported average 96%. Decision Dec 17, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 99.33% · Life Sciences Gateway (McMaster University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_df32eee7b4a23315a75aa39d99ede876</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__life_sciences_gateway&amp;r=R_df32eee7b4a23315a75aa39d99ede876"/>
-<summary>Offer for Life Sciences Gateway at McMaster University, Fall 2027. Reported average 99.33%. Decision Dec 2, 2026. Self-reported and unverified.</summary></entry>
 </feed>

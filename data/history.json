@@ -1249,10 +1249,16 @@
 },
 {
 "date": "2026-12-24",
-"new": 0,
+"new": 2,
 "edited": 5,
-"total": 14616,
-"programs": [],
-"offerCounts": {}
+"total": 14618,
+"programs": [
+"University of Waterloo|Biomedical Sciences",
+"Wilfrid Laurier University|Health Sciences"
+],
+"offerCounts": {
+"University of Waterloo|Biomedical Sciences": 1,
+"Wilfrid Laurier University|Health Sciences": 1
+}
 }
 ]
