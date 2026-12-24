@@ -3,7 +3,19 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-22T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-23T12:00:00Z</updated>
+<entry><title>Offer · 92.67% · Chemistry (Toronto Metropolitan University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_3b0e1965fef4ac84be313372552ff992</id><updated>2026-12-23T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_TMU__chemistry&amp;r=R_3b0e1965fef4ac84be313372552ff992"/>
+<summary>Offer for Chemistry at Toronto Metropolitan University, Fall 2027. Reported average 92.67%. Decision Nov 12, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 92% · Biomedical Science (York University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_568ff81ec53db9e7835bfcf0677bccd7</id><updated>2026-12-23T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_York__biomedical_science&amp;r=R_568ff81ec53db9e7835bfcf0677bccd7"/>
+<summary>Offer for Biomedical Science at York University, Fall 2027. Reported average 92%. Decision Dec 7, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 92% · Life Sciences (University of Waterloo) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_c08b7c267cb9f88ed894bf2787287e83</id><updated>2026-12-23T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__life_sciences&amp;r=R_c08b7c267cb9f88ed894bf2787287e83"/>
+<summary>Offer for Life Sciences at University of Waterloo, Fall 2027. Reported average 92%. Decision Dec 1, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 92.67% · Business Administration + Computer Science (Wilfrid Laurier University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_09ccf0a80879c7d3803d9cd87dd18a71</id><updated>2026-12-22T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Laurier__business_administration_computer_science&amp;r=R_09ccf0a80879c7d3803d9cd87dd18a71"/>
@@ -232,16 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_6131186791784e70b0a8f181932ce997</id><updated>2026-12-17T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_York__commerce&amp;r=R_6131186791784e70b0a8f181932ce997"/>
 <summary>Offer for Commerce at York University, Fall 2027. Reported average 85%. Decision Dec 15, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 85% · Commerce – Accounting (University of Ottawa) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_2e7d67420ee8e0f7f4548b6f7a5d4d4b</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Ottawa__commerce_in_accounting&amp;r=R_2e7d67420ee8e0f7f4548b6f7a5d4d4b"/>
-<summary>Offer for Commerce – Accounting at University of Ottawa, Fall 2027. Reported average 85%. Decision Dec 17, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 97.67% · Computer Engineering (Queen’s University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_3bbb6abd1b3830be35bc4eca7f1a07e1</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Queens__computer_engineering&amp;r=R_3bbb6abd1b3830be35bc4eca7f1a07e1"/>
-<summary>Offer for Computer Engineering at Queen’s University, Fall 2027. Reported average 97.67%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Waitlisted · 88.5% · Science (Western University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_5a14a5036d1bfa89c76e413f2e961e49</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Western__science&amp;r=R_5a14a5036d1bfa89c76e413f2e961e49"/>
-<summary>Waitlisted for Science at Western University, Fall 2027. Reported average 88.5%. Decision Dec 13, 2026. Self-reported and unverified.</summary></entry>
 </feed>

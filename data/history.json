@@ -1228,10 +1228,18 @@
 },
 {
 "date": "2026-12-23",
-"new": 0,
+"new": 3,
 "edited": 1,
-"total": 14610,
-"programs": [],
-"offerCounts": {}
+"total": 14613,
+"programs": [
+"Toronto Metropolitan University|Chemistry",
+"York University|Biomedical Science",
+"University of Waterloo|Life Sciences (Biochemistry)"
+],
+"offerCounts": {
+"Toronto Metropolitan University|Chemistry": 1,
+"York University|Biomedical Science": 1,
+"University of Waterloo|Life Sciences (Biochemistry)": 1
+}
 }
 ]
