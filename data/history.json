@@ -1228,18 +1228,23 @@
 },
 {
 "date": "2026-12-23",
-"new": 3,
+"new": 6,
 "edited": 1,
-"total": 14613,
+"total": 14616,
 "programs": [
 "Toronto Metropolitan University|Chemistry",
 "York University|Biomedical Science",
-"University of Waterloo|Life Sciences (Biochemistry)"
+"University of Waterloo|Life Sciences (Biochemistry)",
+"Carleton University|Civil engineering(cooperative education)",
+"Queen’s University|Direct Entry Computer Engineering"
 ],
 "offerCounts": {
 "Toronto Metropolitan University|Chemistry": 1,
 "York University|Biomedical Science": 1,
-"University of Waterloo|Life Sciences (Biochemistry)": 1
+"University of Waterloo|Life Sciences (Biochemistry)": 1,
+"Carleton University|Civil engineering(cooperative education)": 1,
+"Queen’s University|Direct Entry Computer Engineering": 1,
+"University of Windsor|General Engineering": 1
 }
 }
 ]
