@@ -3,7 +3,15 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-24T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-25T12:00:00Z</updated>
+<entry><title>Offer · 92.17% · Aerospace Engineering (Toronto Metropolitan University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_99bd47d1ffe723548c274140fd61d4b7</id><updated>2026-12-25T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_TMU__aerospace_engineering&amp;r=R_99bd47d1ffe723548c274140fd61d4b7"/>
+<summary>Offer for Aerospace Engineering at Toronto Metropolitan University, Fall 2027. Reported average 92.17%. Decision Dec 23, 2026. Self-reported and unverified.</summary></entry>
+<entry><title>Offer · 94.00% · Neuroscience (York University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_1fee3b6ed3d5788e1c1aa328181f6f83</id><updated>2026-12-25T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_York__neuroscience&amp;r=R_1fee3b6ed3d5788e1c1aa328181f6f83"/>
+<summary>Offer for Neuroscience at York University, Fall 2027. Reported average 94.00%. Decision Dec 14, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 93.67% · Biomedical Sciences (University of Waterloo) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_60ac6bedfb24aa34d41f71cfe0c51e06</id><updated>2026-12-24T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Waterloo__biomedical_sciences&amp;r=R_60ac6bedfb24aa34d41f71cfe0c51e06"/>
@@ -236,12 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_58c537697bd84ec0571e8c3c6a64ded4</id><updated>2026-12-17T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Queens__political_studies&amp;r=R_58c537697bd84ec0571e8c3c6a64ded4"/>
 <summary>Offer for Political Studies at Queen’s University, Fall 2027. Reported average 95.5%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 92.3% · Psychology (Queen’s University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_7a43b6b8f90f72c14c32639e6341082b</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Queens__psychology&amp;r=R_7a43b6b8f90f72c14c32639e6341082b"/>
-<summary>Offer for Psychology at Queen’s University, Fall 2027. Reported average 92.3%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 95.5% · Business Administration (York University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_886dd3544bf4e45496fbdd28aade4cb6</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_York__business_administration&amp;r=R_886dd3544bf4e45496fbdd28aade4cb6"/>
-<summary>Offer for Business Administration at York University, Fall 2027. Reported average 95.5%. Decision Dec 17, 2026. Self-reported and unverified.</summary></entry>
 </feed>

@@ -1260,5 +1260,19 @@
 "University of Waterloo|Biomedical Sciences": 1,
 "Wilfrid Laurier University|Health Sciences": 1
 }
+},
+{
+"date": "2026-12-25",
+"new": 2,
+"edited": 0,
+"total": 14620,
+"programs": [
+"Toronto Metropolitan University|Aerospace Engineering",
+"York University|Neuroscience (Biology)"
+],
+"offerCounts": {
+"Toronto Metropolitan University|Aerospace Engineering": 1,
+"York University|Neuroscience (Biology)": 1
+}
 }
 ]
