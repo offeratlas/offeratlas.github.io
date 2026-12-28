@@ -1282,5 +1282,17 @@
 "total": 14620,
 "programs": [],
 "offerCounts": {}
+},
+{
+"date": "2026-12-28",
+"new": 1,
+"edited": 0,
+"total": 14621,
+"programs": [
+"McMaster University|Mathematics and Statistics Gateway"
+],
+"offerCounts": {
+"McMaster University|Mathematics and Statistics Gateway": 1
+}
 }
 ]
