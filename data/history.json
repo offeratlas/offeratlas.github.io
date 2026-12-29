@@ -1285,16 +1285,18 @@
 },
 {
 "date": "2026-12-28",
-"new": 2,
+"new": 3,
 "edited": 0,
-"total": 14622,
+"total": 14623,
 "programs": [
 "McMaster University|Mathematics and Statistics Gateway",
-"Toronto Metropolitan University|Undeclared Engineering"
+"Toronto Metropolitan University|Undeclared Engineering",
+"McMaster University|Life Sciences Gateway"
 ],
 "offerCounts": {
 "McMaster University|Mathematics and Statistics Gateway": 1,
-"Toronto Metropolitan University|Undeclared Engineering": 1
+"Toronto Metropolitan University|Undeclared Engineering": 1,
+"McMaster University|Life Sciences Gateway": 1
 }
 }
 ]
