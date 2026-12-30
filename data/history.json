@@ -1298,5 +1298,17 @@
 "Toronto Metropolitan University|Undeclared Engineering": 1,
 "McMaster University|Life Sciences Gateway": 1
 }
+},
+{
+"date": "2026-12-29",
+"new": 1,
+"edited": 0,
+"total": 14624,
+"programs": [
+"Queen’s University|Physical and chemical science pathway"
+],
+"offerCounts": {
+"Queen’s University|Physical and chemical science pathway": 1
+}
 }
 ]
