@@ -1313,16 +1313,22 @@
 },
 {
 "date": "2026-12-30",
-"new": 2,
+"new": 5,
 "edited": 0,
-"total": 14626,
+"total": 14629,
 "programs": [
 "York University|Biomedical Sciences",
-"McMaster University|Kinesiology"
+"McMaster University|Kinesiology",
+"Carleton University|Engineering: Civil",
+"University of Guelph|Civil Engineering",
+"University of Guelph|Mechanical Engineeringadmission only)"
 ],
 "offerCounts": {
 "York University|Biomedical Sciences": 1,
-"McMaster University|Kinesiology": 1
+"McMaster University|Kinesiology": 1,
+"Carleton University|Engineering: Civil": 1,
+"University of Guelph|Civil Engineering": 1,
+"University of Guelph|Mechanical Engineeringadmission only)": 1
 }
 }
 ]
