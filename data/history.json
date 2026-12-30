@@ -1313,14 +1313,16 @@
 },
 {
 "date": "2026-12-30",
-"new": 1,
+"new": 2,
 "edited": 0,
-"total": 14625,
+"total": 14626,
 "programs": [
-"York University|Biomedical Sciences"
+"York University|Biomedical Sciences",
+"McMaster University|Kinesiology"
 ],
 "offerCounts": {
-"York University|Biomedical Sciences": 1
+"York University|Biomedical Sciences": 1,
+"McMaster University|Kinesiology": 1
 }
 }
 ]
