@@ -1310,5 +1310,17 @@
 "offerCounts": {
 "Queen’s University|Physical and chemical science pathway": 1
 }
+},
+{
+"date": "2026-12-30",
+"new": 1,
+"edited": 0,
+"total": 14625,
+"programs": [
+"York University|Biomedical Sciences"
+],
+"offerCounts": {
+"York University|Biomedical Sciences": 1
+}
 }
 ]

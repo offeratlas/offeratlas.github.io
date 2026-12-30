@@ -3,7 +3,11 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-28T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-30T12:00:00Z</updated>
+<entry><title>Offer · 90.5% · Biomedical Science (York University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_37e17206566e9dd3674a0dbc808c4fc9</id><updated>2026-12-30T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_York__biomedical_science&amp;r=R_37e17206566e9dd3674a0dbc808c4fc9"/>
+<summary>Offer for Biomedical Science at York University, Fall 2027. Reported average 90.5%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 93.6% · Mathematics &amp; Statistics Gateway (McMaster University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_88c3468511b83106c1d96e30ccd22630</id><updated>2026-12-28T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__mathematics_and_statistics_gateway&amp;r=R_88c3468511b83106c1d96e30ccd22630"/>
@@ -240,8 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_ce1d256238230e211aac5567d28be5a4</id><updated>2026-12-17T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Queens__mechatronics_and_robotics_engineering&amp;r=R_ce1d256238230e211aac5567d28be5a4"/>
 <summary>Offer for Mechatronics and Robotics Engineering at Queen’s University, Fall 2027. Reported average 97.2%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 90.33% · Nursing (Brock University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_3d3fccbb648453461f75c2bad81a4ef0</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_Brock__nursing&amp;r=R_3d3fccbb648453461f75c2bad81a4ef0"/>
-<summary>Offer for Nursing at Brock University, Fall 2027. Reported average 90.33%. Decision Dec 16, 2026. Self-reported and unverified.</summary></entry>
 </feed>
