@@ -1334,16 +1334,18 @@
 },
 {
 "date": "2026-12-31",
-"new": 2,
+"new": 3,
 "edited": 1,
-"total": 14632,
+"total": 14633,
 "programs": [
 "McMaster University|Life Sciences Gateway",
-"University of Waterloo|astronomy / physics"
+"University of Waterloo|astronomy / physics",
+"York University|Schulich BBA"
 ],
 "offerCounts": {
 "McMaster University|Life Sciences Gateway": 1,
-"University of Waterloo|astronomy / physics": 1
+"University of Waterloo|astronomy / physics": 1,
+"York University|Schulich BBA": 1
 }
 }
 ]
