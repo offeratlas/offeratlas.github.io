@@ -1350,14 +1350,16 @@
 },
 {
 "date": "2027-01-01",
-"new": 1,
+"new": 2,
 "edited": 0,
-"total": 14634,
+"total": 14635,
 "programs": [
-"Carleton University|Engineering: Civil"
+"Carleton University|Engineering: Civil",
+"McMaster University|Life Science Gateway"
 ],
 "offerCounts": {
-"Carleton University|Engineering: Civil": 1
+"Carleton University|Engineering: Civil": 1,
+"McMaster University|Life Science Gateway": 1
 }
 }
 ]
