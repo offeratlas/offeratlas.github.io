@@ -1347,5 +1347,17 @@
 "University of Waterloo|astronomy / physics": 1,
 "York University|Schulich BBA": 1
 }
+},
+{
+"date": "2027-01-01",
+"new": 1,
+"edited": 0,
+"total": 14634,
+"programs": [
+"Carleton University|Engineering: Civil"
+],
+"offerCounts": {
+"Carleton University|Engineering: Civil": 1
+}
 }
 ]

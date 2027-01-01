@@ -3,7 +3,11 @@
 <title>Offer Atlas: latest Fall 2027 reports</title>
 <subtitle>Self-reported, unverified admission results. Data: r/OntarioGrade12s spreadsheets by u/Regular-Database9310.</subtitle>
 <link rel="self" href="https://offeratlas.github.io/feeds/latest.xml"/><link rel="alternate" href="https://offeratlas.github.io/"/>
-<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2026-12-31T12:00:00Z</updated>
+<id>https://offeratlas.github.io/feeds/latest.xml</id><updated>2027-01-01T12:00:00Z</updated>
+<entry><title>Offer · 91.25% · Civil Engineering (Carleton University) · Fall 2027</title>
+<id>tag:offeratlas.github.io,2026:report:R_d6a273a4cfc80fbec106555133e1c0f1</id><updated>2027-01-01T12:00:00Z</updated>
+<link href="https://offeratlas.github.io/?p=OFFICIAL_Carleton__civil_engineering&amp;r=R_d6a273a4cfc80fbec106555133e1c0f1"/>
+<summary>Offer for Civil Engineering at Carleton University, Fall 2027. Reported average 91.25%. Decision Nov 12, 2026. Self-reported and unverified.</summary></entry>
 <entry><title>Offer · 95.83% · Life Sciences Gateway (McMaster University) · Fall 2027</title>
 <id>tag:offeratlas.github.io,2026:report:R_0c17b2616b013bd2b649a4505e1cb427</id><updated>2026-12-31T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_McMaster__life_sciences_gateway&amp;r=R_0c17b2616b013bd2b649a4505e1cb427"/>
@@ -240,8 +244,4 @@
 <id>tag:offeratlas.github.io,2026:report:R_7dc5fc8001600e77bf87b60d7fc9b04e</id><updated>2026-12-17T12:00:00Z</updated>
 <link href="https://offeratlas.github.io/?p=OFFICIAL_Western__science&amp;r=R_7dc5fc8001600e77bf87b60d7fc9b04e"/>
 <summary>Offer for Science at Western University, Fall 2027. Reported average 96%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
-<entry><title>Offer · 96% · Computer Science (York University) · Fall 2027</title>
-<id>tag:offeratlas.github.io,2026:report:R_594798499ec0fafe5c82a8ae522a4a18</id><updated>2026-12-17T12:00:00Z</updated>
-<link href="https://offeratlas.github.io/?p=OFFICIAL_York__computer_science&amp;r=R_594798499ec0fafe5c82a8ae522a4a18"/>
-<summary>Offer for Computer Science at York University, Fall 2027. Reported average 96%. Decision Dec 11, 2026. Self-reported and unverified.</summary></entry>
 </feed>
