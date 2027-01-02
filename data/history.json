@@ -1350,16 +1350,18 @@
 },
 {
 "date": "2027-01-01",
-"new": 2,
+"new": 3,
 "edited": 3,
-"total": 14635,
+"total": 14636,
 "programs": [
 "Carleton University|Engineering: Civil",
-"McMaster University|Life Science Gateway"
+"McMaster University|Life Science Gateway",
+"University of Waterloo|Physical Sciences (Astronomy/Physics)"
 ],
 "offerCounts": {
 "Carleton University|Engineering: Civil": 1,
-"McMaster University|Life Science Gateway": 1
+"McMaster University|Life Science Gateway": 1,
+"University of Waterloo|Physical Sciences (Astronomy/Physics)": 1
 }
 }
 ]
